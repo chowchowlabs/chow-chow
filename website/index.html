@@ -10,7 +10,7 @@
   <meta property="og:description" content="Start with a photo or a few words. Keep the meal you actually ate.">
   <link rel="icon" href="assets/chow-chow-mark.svg?v=dbabe94be1" type="image/svg+xml">
   <link rel="preload" href="assets/barlow-semi-condensed-semibold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=1d3e034918">
+  <link rel="stylesheet" href="styles.css?v=5440132c64">
   <script src="demo.js" defer></script>
   <title>Chow Chow | A food journal you can talk to</title>
 </head>
@@ -32,7 +32,8 @@
       <a class="brand" href="./"><img src="assets/chow-chow-mark.svg?v=dbabe94be1" alt="" width="36" height="36"><span>Chow Chow</span></a>
       <nav aria-label="Main navigation">
         <a href="#how">How it works</a>
-        <a href="#source">Open source</a>
+        <a href="#meal-examples">Examples</a>
+        <a class="nav-source" href="#source">Open source</a>
         <a class="nav-github" aria-label="GitHub" href="https://github.com/chowchowlabs/chow-chow"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a>
       </nav>
     </header>
@@ -102,6 +103,56 @@
           </div>
           <noscript><p class="noscript">Enable JavaScript to try the example.</p></noscript>
         </div>
+      </div>
+    </section>
+
+    <section class="meal-examples shell" id="meal-examples" aria-labelledby="meal-examples-title">
+      <h2 id="meal-examples-title">Two meal conversations</h2>
+      <p class="sample-intro">Excerpts from the live app using simulated plate photos and diner messages. Portion sizes are estimates.</p>
+
+      <div class="sample-grid">
+        <article class="sample-card" aria-labelledby="one-photo-title">
+          <figure class="sample-photo">
+            <img src="assets/meal-examples/one-photo.jpg" alt="A plate with broccoli, blueberries, salmon, sweet potato and chickpeas" width="720" height="358" loading="lazy">
+          </figure>
+          <div class="sample-copy">
+            <h3 id="one-photo-title">One photo, finished plate</h3>
+            <div class="sample-exchange">
+              <blockquote><strong>Avo</strong><p>What are the pink cubes, the orange cubes and the small round beige pieces on the plate?</p></blockquote>
+              <blockquote><strong>Diner</strong><p>The pink cubes are salmon, the orange ones are sweet potato, and the little round ones are chickpeas.</p></blockquote>
+            </div>
+            <p class="sample-result"><strong>Saved in Journal</strong> Salmon, sweet potato, chickpeas, broccoli and blueberries. The diner confirmed finishing the plate and reviewed the estimates before saving.</p>
+          </div>
+        </article>
+
+        <article class="sample-card" aria-labelledby="leftovers-title">
+          <div class="sample-photo-pair">
+            <figure>
+              <img src="assets/meal-examples/before.jpg" alt="Rice, half an egg, banana, carrots and yogurt before the meal" width="720" height="358" loading="lazy">
+              <figcaption>Before</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/meal-examples/leftovers.jpg" alt="The same plate afterward, with less rice, banana and carrot and the egg and yogurt still on the plate" width="720" height="358" loading="lazy">
+              <figcaption>After</figcaption>
+            </figure>
+          </div>
+          <div class="sample-copy">
+            <h3 id="leftovers-title">Before and after eating</h3>
+            <div class="sample-exchange">
+              <blockquote><strong>Avo</strong><p>Did you eat everything missing between the photos, or was any of it shared or discarded?</p></blockquote>
+              <blockquote><strong>Diner</strong><p>I ate everything that’s missing. Nothing was shared or thrown away.</p></blockquote>
+            </div>
+            <p class="sample-result"><strong>Updated the same Journal entry</strong> Rice was estimated at 120 g served, 60 g left and 60 g eaten. The half egg stayed at 0 g eaten.</p>
+            <details class="sample-recording">
+              <summary>Watch the 25-second Journal update</summary>
+              <p id="leftovers-recording-description">Silent excerpt from the live app under its earlier Avocado name. It shows the leftovers photo, the follow-up and the saved Journal entry.</p>
+              <video controls playsinline preload="none" width="480" height="960" poster="assets/meal-examples/leftovers-journal-poster.jpg" aria-label="Leftovers and the saved meal" aria-describedby="leftovers-recording-description">
+                <source src="assets/meal-examples/leftovers-journal.mp4" type="video/mp4">
+                <a href="assets/meal-examples/leftovers-journal.mp4">Download the recording</a>
+              </video>
+            </details>
+          </div>
+        </article>
       </div>
     </section>
 
