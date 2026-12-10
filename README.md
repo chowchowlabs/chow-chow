@@ -1,10 +1,10 @@
-# Chocho
+# Chow Chow
 
-<img src="website/assets/chocho-logo.svg" width="230" alt="Chocho">
+<img src="website/assets/chow-chow-logo.svg" width="230" alt="Chow Chow">
 
-Chocho is an open-source food journal you can talk to. Start a meal with text, a photo, or your voice, answer a follow-up about an uncertain ingredient or portion, and review the draft before saving. The web app and iPhone companion share the same journal. The iPhone app can also use paired Meta glasses.
+Chow Chow is an open-source food journal you can talk to. Start a meal with text, a photo, or your voice, answer a follow-up about an uncertain ingredient or portion, and review the draft before saving. The web app and iPhone companion share the same journal. The iPhone app can also use paired Meta glasses.
 
-[Landing page and interactive example](https://chowchowlabs.github.io/chocho/) · [iPhone setup](ios/README.md) · [MIT license](LICENSE)
+[Landing page and interactive example](https://chowchowlabs.github.io/chow-chow/) · [iPhone setup](ios/README.md) · [MIT license](LICENSE)
 
 The Companion source includes the Flask API, PostgreSQL migrations and review worker, the web studio, the iPhone frontend, and synthetic test fixtures. App and package names still use Avocado internally.
 
@@ -19,8 +19,8 @@ Whisper transcribes after recording stops. The web app downloads the 59.7 MB qua
 Requires Docker with Compose and Python 3. The first build downloads the web dictation model.
 
 ```sh
-git clone https://github.com/chowchowlabs/chocho.git
-cd chocho
+git clone https://github.com/chowchowlabs/chow-chow.git
+cd chow-chow
 scripts/setup
 scripts/invite "My household"
 ```

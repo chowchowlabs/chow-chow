@@ -150,3 +150,9 @@ legend { font-size: .9375rem; font-weight: 700; padding: 0; margin-bottom: 8px; 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.brand { white-space: nowrap; }
+
+@media (max-width: 375px) {
+  .nav-github span { display: none; }
+}

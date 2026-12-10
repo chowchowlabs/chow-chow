@@ -483,7 +483,7 @@
     post({action: 'ready'});
   }
   const handler = window.webkit?.messageHandlers?.glasses;
-  const nativeOrigin = window.chochoNativeOrigin || 'https://companion-demos.avocadolabs.org';
+  const nativeOrigin = window.chowChowNativeOrigin || 'https://companion-demos.avocadolabs.org';
   if (handler && location.origin === nativeOrigin) {
     document.documentElement.dataset.avocadoNativeComposer = 'true';
     install(body => handler.postMessage(body), true);

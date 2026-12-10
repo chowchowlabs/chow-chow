@@ -5,7 +5,7 @@ import WebKit
 @MainActor
 final class CompanionBrowser: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate {
     private static let configuredHost: String? = {
-        guard let host = Bundle.main.object(forInfoDictionaryKey: "ChochoCompanionHost") as? String,
+        guard let host = Bundle.main.object(forInfoDictionaryKey: "ChowChowCompanionHost") as? String,
               host.range(of: #"^[a-zA-Z0-9.-]+$"#, options: .regularExpression) != nil,
               let url = URL(string: "https://" + host),
               url.host == host else { return nil }
@@ -54,7 +54,7 @@ final class CompanionBrowser: NSObject, ObservableObject, WKNavigationDelegate, 
         configuration.allowsInlineMediaPlayback = true
         if let url = Bundle.main.url(forResource: "GlassesChat", withExtension: "js"),
            let source = try? String(contentsOf: url, encoding: .utf8) {
-            let origin = "window.chochoNativeOrigin = 'https://\(Self.companion)';\n"
+            let origin = "window.chowChowNativeOrigin = 'https://\(Self.companion)';\n"
             configuration.userContentController.addUserScript(WKUserScript(source: origin + source,
                 injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: .defaultClient))
         }

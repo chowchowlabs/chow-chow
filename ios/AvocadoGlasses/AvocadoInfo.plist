@@ -2,8 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>ChochoCompanionHost</key>
-    <string>$(CHOCHO_COMPANION_HOST)</string>
+    <key>ChowChowCompanionHost</key>
+    <string>$(CHOW_CHOW_COMPANION_HOST)</string>
     <key>CFBundleURLTypes</key>
     <array>
         <dict>

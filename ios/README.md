@@ -16,19 +16,19 @@ The first Xcode build downloads a checksum-verified whisper.cpp framework and a 
 
 ## Install Avocado
 
-You need a Mac with Xcode 26.4 or later, an iPhone running iOS 17.2 or later, and a Chocho or Avocado Workspace access ID. A fresh build needs internet access to fetch dependencies. You can connect the app to a standalone Chocho server over HTTPS or use the existing Avocado Workspace gateway if you have access.
+You need a Mac with Xcode 26.4 or later, an iPhone running iOS 17.2 or later, and a Chow Chow or Avocado Workspace access ID. A fresh build needs internet access to fetch dependencies. You can connect the app to a standalone Chow Chow server over HTTPS or use the existing Avocado Workspace gateway if you have access.
 
 1. Clone the whole repository and open the Xcode project. The iPhone target also reads its shared composer from the Studio directory.
 
    ```sh
-   git clone https://github.com/chowchowlabs/chocho.git
-   cd chocho
+   git clone https://github.com/chowchowlabs/chow-chow.git
+   cd chow-chow
    open ios/AvocadoGlasses.xcodeproj
    ```
 
 2. In **Xcode → Settings → Accounts**, sign in with your Apple Account. Select the **Avocado** target, then **Signing & Capabilities**. Enable automatic signing, select your own team, and set a unique bundle identifier such as `com.yourname.avocadocompanion`. A free Personal Team can install this target on your device. Its signing profile lasts seven days, after which you can run the project again to renew it. [Apple’s Personal Team guide](https://developer.apple.com/help/account/basics/about-your-developer-account/)
 3. Connect and unlock your iPhone, tap **Trust**, and select it as the run destination. On the phone, enable **Settings → Privacy & Security → Developer Mode**, restart, and confirm. Pair it in Xcode first if the switch is hidden. [Apple’s Developer Mode guide](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device/)
-4. For a standalone installation, set `CHOCHO_COMPANION_HOST` in `AvocadoGlasses/Avocado.xcconfig` to your HTTPS hostname, without a path, scheme or port. Then choose the **Avocado** scheme and press **⌘R**. If the phone reports **Untrusted Developer**, open **Settings → General → VPN & Device Management**, select your Apple developer identity and trust it, then reopen Avocado.
+4. For a standalone installation, set `CHOW_CHOW_COMPANION_HOST` in `AvocadoGlasses/Avocado.xcconfig` to your HTTPS hostname, without a path, scheme or port. Then choose the **Avocado** scheme and press **⌘R**. If the phone reports **Untrusted Developer**, open **Settings → General → VPN & Device Management**, select your Apple developer identity and trust it, then reopen Avocado.
 5. Enter the access ID issued by the server or Workspace you selected. For optional Meta glasses, follow the steps below. To use the web app instead, open [Avocado Companion](https://demos.avocadolabs.org/open/companion?path=%2Fpatient%2Fstudio%2F) in a browser with the same Workspace access.
 
 ## Start a Live conversation from the Home Screen

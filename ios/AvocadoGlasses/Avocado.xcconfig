@@ -13,4 +13,4 @@ SUPPORTED_PLATFORMS = iphoneos iphonesimulator
 TARGETED_DEVICE_FAMILY = 1
 
 // Set to the hostname of a self-hosted Companion served over HTTPS.
-CHOCHO_COMPANION_HOST =
+CHOW_CHOW_COMPANION_HOST = $(CHOCHO_COMPANION_HOST)
