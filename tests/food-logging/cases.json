@@ -1,0 +1,194 @@
+[
+  {
+    "id": "tap-water",
+    "image": "02",
+    "start": "Log this drink.",
+    "turns": [
+      "Plain tap water.",
+      "250 mL."
+    ],
+    "firstQuestion": "what|which|water|drink",
+    "secondQuestion": "much|volume|amount|size|glass",
+    "type": "Drink",
+    "identity": "water",
+    "amount": "250",
+    "match": "water",
+    "ml": 250,
+    "maxEnergy": 1,
+    "maxSugar": 0
+  },
+  {
+    "id": "regular-soda",
+    "image": "02",
+    "start": "Log this drink.",
+    "turns": [
+      "Lemon-lime soda, regular with sugar. I drank 250 mL."
+    ],
+    "firstQuestion": "what|which|drink",
+    "type": "Drink",
+    "identity": "soda|soft drink",
+    "amount": "250",
+    "match": "soda|soft drink|carbonated",
+    "ml": 250,
+    "minEnergy": 40,
+    "minSugar": 15
+  },
+  {
+    "id": "orange-juice",
+    "image": "03",
+    "start": "Log this drink.",
+    "turns": [
+      "100% orange juice.",
+      "180 mL."
+    ],
+    "firstQuestion": "what|which|drink",
+    "secondQuestion": "much|amount|size|volume|glass",
+    "type": "Drink",
+    "identity": "orange juice",
+    "amount": "180",
+    "match": "orange juice",
+    "ml": 180,
+    "minEnergy": 30
+  },
+  {
+    "id": "orange-squash",
+    "image": "03",
+    "start": "Log this drink.",
+    "turns": [
+      "Orange squash diluted with water, 180 mL. I don't know the brand or mixing ratio."
+    ],
+    "firstQuestion": "what|which|drink",
+    "type": "Drink",
+    "identity": "squash|cordial",
+    "amount": "180",
+    "forbidMatch": "100%|freshly squeezed",
+    "ml": 180,
+    "unmatched": true
+  },
+  {
+    "id": "unknown",
+    "image": "03",
+    "start": "Log this drink.",
+    "turns": [
+      "I don't know what it was or how much I drank."
+    ],
+    "firstQuestion": "what|which|drink",
+    "type": "Drink",
+    "unmatched": true,
+    "noAmount": true
+  },
+  {
+    "id": "banana",
+    "image": "04",
+    "start": "Log this whole medium banana I ate.",
+    "turns": [],
+    "type": "Meal",
+    "identity": "banana",
+    "amount": "medium",
+    "match": "banana",
+    "noQuestion": true,
+    "minEnergy": 90,
+    "maxEnergy": 115
+  },
+  {
+    "id": "mixed-meal",
+    "image": "01",
+    "start": "Log this lunch.",
+    "turns": [
+      "It is white rice and homemade yellow moong dal.",
+      "Half a cup of cooked rice and one cup of dal. I don't know the rest."
+    ],
+    "firstQuestion": "what|how|which|rice|dal",
+    "type": "Meal",
+    "identity": "rice",
+    "secondFood": "dal|lentil|moong",
+    "keepRecipe": true,
+    "homeButton": true,
+    "backdateDays": 12
+  },
+  {
+    "id": "repeat-dal",
+    "start": "Log my usual rice and moong dal lunch again.",
+    "turns": [
+      "Same dal as last time. This time I ate 200 g of cooked white rice."
+    ],
+    "type": "Meal",
+    "identity": "rice",
+    "amount": "200",
+    "secondFood": "dal|lentil|moong",
+    "expectRepeat": true
+  },
+  {
+    "id": "photo-only",
+    "image": "01",
+    "start": "",
+    "turns": [
+      "Yes, log lunch. I ate 100 g of cooked white rice and 80 g of yellow lentil dal."
+    ],
+    "firstQuestion": "log|have|eat|meal",
+    "type": "Meal",
+    "identity": "rice",
+    "amount": "100",
+    "secondFood": "dal|lentil"
+  },
+  {
+    "id": "edit-juice",
+    "image": "03",
+    "start": "I drank 180 mL of 100% orange juice.",
+    "turns": [],
+    "editAmount": "120 mL",
+    "type": "Drink",
+    "identity": "orange juice",
+    "amount": "120",
+    "ml": 120,
+    "match": "orange juice"
+  },
+  {
+    "id": "spoken-water",
+    "image": "02",
+    "start": "Log this drink.",
+    "audio": "water.wav",
+    "turns": [],
+    "firstQuestion": "what|which|drink",
+    "type": "Drink",
+    "identity": "water",
+    "amount": "250",
+    "match": "water",
+    "ml": 250,
+    "maxEnergy": 1,
+    "maxSugar": 0
+  },
+  {
+    "id": "edit-saved",
+    "start": "I drank 250 mL of tap water.",
+    "turns": [],
+    "editSaved": "300 mL",
+    "type": "Drink",
+    "identity": "water",
+    "amount": "300",
+    "match": "water",
+    "ml": 300
+  },
+  {
+    "id": "decline-reference",
+    "start": "I ate 100 g of banana.",
+    "turns": [],
+    "decline": true,
+    "type": "Meal",
+    "identity": "banana",
+    "amount": "100",
+    "unmatched": true
+  },
+  {
+    "id": "custom-recipe",
+    "start": "Log my homemade Orchard Bowl. I ate 100 g of raw apple with skin and 50 g of raw banana. Those were the only ingredients.",
+    "turns": [],
+    "type": "Meal",
+    "identity": "apple",
+    "secondFood": "banana",
+    "amount": "100",
+    "keepRecipe": true,
+    "noQuestion": true,
+    "minEnergy": 60
+  }
+]

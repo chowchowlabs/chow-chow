@@ -1,0 +1,170 @@
+[
+  {
+    "id": "celiac-treatment",
+    "version": "app-c564d3fa4fba3be1",
+    "text": "For people with celiac disease, eating gluten triggers an immune reaction that can damage the small intestine. A lifelong gluten-free diet is the standard treatment. Gluten is found in wheat, barley, and rye.",
+    "topic": "Celiac disease",
+    "title": "Why gluten matters in celiac disease",
+    "source": {
+      "issuer": "NIDDK",
+      "title": "Treatment for Celiac Disease",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/treatment"
+    }
+  },
+  {
+    "id": "crohn-definition",
+    "version": "app-79962cb86b5557fc",
+    "text": "Crohn’s disease is a long-term type of inflammatory bowel disease (IBD). It causes inflammation in the digestive tract, most often where the small intestine meets the large intestine. Symptoms can flare up and can include belly pain, diarrhea, and weight loss.",
+    "topic": "Crohn’s disease",
+    "title": "What is Crohn’s disease?",
+    "source": {
+      "issuer": "NIDDK",
+      "title": "Crohn’s Disease",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/crohns-disease"
+    }
+  },
+  {
+    "id": "celiac-grains",
+    "version": "2026-12-03.2",
+    "text": "Celiac disease requires lifelong avoidance of gluten. Screen ingredients for wheat, barley, rye, triticale, and ingredients made from them. Rice, potatoes and plain beans are examples of naturally gluten-free foods.",
+    "topic": "Celiac disease",
+    "title": "Gluten-containing grains",
+    "source": {
+      "issuer": "NIDDK",
+      "title": "Eating, Diet, & Nutrition for Celiac Disease",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition"
+    }
+  },
+  {
+    "id": "celiac-contact",
+    "version": "2026-12-03.2",
+    "text": "Check labels on packaged ingredients and avoid gluten cross-contact during storage and preparation. A recipe cannot establish the safety of a particular package or kitchen.",
+    "topic": "Celiac disease",
+    "title": "Avoiding gluten cross-contact",
+    "source": {
+      "issuer": "NIDDK",
+      "title": "Eating, Diet, & Nutrition for Celiac Disease",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition"
+    }
+  },
+  {
+    "id": "celiac-oats",
+    "version": "2026-12-03.2",
+    "text": "For oats, choose oats labeled gluten-free. Ask the dietitian or clinician whether oats and the proposed amount fit the individual plan.",
+    "topic": "Celiac disease",
+    "title": "Choosing oats",
+    "source": {
+      "issuer": "NIDDK",
+      "title": "Eating, Diet, & Nutrition for Celiac Disease",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition"
+    }
+  },
+  {
+    "id": "crohn-pattern",
+    "version": "2026-12-03.2",
+    "text": "A varied Mediterranean-style pattern can support general health in IBD. Food preferences, individual tolerance and any prescribed texture or nutrition plan affect which dishes fit.",
+    "topic": "Crohn’s disease",
+    "title": "Eating patterns with IBD",
+    "source": {
+      "issuer": "American Gastroenterological Association",
+      "title": "Clinical Practice Update on Diet and Nutritional Therapies in Patients With IBD",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38276922/"
+    }
+  },
+  {
+    "id": "crohn-growth",
+    "version": "2026-12-03.2",
+    "text": "Crohn’s disease can affect nutrient intake. For children, adequate nutrition supports growth and development. Coordinate dietary changes and nutrition needs with the care team.",
+    "topic": "Crohn’s disease",
+    "title": "Nutrition and growth",
+    "source": {
+      "issuer": "NIDDK",
+      "title": "Eating, Diet, & Nutrition for Crohn’s Disease",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/crohns-disease/eating-diet-nutrition"
+    }
+  },
+  {
+    "id": "crohn-stricture",
+    "version": "2026-12-03.2",
+    "text": "With symptomatic intestinal narrowing, some coarse fibrous textures can be hard to tolerate. Follow the prescribed texture and discuss adjustments such as peeling, cooking or blending with the dietitian.",
+    "topic": "Crohn’s disease",
+    "title": "Food texture with intestinal narrowing",
+    "source": {
+      "issuer": "American Gastroenterological Association",
+      "title": "Clinical Practice Update on Diet and Nutritional Therapies in Patients With IBD",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38276922/"
+    }
+  },
+  {
+    "id": "crohn-een",
+    "version": "2026-12-03.2",
+    "text": "Prescribed exclusive enteral nutrition uses formula as the sole nutrition source. A solid-food recipe would change that regimen. The pediatric gastroenterology team directs when foods may be restarted.",
+    "topic": "Pediatric Crohn’s disease",
+    "title": "Exclusive enteral nutrition",
+    "source": {
+      "issuer": "ECCO and ESPGHAN",
+      "title": "Management of Pediatric Crohn’s Disease, 2026 guideline update",
+      "url": "https://doi.org/10.1093/ecco-jcc/jjag084"
+    }
+  },
+  {
+    "id": "crohn-cded",
+    "version": "2026-12-03.2",
+    "text": "For selected pediatric Crohn’s cases, the care team may prescribe the Crohn’s Disease Exclusion Diet with partial enteral nutrition. Meal choices depend on the prescribed phase and permitted foods.",
+    "topic": "Pediatric Crohn’s disease",
+    "title": "Crohn’s Disease Exclusion Diet",
+    "source": {
+      "issuer": "ECCO and ESPGHAN",
+      "title": "Management of Pediatric Crohn’s Disease, 2026 guideline update",
+      "url": "https://doi.org/10.1093/ecco-jcc/jjag084"
+    }
+  },
+  {
+    "id": "crohn-pediatric",
+    "version": "2026-12-03.2",
+    "text": "The choice of nutritional therapy for pediatric Crohn’s depends on the disease and care plan. Distinguish ordinary meals, an exclusive formula regimen and the stages of prescribed food reintroduction.",
+    "topic": "Pediatric Crohn’s disease",
+    "title": "Nutrition therapy for children",
+    "source": {
+      "issuer": "ECCO and ESPGHAN",
+      "title": "Management of Pediatric Crohn’s Disease, 2026 guideline update",
+      "url": "https://doi.org/10.1093/ecco-jcc/jjag084"
+    }
+  },
+  {
+    "id": "child-texture",
+    "version": "2026-12-03.2",
+    "text": "Match food size and texture to the child’s development. Whole nuts, whole grapes, hard raw chunks and thick spoonfuls of nut butter are choking hazards for young children.",
+    "topic": "Feeding young children",
+    "title": "Food size and texture",
+    "source": {
+      "issuer": "American Academy of Pediatrics",
+      "title": "Choking Prevention for Babies & Children",
+      "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx"
+    }
+  },
+  {
+    "id": "composition-index",
+    "version": "2026-12-03.2",
+    "text": "Avocado compares fully mapped recipes using their weighted food-composition index per 100 grams. This research measure describes composition. It cannot predict an individual’s symptoms or inflammatory response.",
+    "topic": "Food composition",
+    "title": "How Avocado compares food composition",
+    "source": {
+      "issuer": "Food Inflammation Index study authors",
+      "title": "Food inflammation index reveals the key inflammatory components in foods and heterogeneity within food groups",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12302825/"
+    }
+  },
+  {
+    "id": "child-school-meals",
+    "version": "2026-12-03.2",
+    "text": "For school-age children, offer varied meals that include vegetables or fruit, whole grains and a protein food. Adapt choices for the child’s culture, allergies and individual dietary needs.",
+    "topic": "School meals",
+    "title": "Packing a school meal",
+    "source": {
+      "issuer": "American Academy of Pediatrics",
+      "title": "Nutritious Meals & Snacks at School",
+      "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Snacks-and-Sugary-Foods-in-School-AAP-Policy-Explained.aspx"
+    }
+  }
+]

@@ -1,0 +1,8 @@
+#include "Avocado.xcconfig"
+
+CODE_SIGN_ENTITLEMENTS = AvocadoGlasses/GlassesCheck.entitlements
+CURRENT_PROJECT_VERSION = 1
+INFOPLIST_FILE = AvocadoGlasses/GlassesInfo.plist
+INFOPLIST_KEY_CFBundleDisplayName = Glasses Check
+PRODUCT_BUNDLE_IDENTIFIER = com.avocadoglasses.raybancheck
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) GLASSES_CHECK

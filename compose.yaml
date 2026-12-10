@@ -1,0 +1,71 @@
+name: avocado-companion
+x-runtime: &runtime
+  image: avocado-companion:${COMPANION_TAG:-local}
+  build: .
+  restart: unless-stopped
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+x-common: &common
+  PGHOST: db
+  PGDATABASE: companion
+  FOOD_READ_TOKEN: ${FOOD_READ_TOKEN:-}
+  FOOD_DATABASE_URL: ${FOOD_DATABASE_URL:-http://host.docker.internal:8486}
+  ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-5-5}
+  INSIGHT_INTERVAL_HOURS: ${INSIGHT_INTERVAL_HOURS:-4}
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: companion
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?run scripts/setup}
+    volumes: [journal:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U postgres -d companion]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  migrate:
+    build: .
+    image: avocado-companion:${COMPANION_TAG:-local}
+    command: [python, -m, companion.admin, migrate]
+    environment:
+      <<: *common
+      PGUSER: postgres
+      PGPASSWORD: ${DB_ADMIN_PASSWORD}
+      WEB_PASSWORD: ${WEB_PASSWORD}
+      WORKER_PASSWORD: ${WORKER_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+  web:
+    <<: *runtime
+    env_file:
+      - path: ${ANTHROPIC_ENV_FILE:-./.env.anthropic}
+        required: false
+    environment:
+      <<: *common
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-${AVOCADO_OPENAI_API_KEY:-}}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-${AVOCADO_GEMINI_API_KEY:-}}
+      FOOD_COMPANION_TOKEN: ${FOOD_COMPANION_TOKEN:-}
+      PGUSER: companion_web
+      PGPASSWORD: ${WEB_PASSWORD}
+    ports: ["127.0.0.1:${COMPANION_PORT:-8490}:8000"]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+  worker:
+    <<: *runtime
+    env_file:
+      - path: ${ANTHROPIC_ENV_FILE:-./.env.anthropic}
+        required: false
+    environment:
+      <<: *common
+      PGUSER: companion_worker
+      PGPASSWORD: ${WORKER_PASSWORD}
+    command: [python, -m, companion.worker]
+volumes:
+  journal:

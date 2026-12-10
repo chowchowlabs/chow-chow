@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "crohn-pattern",
+    "title": "Clinical Practice Update on Diet and Nutritional Therapies in Patients With IBD",
+    "publisher": "American Gastroenterological Association",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38276922/",
+    "passage": "A varied Mediterranean-style pattern can support general health in IBD. Food preferences, individual tolerance and any prescribed texture or nutrition plan affect which dishes fit.",
+    "condition": "inflammation",
+    "audience": "all"
+  },
+  {
+    "slug": "crohn-growth",
+    "title": "Eating, Diet, & Nutrition for Crohn\u2019s Disease",
+    "publisher": "NIDDK",
+    "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/crohns-disease/eating-diet-nutrition",
+    "passage": "Crohn\u2019s disease can affect nutrient intake. For children, adequate nutrition supports growth and development. Coordinate dietary changes and nutrition needs with the care team.",
+    "condition": "inflammation",
+    "audience": "all"
+  },
+  {
+    "slug": "crohn-stricture",
+    "title": "Clinical Practice Update on Diet and Nutritional Therapies in Patients With IBD",
+    "publisher": "American Gastroenterological Association",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38276922/",
+    "passage": "With symptomatic intestinal narrowing, some coarse fibrous textures can be hard to tolerate. Follow the prescribed texture and discuss adjustments such as peeling, cooking or blending with the dietitian.",
+    "condition": "inflammation",
+    "audience": "all"
+  },
+  {
+    "slug": "crohn-een",
+    "title": "Management of Pediatric Crohn\u2019s Disease, 2026 guideline update",
+    "publisher": "ECCO and ESPGHAN",
+    "url": "https://doi.org/10.1093/ecco-jcc/jjag084",
+    "passage": "Prescribed exclusive enteral nutrition uses formula as the sole nutrition source. A solid-food recipe would change that regimen. The pediatric gastroenterology team directs when foods may be restarted.",
+    "condition": "inflammation",
+    "audience": "child"
+  },
+  {
+    "slug": "crohn-cded",
+    "title": "Management of Pediatric Crohn\u2019s Disease, 2026 guideline update",
+    "publisher": "ECCO and ESPGHAN",
+    "url": "https://doi.org/10.1093/ecco-jcc/jjag084",
+    "passage": "For selected pediatric Crohn\u2019s cases, the care team may prescribe the Crohn\u2019s Disease Exclusion Diet with partial enteral nutrition. Meal choices depend on the prescribed phase and permitted foods.",
+    "condition": "inflammation",
+    "audience": "child"
+  },
+  {
+    "slug": "crohn-pediatric",
+    "title": "Management of Pediatric Crohn\u2019s Disease, 2026 guideline update",
+    "publisher": "ECCO and ESPGHAN",
+    "url": "https://doi.org/10.1093/ecco-jcc/jjag084",
+    "passage": "The choice of nutritional therapy for pediatric Crohn\u2019s depends on the disease and care plan. Distinguish ordinary meals, an exclusive formula regimen and the stages of prescribed food reintroduction.",
+    "condition": "inflammation",
+    "audience": "child"
+  }
+]

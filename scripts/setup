@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Create private configuration on first launch and start the companion."""
+from pathlib import Path
+import os
+import secrets
+import subprocess
+os.chdir(Path(__file__).resolve().parent.parent)
+if not Path(".env").exists():
+    target = os.environ.get("ANTHROPIC_ENV_FILE")
+    path = None
+    if target:
+        path = Path(target).resolve()
+        if not path.is_file():
+            raise SystemExit("ANTHROPIC_ENV_FILE must point to an existing private file.")
+        if any(char in str(path) for char in "'\n\r"):
+            raise SystemExit("Unsupported credential file path")
+    config = "".join(f"{key}={secrets.token_hex(32)}\n" for key in
+                     ["DB_ADMIN_PASSWORD", "WEB_PASSWORD", "WORKER_PASSWORD"])
+    with os.fdopen(os.open(".env", os.O_WRONLY|os.O_CREAT|os.O_EXCL, 0o600), "w") as f:
+        f.write(config)
+        if path:
+            f.write(f"ANTHROPIC_ENV_FILE='{path}'\n")
+subprocess.run(["docker","compose","up","--build","-d","--wait"], check=True)

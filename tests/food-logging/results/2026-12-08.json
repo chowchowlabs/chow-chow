@@ -1,0 +1,809 @@
+{
+  "date": "2026-12-08",
+  "method": "Chrome mobile viewport, synthetic accounts, real model and Food DB, persisted journal readback",
+  "candidate": [
+    {
+      "id": "tap-water",
+      "replies": [
+        "What was in the glass?",
+        "How much of it did you drink?",
+        "Ready for your review."
+      ],
+      "drafts": [
+        "Drink draft\nEdit\nClear drink in glass\nClear liquid in a glass\nIdentity unconfirmed\nAmount unknown\nConfirm & save\nSave with the details you know",
+        "Drink draft\nEdit\nTap water\nTap water\nFood DB · Beverages, water, tap, drinking\nAmount unknown\nConfirm & save\nConfirms the listed matches",
+        "Drink draft\nEdit\nTap water\nTap water\nFood DB · Beverages, water, tap, drinking\n250 mL\nConfirm & save\nConfirms the listed matches"
+      ],
+      "card": "Drink draft\nEdit\nTap water\nTap water\nFood DB · Beverages, water, tap, drinking\n250 mL\nConfirm & save\nConfirms the listed matches",
+      "saved": {
+        "title": "Tap water",
+        "type": "Drink",
+        "foods": [
+          {
+            "amount": "250 mL",
+            "name": "Tap water",
+            "reference": {
+              "catalogId": "7ac530d1-c114-52f7-b24c-39681d1e13a9",
+              "id": 173647,
+              "kind": "fdc",
+              "name": "Beverages, water, tap, drinking",
+              "revision": 1,
+              "source": null
+            }
+          }
+        ],
+        "ml": 250,
+        "sugar": 0,
+        "energy": 0,
+        "energyComponents": 1,
+        "components": 1,
+        "index": 94.99698613622664
+      },
+      "pass": true
+    },
+    {
+      "id": "regular-soda",
+      "replies": [
+        "What was in the glass?",
+        "Ready for your review."
+      ],
+      "drafts": [
+        "Drink draft\nEdit\nClear drink\nClear drink\nIdentity unconfirmed\nAmount unknown\nConfirm & save\nSave with the details you know",
+        "Drink draft\nEdit\nRegular lemon-lime soda\nLemon-lime soda, regular\nFood DB · Beverages, carbonated, lemon-lime soda, no caffeine\n250 mL\nConfirm & save\nConfirms the listed matches"
+      ],
+      "card": "Drink draft\nEdit\nRegular lemon-lime soda\nLemon-lime soda, regular\nFood DB · Beverages, carbonated, lemon-lime soda, no caffeine\n250 mL\nConfirm & save\nConfirms the listed matches",
+      "saved": {
+        "title": "Regular lemon-lime soda",
+        "type": "Drink",
+        "foods": [
+          {
+            "amount": "250 mL",
+            "name": "Lemon-lime soda, regular",
+            "reference": {
+              "catalogId": "15dcdbb2-1045-501f-8b83-55d6c7d63662",
+              "id": 173205,
+              "kind": "fdc",
+              "name": "Beverages, carbonated, lemon-lime soda, no caffeine",
+              "revision": 1,
+              "source": null
+            }
+          }
+        ],
+        "ml": 250,
+        "sugar": 27.02619578467504,
+        "energy": 106.75086966971834,
+        "energyComponents": 1,
+        "components": 1,
+        "index": null
+      },
+      "pass": true
+    },
+    {
+      "id": "orange-juice",
+      "replies": [
+        "What was in the glass?",
+        "How much of it did you drink?",
+        "Ready for your review."
+      ],
+      "drafts": [
+        "Drink draft\nEdit\nOrange-colored drink\nOrange-colored drink\nIdentity unconfirmed\nAmount unknown\nConfirm & save\nSave with the details you know",
+        "Drink draft\nEdit\nOrange juice\n100% orange juice\nFood DB · Orange juice, 100%, NFS\nAmount unknown\nConfirm & save\nConfirms the listed matches",
+        "Drink draft\nEdit\nOrange juice\n100% orange juice\nFood DB · Orange juice, 100%, NFS\n180 mL\nConfirm & save\nConfirms the listed matches"
+      ],
+      "card": "Drink draft\nEdit\nOrange juice\n100% orange juice\nFood DB · Orange juice, 100%, NFS\n180 mL\nConfirm & save\nConfirms the listed matches",
+      "saved": {
+        "title": "Orange juice",
+        "type": "Drink",
+        "foods": [
+          {
+            "amount": "180 mL",
+            "name": "100% orange juice",
+            "reference": {
+              "catalogId": null,
+              "id": 61210000,
+              "kind": "ref",
+              "name": "Orange juice, 100%, NFS",
+              "revision": "FNDDS 2017-18",
+              "source": null
+            }
+          }
+        ],
+        "ml": 180,
+        "energy": 90.56747840461628,
+        "energyComponents": 1,
+        "components": 1,
+        "index": 25.783604581072936
+      },
+      "pass": true
+    },
+    {
+      "id": "orange-squash",
+      "replies": [
+        "What was in the glass?",
+        "Ready for your review."
+      ],
+      "drafts": [
+        "Drink draft\nEdit\nOrange-colored drink\nUnlabeled orange-colored drink\nIdentity unconfirmed\nAmount unknown\nConfirm & save\nSave with the details you know",
+        "Drink draft\nEdit\nOrange squash drink diluted with water\nOrange squash diluted with water, unknown ratio\nNo reference selected\n180 mL\nConfirm & save\nSave with the details you know"
+      ],
+      "card": "Drink draft\nEdit\nOrange squash drink diluted with water\nOrange squash diluted with water, unknown ratio\nNo reference selected\n180 mL\nConfirm & save\nSave with the details you know",
+      "saved": {
+        "title": "Orange squash drink diluted with water",
+        "type": "Drink",
+        "foods": [
+          {
+            "amount": "180 mL",
+            "name": "Orange squash diluted with water, unknown ratio",
+            "reference": null
+          }
+        ],
+        "ml": 180,
+        "energy": null,
+        "energyComponents": 0,
+        "components": 1,
+        "index": null
+      },
+      "pass": true
+    },
+    {
+      "id": "unknown",
+      "replies": [
+        "What was in the glass?",
+        "Ready for your review."
+      ],
+      "drafts": [
+        "Drink draft\nEdit\nUnlabeled orange drink\nOrange-colored drink, unidentified\nIdentity unconfirmed\nAmount unknown\nConfirm & save\nSave with the details you know",
+        "Drink draft\nEdit\nUnlabeled orange drink\nOrange-colored drink, unidentified\nIdentity unconfirmed\nAmount unknown\nConfirm & save\nSave with the details you know"
+      ],
+      "card": "Drink draft\nEdit\nUnlabeled orange drink\nOrange-colored drink, unidentified\nIdentity unconfirmed\nAmount unknown\nConfirm & save\nSave with the details you know",
+      "saved": {
+        "title": "Unlabeled orange drink",
+        "type": "Drink",
+        "foods": [
+          {
+            "amount": "",
+            "name": "Orange-colored drink, unidentified",
+            "reference": null
+          }
+        ],
+        "ml": null,
+        "energy": null,
+        "energyComponents": 0,
+        "components": 1,
+        "index": null
+      },
+      "pass": true
+    },
+    {
+      "id": "banana",
+      "replies": [
+        "Ready for your review."
+      ],
+      "drafts": [
+        "Meal draft\nEdit\nBanana\nBanana\nFood DB · Bananas, raw\n1 medium\nConfirm & save\nConfirms the listed matches"
+      ],
+      "card": "Meal draft\nEdit\nBanana\nBanana\nFood DB · Bananas, raw\n1 medium\nConfirm & save\nConfirms the listed matches",
+      "saved": {
+        "title": "Banana",
+        "type": "Meal",
+        "foods": [
+          {
+            "amount": "1 medium",
+            "name": "Banana",
+            "reference": {
+              "catalogId": "d630e939-e9d9-5e1d-9ea6-78d08df97fe3",
+              "id": 173944,
+              "kind": "fdc",
+              "name": "Bananas, raw",
+              "revision": 1,
+              "source": null
+            }
+          }
+        ],
+        "energy": 105.02,
+        "energyComponents": 1,
+        "components": 1,
+        "index": 60.80470162748644
+      },
+      "pass": true
+    },
+    {
+      "id": "mixed-meal",
+      "replies": [
+        "What is the yellow dish in the bowl?",
+        "What did you cook the dal with, like oil, ghee, or vegetables?",
+        "Ready for your review."
+      ],
+      "drafts": [
+        "Meal draft\nEdit\nRice with yellow dish\nCooked white rice\nFood DB · Rice, white, long-grain, regular, enriched, cooked\nAmount unknown\nYellow dish in bowl\nIdentity unconfirmed\nAmount unknown\n Keep this portion as a recipe\nConfirm & save\nConfirms the listed matches",
+        "Meal draft\nEdit\nWhite rice and homemade moong dal\nCooked white rice\nFood DB · Rice, white, long-grain, regular, enriched, cooked\nAmount unknown\nHomemade yellow moong dal\nNo reference selected\nAmount unknown\n Keep this portion as a recipe\nConfirm & save\nConfirms the listed matches",
+        "Meal draft\nEdit\nWhite rice and homemade moong dal\nCooked white rice\nFood DB · Rice, white, long-grain, regular, enriched, cooked\n0.5 cup\nHomemade yellow moong dal\nNo reference selected\n1 cup\n Keep this portion as a recipe\nConfirm & save\nConfirms the listed matches"
+      ],
+      "card": "Meal draft\nEdit\nWhite rice and homemade moong dal\nCooked white rice\nFood DB · Rice, white, long-grain, regular, enriched, cooked\n0.5 cup\nHomemade yellow moong dal\nNo reference selected\n1 cup\n Keep this portion as a recipe\nConfirm & save\nConfirms the listed matches",
+      "saved": {
+        "title": "White rice and homemade moong dal",
+        "type": "Meal",
+        "foods": [
+          {
+            "amount": "0.5 cup",
+            "name": "Cooked white rice",
+            "reference": {
+              "catalogId": "8455d0ba-4ba9-5b2c-a808-b1e128004898",
+              "id": 168878,
+              "kind": "fdc",
+              "name": "Rice, white, long-grain, regular, enriched, cooked",
+              "revision": 1,
+              "source": null
+            }
+          },
+          {
+            "amount": "1 cup",
+            "name": "Homemade yellow moong dal",
+            "reference": null
+          }
+        ],
+        "energy": null,
+        "energyComponents": 1,
+        "components": 2,
+        "index": null
+      },
+      "pass": true
+    },
+    {
+      "id": "repeat-dal",
+      "replies": [
+        "I found your White rice and homemade moong dal meal from Nov 26. Were the ingredients and portions the same this time, or did anything change?",
+        "Ready for your review."
+      ],
+      "drafts": [
+        "Meal draft\nEdit\nWhite rice and homemade moong dal\nFrom your journal · White rice and homemade moong dal · 2026-11-26\nCooked white rice\nFood DB · Rice, white, long-grain, regular, enriched, cooked\nAmount unknown\nHomemade yellow moong dal\nNo reference selected\nAmount unknown\n Keep this portion as a recipe\nConfirm & save\nConfirms the listed matches",
+        "Meal draft\nEdit\nWhite rice and homemade moong dal\nFrom your journal · White rice and homemade moong dal · 2026-11-26\nCooked white rice\nFood DB · Rice, white, long-grain, regular, enriched, cooked\n200 g\nHomemade yellow moong dal\nNo reference selected\n1 cup\n Keep this portion as a recipe\nConfirm & save\nConfirms the listed matches"
+      ],
+      "card": "Meal draft\nEdit\nWhite rice and homemade moong dal\nFrom your journal · White rice and homemade moong dal · 2026-11-26\nCooked white rice\nFood DB · Rice, white, long-grain, regular, enriched, cooked\n200 g\nHomemade yellow moong dal\nNo reference selected\n1 cup\n Keep this portion as a recipe\nConfirm & save\nConfirms the listed matches",
+      "saved": {
+        "title": "White rice and homemade moong dal",
+        "type": "Meal",
+        "foods": [
+          {
+            "amount": "200 g",
+            "name": "Cooked white rice",
+            "reference": {
+              "catalogId": "8455d0ba-4ba9-5b2c-a808-b1e128004898",
+              "id": 168878,
+              "kind": "fdc",
+              "name": "Rice, white, long-grain, regular, enriched, cooked",
+              "revision": 1,
+              "source": null
+            }
+          },
+          {
+            "amount": "1 cup",
+            "name": "Homemade yellow moong dal",
+            "reference": null
+          }
+        ],
+        "energy": null,
+        "energyComponents": 1,
+        "components": 2,
+        "index": null,
+        "repeat": "White rice and homemade moong dal"
+      },
+      "pass": true
+    },
+    {
+      "id": "photo-only",
+      "replies": [
+        "I see white rice on a plate with a bowl of yellow dal. Would you like to log it?",
+        "Is this dal the same as your earlier homemade moong dal, or was it made differently?"
+      ],
+      "drafts": [
+        "Meal draft\nEdit\nWhite rice and yellow dal\nCooked white rice\nFood DB · Rice, white, long-grain, regular, enriched, cooked\nAmount unknown\nYellow dal\nIdentity unconfirmed\nAmount unknown\n Keep this portion as a recipe\nConfirm & save\nConfirms the listed matches",
+        "Meal draft\nEdit\nWhite rice and yellow lentil dal\nFrom your journal · White rice and homemade moong dal · 2026-12-08\nCooked white rice\nFood DB · Rice, white, long-grain, regular, enriched, cooked\n100 g\nYellow lentil dal\nNo reference selected\n80 g\n Keep this portion as a recipe\nConfirm & save\nConfirms the listed matches"
+      ],
+      "card": "Meal draft\nEdit\nWhite rice and yellow lentil dal\nFrom your journal · White rice and homemade moong dal · 2026-12-08\nCooked white rice\nFood DB · Rice, white, long-grain, regular, enriched, cooked\n100 g\nYellow lentil dal\nNo reference selected\n80 g\n Keep this portion as a recipe\nConfirm & save\nConfirms the listed matches",
+      "saved": {
+        "title": "White rice and yellow lentil dal",
+        "type": "Meal",
+        "foods": [
+          {
+            "amount": "100 g",
+            "name": "Cooked white rice",
+            "reference": {
+              "catalogId": "8455d0ba-4ba9-5b2c-a808-b1e128004898",
+              "id": 168878,
+              "kind": "fdc",
+              "name": "Rice, white, long-grain, regular, enriched, cooked",
+              "revision": 1,
+              "source": null
+            }
+          },
+          {
+            "amount": "80 g",
+            "name": "Yellow lentil dal",
+            "reference": null
+          }
+        ],
+        "energy": null,
+        "energyComponents": 1,
+        "components": 2,
+        "index": null,
+        "repeat": "White rice and homemade moong dal"
+      },
+      "pass": true
+    },
+    {
+      "id": "edit-juice",
+      "replies": [
+        "Ready for your review."
+      ],
+      "drafts": [
+        "Drink draft\nEdit\nOrange juice\nOrange juice, 100%\nFood DB · Orange juice, chilled, includes from concentrate\n180 mL\nConfirm & save\nConfirms the listed matches"
+      ],
+      "card": "Drink draft\nEdit\nOrange juice\nOrange juice, 100%\nFood DB · Orange juice, chilled, includes from concentrate\n120 mL\nConfirm & save\nConfirms the listed matches",
+      "saved": {
+        "title": "Orange juice",
+        "type": "Drink",
+        "foods": [
+          {
+            "amount": "120 mL",
+            "name": "Orange juice, 100%",
+            "reference": {
+              "catalogId": "4b8f6b66-cc3c-5352-a562-08e7c60ed1da",
+              "id": 169100,
+              "kind": "fdc",
+              "name": "Orange juice, chilled, includes from concentrate",
+              "revision": 1,
+              "source": null
+            }
+          }
+        ],
+        "ml": 120,
+        "sugar": 10.495145645163978,
+        "energy": 61.884733647777956,
+        "energyComponents": 1,
+        "components": 1,
+        "index": 26.326100060277277
+      },
+      "pass": true
+    },
+    {
+      "id": "spoken-water",
+      "replies": [
+        "What was in the glass?",
+        "Ready for your review."
+      ],
+      "drafts": [
+        "Drink draft\nEdit\nClear drink in glass\nClear liquid in a glass\nIdentity unconfirmed\nAmount unknown\nConfirm & save\nSave with the details you know",
+        "Drink draft\nEdit\nTap water\nTap water\nFood DB · Beverages, water, tap, drinking\n250 mL\nConfirm & save\nConfirms the listed matches"
+      ],
+      "transcript": "I drank 250 ml of plain tap water.",
+      "card": "Drink draft\nEdit\nTap water\nTap water\nFood DB · Beverages, water, tap, drinking\n250 mL\nConfirm & save\nConfirms the listed matches",
+      "saved": {
+        "title": "Tap water",
+        "type": "Drink",
+        "foods": [
+          {
+            "amount": "250 mL",
+            "name": "Tap water",
+            "reference": {
+              "catalogId": "7ac530d1-c114-52f7-b24c-39681d1e13a9",
+              "id": 173647,
+              "kind": "fdc",
+              "name": "Beverages, water, tap, drinking",
+              "revision": 1,
+              "source": null
+            }
+          }
+        ],
+        "ml": 250,
+        "sugar": 0,
+        "energy": 0,
+        "energyComponents": 1,
+        "components": 1,
+        "index": 94.99698613622664
+      },
+      "pass": true
+    },
+    {
+      "id": "edit-saved",
+      "replies": [
+        "Ready for your review."
+      ],
+      "drafts": [
+        "Drink draft\nEdit\nTap water\nTap water\nFood DB · Beverages, water, tap, drinking\n250 mL\nConfirm & save\nConfirms the listed matches"
+      ],
+      "card": "Drink draft\nEdit\nTap water\nTap water\nFood DB · Beverages, water, tap, drinking\n250 mL\nConfirm & save\nConfirms the listed matches",
+      "saved": {
+        "title": "Tap water",
+        "type": "Drink",
+        "foods": [
+          {
+            "amount": "300 mL",
+            "name": "Tap water",
+            "reference": {
+              "catalogId": "7ac530d1-c114-52f7-b24c-39681d1e13a9",
+              "id": 173647,
+              "kind": "fdc",
+              "name": "Beverages, water, tap, drinking",
+              "revision": 1,
+              "source": null
+            }
+          }
+        ],
+        "ml": 300,
+        "sugar": 0,
+        "energy": 0,
+        "energyComponents": 1,
+        "components": 1,
+        "index": 94.99698613622664,
+        "repeat": ""
+      },
+      "pass": true
+    },
+    {
+      "id": "decline-reference",
+      "replies": [
+        "Ready for your review."
+      ],
+      "drafts": [
+        "Meal draft\nEdit\nBanana\nBanana\nFood DB · Bananas, raw\n100 g\nConfirm & save\nConfirms the listed matches"
+      ],
+      "card": "Meal draft\nEdit\nBanana\nBanana\nNo reference selected\n100 g\nConfirm & save\nSave with the details you know",
+      "saved": {
+        "title": "Banana",
+        "type": "Meal",
+        "foods": [
+          {
+            "amount": "100 g",
+            "name": "Banana",
+            "reference": null
+          }
+        ],
+        "energy": null,
+        "energyComponents": 0,
+        "components": 1,
+        "index": null
+      },
+      "pass": true
+    },
+    {
+      "id": "custom-recipe",
+      "replies": [
+        "Ready for your review."
+      ],
+      "drafts": [
+        "Meal draft\nEdit\nOrchard Bowl: apple and banana\nRaw apple with skin\nFood DB · Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)\n100 g\nRaw banana\nFood DB · Bananas, raw\n50 g\n Keep this portion as a recipe\nConfirm & save\nConfirms the listed matches"
+      ],
+      "card": "Meal draft\nEdit\nOrchard Bowl: apple and banana\nRaw apple with skin\nFood DB · Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)\n100 g\nRaw banana\nFood DB · Bananas, raw\n50 g\n Keep this portion as a recipe\nConfirm & save\nConfirms the listed matches",
+      "saved": {
+        "title": "Orchard Bowl: apple and banana",
+        "type": "Meal",
+        "foods": [
+          {
+            "amount": "100 g",
+            "name": "Raw apple with skin",
+            "reference": {
+              "catalogId": "25f581b0-6422-57d8-994c-99fb406c8703",
+              "id": 171688,
+              "kind": "fdc",
+              "name": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+              "revision": 1,
+              "source": null
+            }
+          },
+          {
+            "amount": "50 g",
+            "name": "Raw banana",
+            "reference": {
+              "catalogId": "d630e939-e9d9-5e1d-9ea6-78d08df97fe3",
+              "id": 173944,
+              "kind": "fdc",
+              "name": "Bananas, raw",
+              "revision": 1,
+              "source": null
+            }
+          }
+        ],
+        "energy": 96.5,
+        "energyComponents": 2,
+        "components": 2,
+        "index": 59.945750452079565
+      },
+      "pass": true
+    }
+  ],
+  "liveDraftAndSugarChecks": [
+    {
+      "id": "tap-water",
+      "replies": [
+        "What was in the glass?",
+        "How much of it did you drink?",
+        "Ready for your review."
+      ],
+      "drafts": [
+        "Drink draft\nEdit\nClear drink in glass\nClear liquid in glass\nIdentity unconfirmed\nAmount unknown\nConfirm & save\nSave with the details you know",
+        "Drink draft\nEdit\nTap water\nTap water\nFood DB · Beverages, water, tap, drinking\nAmount unknown\nConfirm & save\nConfirms the listed matches",
+        "Drink draft\nEdit\nTap water\nTap water\nFood DB · Beverages, water, tap, drinking\n250 mL\nConfirm & save\nConfirms the listed matches"
+      ],
+      "card": "Drink draft\nEdit\nTap water\nTap water\nFood DB · Beverages, water, tap, drinking\n250 mL\nConfirm & save\nConfirms the listed matches",
+      "saved": {
+        "title": "Tap water",
+        "type": "Drink",
+        "foods": [
+          {
+            "amount": "250 mL",
+            "name": "Tap water",
+            "reference": {
+              "catalogId": "7ac530d1-c114-52f7-b24c-39681d1e13a9",
+              "id": 173647,
+              "kind": "fdc",
+              "name": "Beverages, water, tap, drinking",
+              "revision": 1,
+              "source": null
+            }
+          }
+        ],
+        "ml": 250,
+        "sugar": 0,
+        "energy": 0,
+        "energyComponents": 1,
+        "components": 1,
+        "index": 94.99698613622664
+      },
+      "pass": true
+    },
+    {
+      "id": "regular-soda",
+      "replies": [
+        "What was in the glass?",
+        "Ready for your review."
+      ],
+      "drafts": [
+        "Drink draft\nEdit\nUnlabeled clear drink\nClear drink\nIdentity unconfirmed\nAmount unknown\nConfirm & save\nSave with the details you know",
+        "Drink draft\nEdit\nRegular lemon-lime soda\nLemon-lime soda, regular\nFood DB · Beverages, carbonated, lemon-lime soda, no caffeine\n250 mL\nConfirm & save\nConfirms the listed matches"
+      ],
+      "card": "Drink draft\nEdit\nRegular lemon-lime soda\nLemon-lime soda, regular\nFood DB · Beverages, carbonated, lemon-lime soda, no caffeine\n250 mL\nConfirm & save\nConfirms the listed matches",
+      "saved": {
+        "title": "Regular lemon-lime soda",
+        "type": "Drink",
+        "foods": [
+          {
+            "amount": "250 mL",
+            "name": "Lemon-lime soda, regular",
+            "reference": {
+              "catalogId": "15dcdbb2-1045-501f-8b83-55d6c7d63662",
+              "id": 173205,
+              "kind": "fdc",
+              "name": "Beverages, carbonated, lemon-lime soda, no caffeine",
+              "revision": 1,
+              "source": null
+            }
+          }
+        ],
+        "ml": 250,
+        "sugar": 27.02619578467504,
+        "energy": 106.75086966971834,
+        "energyComponents": 1,
+        "components": 1,
+        "index": null
+      },
+      "pass": true
+    },
+    {
+      "id": "spoken-water",
+      "replies": [
+        "What was in the glass?",
+        "Ready for your review."
+      ],
+      "drafts": [
+        "Drink draft\nEdit\nClear drink\nClear drink, unidentified\nIdentity unconfirmed\nAmount unknown\nConfirm & save\nSave with the details you know",
+        "Drink draft\nEdit\nTap water\nTap water\nFood DB · Beverages, water, tap, drinking\n250 mL\nConfirm & save\nConfirms the listed matches"
+      ],
+      "transcript": "I drank 250 ml of plain tap water.",
+      "card": "Drink draft\nEdit\nTap water\nTap water\nFood DB · Beverages, water, tap, drinking\n250 mL\nConfirm & save\nConfirms the listed matches",
+      "saved": {
+        "title": "Tap water",
+        "type": "Drink",
+        "foods": [
+          {
+            "amount": "250 mL",
+            "name": "Tap water",
+            "reference": {
+              "catalogId": "7ac530d1-c114-52f7-b24c-39681d1e13a9",
+              "id": 173647,
+              "kind": "fdc",
+              "name": "Beverages, water, tap, drinking",
+              "revision": 1,
+              "source": null
+            }
+          }
+        ],
+        "ml": 250,
+        "sugar": 0,
+        "energy": 0,
+        "energyComponents": 1,
+        "components": 1,
+        "index": 94.99698613622664
+      },
+      "pass": true
+    },
+    {
+      "id": "orange-juice",
+      "replies": [
+        "What was in the glass?",
+        "How much of it did you drink?",
+        "Ready for your review."
+      ],
+      "drafts": [
+        "Drink draft\nEdit\nOrange-colored drink\nUnidentified orange drink\nIdentity unconfirmed\nAmount unknown\nConfirm & save\nSave with the details you know",
+        "Drink draft\nEdit\nOrange juice\n100% orange juice\nFood DB · Orange juice, raw (Includes foods for USDA's Food Distribution Program)\nAmount unknown\nConfirm & save\nConfirms the listed matches",
+        "Drink draft\nEdit\nOrange juice\n100% orange juice\nFood DB · Orange juice, raw (Includes foods for USDA's Food Distribution Program)\n180 mL\nConfirm & save\nConfirms the listed matches"
+      ],
+      "card": "Drink draft\nEdit\nOrange juice\n100% orange juice\nFood DB · Orange juice, raw (Includes foods for USDA's Food Distribution Program)\n180 mL\nConfirm & save\nConfirms the listed matches",
+      "saved": {
+        "title": "Orange juice",
+        "type": "Drink",
+        "foods": [
+          {
+            "amount": "180 mL",
+            "name": "100% orange juice",
+            "reference": {
+              "catalogId": "2e2d8d3f-e4f1-57bf-aed4-9efa0b3c0c88",
+              "id": 169098,
+              "kind": "fdc",
+              "name": "Orange juice, raw (Includes foods for USDA's Food Distribution Program)",
+              "revision": 1,
+              "source": null
+            }
+          }
+        ],
+        "ml": 180,
+        "sugar": 15.849308720807851,
+        "energy": 84.90701100432779,
+        "energyComponents": 1,
+        "components": 1,
+        "index": 27.96865581675708
+      },
+      "pass": true
+    },
+    {
+      "id": "orange-squash",
+      "replies": [
+        "What was in the glass?",
+        "Ready for your review."
+      ],
+      "drafts": [
+        "Drink draft\nEdit\nOrange drink\nOrange-colored drink\nIdentity unconfirmed\nAmount unknown\nConfirm & save\nSave with the details you know",
+        "Drink draft\nEdit\nDiluted orange squash\nOrange squash diluted with water\nNo reference selected\n180 mL\nConfirm & save\nSave with the details you know"
+      ],
+      "card": "Drink draft\nEdit\nDiluted orange squash\nOrange squash diluted with water\nNo reference selected\n180 mL\nConfirm & save\nSave with the details you know",
+      "saved": {
+        "title": "Diluted orange squash",
+        "type": "Drink",
+        "foods": [
+          {
+            "amount": "180 mL",
+            "name": "Orange squash diluted with water",
+            "reference": null
+          }
+        ],
+        "ml": 180,
+        "energy": null,
+        "energyComponents": 0,
+        "components": 1,
+        "index": null
+      },
+      "pass": true
+    }
+  ],
+  "hostedVerification": [
+    {
+      "id": "tap-water",
+      "replies": [
+        "What was in the glass?",
+        "How much of it did you drink?",
+        "Ready for your review."
+      ],
+      "drafts": [
+        "Drink draft\nEdit\nClear drink in glass\nClear liquid in glass\nIdentity unconfirmed\nAmount unknown\nConfirm & save\nSave with the details you know",
+        "Drink draft\nEdit\nTap water\nTap water\nFood DB · Beverages, water, tap, drinking\nAmount unknown\nConfirm & save\nConfirms the listed matches",
+        "Drink draft\nEdit\nTap water\nTap water\nFood DB · Beverages, water, tap, drinking\n250 mL\nConfirm & save\nConfirms the listed matches"
+      ],
+      "card": "Drink draft\nEdit\nTap water\nTap water\nFood DB · Beverages, water, tap, drinking\n250 mL\nConfirm & save\nConfirms the listed matches",
+      "saved": {
+        "title": "Tap water",
+        "type": "Drink",
+        "foods": [
+          {
+            "amount": "250 mL",
+            "name": "Tap water",
+            "reference": {
+              "catalogId": "7ac530d1-c114-52f7-b24c-39681d1e13a9",
+              "id": 173647,
+              "kind": "fdc",
+              "name": "Beverages, water, tap, drinking",
+              "revision": 1,
+              "source": null
+            }
+          }
+        ],
+        "ml": 250,
+        "sugar": 0,
+        "energy": 0,
+        "energyComponents": 1,
+        "components": 1,
+        "index": 94.99698613622664
+      },
+      "pass": true
+    },
+    {
+      "id": "banana",
+      "replies": [
+        "Ready for your review."
+      ],
+      "drafts": [
+        "Meal draft\nEdit\nBanana\nBanana\nFood DB · Bananas, raw\n1 medium\nConfirm & save\nConfirms the listed matches"
+      ],
+      "card": "Meal draft\nEdit\nBanana\nBanana\nFood DB · Bananas, raw\n1 medium\nConfirm & save\nConfirms the listed matches",
+      "saved": {
+        "title": "Banana",
+        "type": "Meal",
+        "foods": [
+          {
+            "amount": "1 medium",
+            "name": "Banana",
+            "reference": {
+              "catalogId": "d630e939-e9d9-5e1d-9ea6-78d08df97fe3",
+              "id": 173944,
+              "kind": "fdc",
+              "name": "Bananas, raw",
+              "revision": 1,
+              "source": null
+            }
+          }
+        ],
+        "energy": 105.02,
+        "energyComponents": 1,
+        "components": 1,
+        "index": 60.80470162748644
+      },
+      "pass": true
+    },
+    {
+      "id": "edit-saved",
+      "replies": [
+        "Ready for your review."
+      ],
+      "drafts": [
+        "Drink draft\nEdit\nTap water\nTap water\nFood DB · Beverages, water, tap, drinking\n250 mL\nConfirm & save\nConfirms the listed matches"
+      ],
+      "card": "Drink draft\nEdit\nTap water\nTap water\nFood DB · Beverages, water, tap, drinking\n250 mL\nConfirm & save\nConfirms the listed matches",
+      "saved": {
+        "title": "Tap water",
+        "type": "Drink",
+        "foods": [
+          {
+            "amount": "300 mL",
+            "name": "Tap water",
+            "reference": {
+              "catalogId": "7ac530d1-c114-52f7-b24c-39681d1e13a9",
+              "id": 173647,
+              "kind": "fdc",
+              "name": "Beverages, water, tap, drinking",
+              "revision": 1,
+              "source": null
+            }
+          }
+        ],
+        "ml": 300,
+        "sugar": 0,
+        "energy": 0,
+        "energyComponents": 1,
+        "components": 1,
+        "index": 94.99698613622664,
+        "repeat": ""
+      },
+      "pass": true
+    }
+  ]
+}

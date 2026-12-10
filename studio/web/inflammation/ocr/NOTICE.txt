@@ -1,0 +1,16 @@
+Browser-local English menu OCR
+
+Engine: tesseract.js-core 6.0.0 by the Tesseract.js contributors, Apache-2.0.
+The baseline LSTM WebAssembly/JavaScript core is copied verbatim from the npm
+release (tesseract-core-lstm.wasm.js). SHA-256 of the release artifact:
+775a35df6f2ae100e02609443e6bd5cafcd07983dd6175454ca4a432a7730687
+https://github.com/naptha/tesseract.js-core
+
+Language: English LSTM traineddata, 4.0.0_best_int from npm package
+@tesseract.js-data/eng 1.0.0, Apache-2.0. The unmodified gzip artifact is
+base64-encoded to fit this Site's text asset format. SHA-256 of upstream gzip:
+45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91
+https://github.com/naptha/tessdata
+https://www.npmjs.com/package/@tesseract.js-data/eng/v/1.0.0
+
+The adjacent LICENSE.txt contains the Apache License, Version 2.0.

@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import {mealShortcutJournal} from "../studio/patient-studio/meal-shortcut.mjs";
+
+globalThis.AVOCADO_HOSTED = true;
+globalThis.addEventListener = () => {};
+const {journalStorage} = await import("../studio/patient-studio/persistence.mjs");
+let state = {profiles: {a: "First", b: "Second"}, profile: "a", entries: []};
+let revision = 1;
+let respond;
+globalThis.fetch = async (_, options = {}) => {
+  if (!options.method) return Response.json({state, revision}, {headers: {"x-avocado-journal": "test-account"}});
+  const update = JSON.parse(options.body);
+  assert.equal(update.revision, revision);
+  await new Promise(resolve => { respond = resolve; });
+  if (offline) throw Error("Offline");
+  state = update.state;
+  return Response.json({revision: ++revision});
+};
+
+let offline = true;
+const storage = journalStorage({encode: JSON.stringify, decode: JSON.parse, onStatus() {}});
+let db = await storage.read();
+const meals = mealShortcutJournal(() => db, storage, () => {});
+const profile = meals.context();
+const id = crypto.randomUUID();
+const photo = "data:image/jpeg;base64,/9j/2Q==";
+const stamp = Date.now();
+let confirmed = false;
+const failed = meals.save(id, profile, stamp, photo).then(() => { confirmed = true; });
+assert.equal(confirmed, false);
+respond();
+await assert.rejects(failed, /connection/);
+assert.equal(state.entries.length, 0);
+assert.equal(db.entries.length, 1);
+
+offline = false;
+const retry = meals.save(id, profile, stamp, photo).then(() => { confirmed = true; });
+assert.equal(confirmed, false);
+respond();
+await retry;
+assert.equal(confirmed, true);
+db = await storage.read();
+assert.equal(db.entries.length, 1);
+assert.equal(db.entries[0].before.src, photo);
+assert.equal(db.entries[0].p, "a");
+await meals.save(id, profile, stamp, photo);
+db.profile = "b";
+await assert.rejects(meals.save(id, profile, stamp, photo), /Switch back/);
+assert.equal(db.entries.length, 1);
+console.log("Passed journal acknowledgment, failure, retry, reload, duplicate and profile-switch checks.");

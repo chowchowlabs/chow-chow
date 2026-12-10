@@ -1,0 +1,54 @@
+/* Shared by the signed-out screen, journal, and every sheet. */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#faf9f6, #171a18);
+  --panel: light-dark(#fffefa, #242522);
+  --ink: light-dark(#282722, #f5f2eb);
+  --dim: light-dark(#605d55, #c6c3b9);
+  --line: light-dark(#d1cdc3, #4f504a);
+  --field-edge: light-dark(#868379, #818279);
+  --interactive: var(--ink);
+  --inverse: #35352f;
+  --wash: light-dark(#edeae3, #333531);
+  --action: light-dark(#9e3428, #ffae99);
+  --action-hover: light-dark(#802b21, #ffc2b2);
+  --on-action: light-dark(#fffaf5, #301a14);
+  --key-edge: light-dark(#68271f, #845448);
+  --focus: light-dark(#185b89, #97cff3);
+  --danger: light-dark(#942c30, #ffb2af);
+  --control-radius: 3px;
+  --surface-radius: 6px;
+  --heading: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+:root[data-appearance="light"] { color-scheme: light; }
+:root[data-appearance="dark"] { color-scheme: dark; }
+.access-page {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  margin: 0;
+  padding: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 var(--sans);
+}
+.access-page *, .access-page *::after { box-sizing: border-box; }
+.access-page main {
+  width: min(100%,390px);
+  padding: clamp(22px,6vw,36px);
+  border: 1px solid var(--line);
+  border-radius: var(--surface-radius);
+  background: var(--panel);
+}
+.access-page h1 { margin: 12px 0 5px; font: 600 36px/1.1 var(--heading); }
+.access-page p { margin: 0 0 22px; color: var(--dim); }
+.access-page form { display: grid; gap: 8px; }
+.access-page label { font-weight: 600; }
+.access-page :is(input,button) { min-height: 44px; width: 100%; padding: 8px 12px; font: inherit; border-radius: var(--control-radius); }
+.access-page input { border: 1px solid var(--field-edge); color: var(--ink); background: var(--paper); }
+.access-page button { border: 1px solid var(--action); background: var(--action); color: var(--on-action); font-weight: 650; box-shadow: 0 2px 0 var(--key-edge); cursor: pointer; }
+.access-page button:hover { background: var(--action-hover); }
+.access-page :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.access-page .error { color: var(--danger); }

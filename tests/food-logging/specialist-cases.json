@@ -1,0 +1,58 @@
+[
+  {
+    "id": "one-photo-two-corrections",
+    "turns": [
+      {"say":"What foods are on my plate?","action":"inspect"},
+      {"say":"Wait, I only ate half the rice.","action":"correct","food":0,"quantity":0.5},
+      {"say":"Actually, a third.","action":"correct","food":0,"quantity":0.3333333333333333},
+      {"say":"Log it.","action":"save"}
+    ],
+    "photos":1,"entries":1,"eaten":[[60,90],null]
+  },
+  {
+    "id":"retry-blurry-photo","blurryFirst":true,
+    "turns":[{"say":"What's on my plate?","action":"inspect"},{"say":"Can you try it again?","action":"inspect"},{"say":"Save this meal.","action":"save"}],
+    "photos":2,"entries":1,"eaten":[null,null]
+  },
+  {
+    "id":"duplicate-save-after-reload","reloadAfter":2,
+    "turns":[{"say":"Look at my lunch.","action":"inspect"},{"say":"I ate half the rice.","action":"correct","food":0,"quantity":0.5},{"say":"Log it.","action":"save"},{"say":"Log it.","action":"save"}],
+    "photos":1,"entries":1,"eaten":[[90,135],null]
+  },
+  {
+    "id":"ambiguous-reference","turns":[{"say":"What foods are on my plate?","action":"inspect"},{"say":"I had half.","action":"clarify"},{"say":"Don't save it.","actions":["general","clarify"]}],
+    "photos":1,"entries":0,"eaten":[null,null]
+  },
+  {
+    "id":"zero-is-known","turns":[{"say":"What's on my plate?","action":"inspect"},{"say":"I ate none of the dal.","action":"correct","food":1,"quantity":0},{"say":"Save it.","action":"save"}],
+    "photos":1,"entries":1,"eaten":[null,[0,0]]
+  },
+  {
+    "id":"reported-grams","turns":[{"say":"What's on my plate?","action":"inspect"},{"say":"I had 55 grams of dal.","action":"correct","food":1,"quantity":55,"unit":"grams"},{"say":"Log it.","action":"save"}],
+    "photos":1,"entries":1,"eaten":[null,[55,55]]
+  },
+  {
+    "id":"conditional-save","turns":[{"say":"What's on my plate?","action":"inspect"},{"say":"What happens if I log this?","actions":["general","clarify"]}],
+    "photos":1,"entries":0,"eaten":[null,null]
+  },
+  {
+    "id":"parallel-corrections","parallel":true,"turns":[{"say":"What's on my plate?","action":"inspect"},{"say":"I ate half the rice.","action":"correct","food":0,"quantity":0.5},{"say":"Actually a third.","action":"correct","food":0,"quantity":0.3333333333333333},{"say":"Log it.","action":"save"}],
+    "photos":1,"entries":1,"eaten":[[60,90],null]
+  },
+  {
+    "id":"failed-save-retry","failFirstSave":true,"turns":[{"say":"What's on my plate?","action":"inspect"},{"say":"I ate half the rice.","action":"correct","food":0,"quantity":0.5},{"say":"Save it.","action":"save","error":true},{"say":"Save it.","action":"save"}],
+    "photos":1,"entries":1,"eaten":[[90,135],null]
+  },
+  {
+    "id":"description-with-intake-and-save","turns":[{"say":"Log my lunch. I ate 100 grams of rice. There was also dal on the plate.","action":"describe","save":true,"intake":{"food":0,"unit":"grams","quantity":100}}],
+    "photos":0,"entries":1,"eaten":[[100,100],null]
+  },
+  {
+    "id":"mentioned-side-is-not-consumption","turns":[{"say":"What is on my plate?","action":"inspect"},{"say":"I ate half the rice. The dal was also on the plate.","action":"correct","food":0,"quantity":0.5},{"say":"Log it.","action":"save"}],
+    "photos":1,"entries":1,"eaten":[[90,135],null]
+  },
+  {
+    "id":"save-and-check-calories","turns":[{"say":"What is on my plate?","action":"inspect"},{"say":"Log this meal and tell me the calories.","actions":["save","nutrition"],"save":true,"nutrition":true,"receiptIncludes":["130 kcal","couldn’t verify nutrition for yellow dal"]}],
+    "photos":1,"entries":1,"eaten":[null,null]
+  }
+]

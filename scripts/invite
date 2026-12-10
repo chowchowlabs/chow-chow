@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+umask 077
+mkdir -p .secrets
+file=$(mktemp .secrets/access-XXXXXXXX)
+command=invite
+if [ "${1:-}" = "--rotate" ]; then command=rotate; shift; fi
+if docker compose run --rm -T migrate python -m companion.admin "$command" "$@" > "$file"; then
+  echo "Access ID saved in $file"
+else
+  rm -f "$file"
+  exit 1
+fi

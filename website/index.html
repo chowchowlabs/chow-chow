@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#261933">
+  <meta name="description" content="Chocho is an open-source food journal you can talk to. Start with a photo or a few words, clarify portions, and keep a record you can come back to.">
+  <meta property="og:title" content="Chocho | A food journal you can talk to">
+  <meta property="og:description" content="Start with a photo or a few words. Keep the meal you actually ate.">
+  <link rel="icon" href="assets/chocho-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="demo.js" defer></script>
+  <title>Chocho | A food journal you can talk to</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .7a11.3 11.3 0 0 0-3.57 22.02c.56.1.77-.24.77-.54v-2.11c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.03-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.4-1.22.72-1.5-2.5-.28-5.14-1.25-5.14-5.58 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.09-1.16 3.09-1.16.61 1.55.22 2.7.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.34-2.64 5.3-5.15 5.58.4.35.76 1.03.76 2.09v3.1c0 .3.2.65.77.54A11.3 11.3 0 0 0 12 .7Z"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><path d="M8 6l1.5-2h5L16 6h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-3 0h6"/></symbol>
+    <symbol id="text" viewBox="0 0 24 24"><path d="M6 5h12M12 5v14m-3 0h6M6 5v3m12-3v3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></symbol>
+    <symbol id="journal" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 7h4m-4 5h4m-4 5h4m4-9h5m-5 4h5"/></symbol>
+    <symbol id="glasses" viewBox="0 0 24 24"><circle cx="6" cy="14" r="4"/><circle cx="18" cy="14" r="4"/><path d="M10 14a2 2 0 0 1 4 0M2 13l2-7m18 7-2-7"/></symbol>
+  </svg>
+
+  <div class="topbar">
+    <header class="shell header">
+      <a class="brand" href="./"><img src="assets/chocho-mark.svg" alt="" width="36" height="36"><span>chocho</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#how">How it works</a>
+        <a href="#source">Open source</a>
+        <a class="nav-github" href="https://github.com/chowchowlabs/chocho"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a>
+      </nav>
+    </header>
+  </div>
+  <main id="main">
+    <div class="first">
+      <section class="shell hero" aria-labelledby="headline">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Open-source food journal</p>
+          <h1 id="headline">A food journal<br class="wide"> you can <em>talk to.</em></h1>
+          <p class="intro">Snap a photo or say what you ate. Chocho helps fill in the details, then lets you decide what goes in your journal.</p>
+          <div class="actions">
+            <a class="button solid" href="#how">Try an example</a>
+            <a class="button outline" href="https://github.com/chowchowlabs/chocho"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> View the code</a>
+          </div>
+        </div>
+        <figure class="hero-image">
+          <img src="assets/at-the-table.jpg" alt="Rice, chickpeas, roasted squash and greens on a plate beside a pair of glasses" width="896" height="1120" fetchpriority="high">
+          <figcaption><span class="photo-icon"><svg class="icon" aria-hidden="true"><use href="#photo"/></svg></span><span>“Log lunch. I only ate half the rice.”</span></figcaption>
+        </figure>
+      </section>
+      <div class="shell platforms" aria-label="Supported ways to use Chocho">
+        <span><svg class="icon" aria-hidden="true"><use href="#journal"/></svg> Web and iPhone</span>
+        <span><svg class="icon" aria-hidden="true"><use href="#glasses"/></svg> Optional Meta glasses</span>
+        <span><svg class="icon" aria-hidden="true"><use href="#check"/></svg> Review before saving</span>
+      </div>
+    </div>
+
+    <section class="workflow" id="how" aria-labelledby="workflow-title">
+      <div class="shell work-grid">
+        <div>
+          <p class="eyebrow ink">How it works</p>
+          <h2 id="workflow-title">From plate to journal.</h2>
+          <ol class="steps">
+            <li><h3>Start with what you have</h3><p>Take a photo, say what you ate, or type it in.</p></li>
+            <li><h3>Fill in the details</h3><p>Chocho can ask about an ingredient or portion when it’s unclear.</p></li>
+            <li><h3>Make it yours</h3><p>Review the food and portions, then confirm the entry.</p></li>
+          </ol>
+        </div>
+
+        <div class="demo">
+          <div class="demo-head">
+            <div class="demo-brand"><img src="assets/chocho-mark.svg" alt="" width="35" height="35"><strong>Lunch with Chocho</strong></div>
+            <span class="demo-label">Interactive example</span>
+          </div>
+          <fieldset>
+            <legend>How would you start?</legend>
+            <div class="modes">
+              <label><input type="radio" name="mode" value="photo" checked><span><svg class="icon" aria-hidden="true"><use href="#photo"/></svg> Photo</span></label>
+              <label><input type="radio" name="mode" value="voice"><span><svg class="icon" aria-hidden="true"><use href="#mic"/></svg> Voice</span></label>
+              <label><input type="radio" name="mode" value="text"><span><svg class="icon" aria-hidden="true"><use href="#text"/></svg> Text</span></label>
+            </div>
+          </fieldset>
+          <div class="conversation">
+            <div class="message" id="starter"><img src="assets/at-the-table.jpg" alt="Example lunch photo" width="48" height="48"><span>Can you log this lunch?</span></div>
+            <p class="reply" id="reply">I see chickpeas, squash, greens and rice. How much of the rice did you eat?</p>
+            <div class="portion" id="portion">
+              <button type="button" data-answer="Half">Half</button>
+              <button type="button" data-answer="All">All</button>
+            </div>
+            <div class="draft" id="draft" hidden>
+              <div><strong>Lunch</strong><p id="summary"></p></div>
+              <button type="button" class="save" id="confirm">Confirm example</button>
+            </div>
+            <p id="demo-status" class="demo-status" aria-live="polite"></p>
+            <button class="reset" id="reset" type="button" hidden>Start over</button>
+          </div>
+          <noscript><p class="noscript">Enable JavaScript to try the example.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="source" id="source" aria-labelledby="source-title">
+      <div class="shell source-grid">
+        <div>
+          <p class="eyebrow ink">Open source</p>
+          <h2 id="source-title">Build on Chocho.</h2>
+          <p>Explore the journal, web app, and iPhone companion. Run your own instance or help make the next meal easier to log.</p>
+          <div class="actions">
+            <a class="button dark" href="https://github.com/chowchowlabs/chocho"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> Browse GitHub</a>
+            <a class="plain" href="https://github.com/chowchowlabs/chocho#run-locally">Self-hosting guide</a>
+          </div>
+        </div>
+        <div class="logo-card">
+          <img src="assets/chocho-logo.svg" alt="Chocho logo with two open C shapes" width="299" height="80" loading="lazy">
+          <a class="plain" href="assets/chocho-logo.svg" download>Download logo SVG</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <a class="brand" href="./"><img src="assets/chocho-mark.svg" alt="" width="29" height="29"><span>chocho</span></a>
+    <a href="https://github.com/chowchowlabs/chocho/blob/main/LICENSE">MIT license</a>
+  </footer>
+</body>
+</html>

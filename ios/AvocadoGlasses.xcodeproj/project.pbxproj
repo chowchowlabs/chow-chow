@@ -1,0 +1,370 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A4C0AD000000000000000015 /* AvocadoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000005 /* AvocadoApp.swift */; };
+		A4C0AD000000000000000016 /* AvoSpeaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000006 /* AvoSpeaker.swift */; };
+		A4C0AD000000000000000017 /* AvocadoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000005 /* AvocadoApp.swift */; };
+		A4C0AD000000000000000018 /* AvoSpeaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000006 /* AvoSpeaker.swift */; };
+		A4C0AD000000000000000019 /* GlassesCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000007 /* GlassesCamera.swift */; };
+		A4C0AD00000000000000001A /* GlassesCheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000008 /* GlassesCheckView.swift */; };
+		A4C0AD00000000000000001D /* GlassesCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000007 /* GlassesCamera.swift */; };
+		A4C0AD00000000000000001E /* GlassesCheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000008 /* GlassesCheckView.swift */; };
+		A4C0AD00000000000000001F /* GlassesMicrophone.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD00000000000000000D /* GlassesMicrophone.swift */; };
+		A4C0AD000000000000000020 /* GlassesMicrophone.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD00000000000000000D /* GlassesMicrophone.swift */; };
+		A4C0AD000000000000000034 /* MWDATCore in Frameworks */ = {isa = PBXBuildFile; productRef = A4C0AD000000000000000032 /* MWDATCore */; };
+		A4C0AD000000000000000035 /* MWDATCamera in Frameworks */ = {isa = PBXBuildFile; productRef = A4C0AD000000000000000033 /* MWDATCamera */; };
+		A4C0AD000000000000000036 /* MWDATCore in Frameworks */ = {isa = PBXBuildFile; productRef = A4C0AD000000000000000038 /* MWDATCore */; };
+		A4C0AD000000000000000037 /* MWDATCamera in Frameworks */ = {isa = PBXBuildFile; productRef = A4C0AD000000000000000039 /* MWDATCamera */; };
+		A4C0AD000000000000000050 = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000040; };
+		A4C0AD000000000000000051 = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000041; };
+		A4C0AD000000000000000052 = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000042; };
+		A4C0AD000000000000000053 = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000043; };
+		A4C0AD000000000000000054 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000044 /* Assets.xcassets */; };
+		A4C0AD000000000000000071 = {isa = PBXBuildFile; productRef = A4C0AD000000000000000072; };
+		A4C0AD000000000000000075 /* LocalWhisper.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000074; };
+		A4C0AD000000000000000077 /* Whisper-Licenses.txt in Resources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000076; };
+		A4C0AD000000000000000081 /* TalkToAvoShortcut.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000080; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A4C0AD000000000000000005 /* AvocadoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvocadoApp.swift; sourceTree = "<group>"; };
+		A4C0AD000000000000000006 /* AvoSpeaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvoSpeaker.swift; sourceTree = "<group>"; };
+		A4C0AD000000000000000007 /* GlassesCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesCamera.swift; sourceTree = "<group>"; };
+		A4C0AD000000000000000008 /* GlassesCheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesCheckView.swift; sourceTree = "<group>"; };
+		A4C0AD000000000000000009 /* GlassesInfo.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = GlassesInfo.plist; sourceTree = "<group>"; };
+		A4C0AD00000000000000000A /* GlassesCheck.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GlassesCheck.entitlements; sourceTree = "<group>"; };
+		A4C0AD00000000000000000B /* Avocado.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Avocado.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A4C0AD00000000000000000C /* Glasses Check.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Glasses Check.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A4C0AD00000000000000000D /* GlassesMicrophone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesMicrophone.swift; sourceTree = "<group>"; };
+		A4C0AD00000000000000000E /* AvocadoInfo.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = AvocadoInfo.plist; sourceTree = "<group>"; };
+		A4C0AD000000000000000028 /* AvocadoGlasses/Avocado.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = AvocadoGlasses/Avocado.xcconfig; sourceTree = SOURCE_ROOT; };
+		A4C0AD000000000000000029 /* AvocadoGlasses/GlassesCheck.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = AvocadoGlasses/GlassesCheck.xcconfig; sourceTree = SOURCE_ROOT; };
+		A4C0AD000000000000000040 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionView.swift; sourceTree = "<group>"; };
+		A4C0AD000000000000000041 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionBrowser.swift; sourceTree = "<group>"; };
+		A4C0AD000000000000000042 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesDictation.swift; sourceTree = "<group>"; };
+		A4C0AD000000000000000043 = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = ../studio/patient-studio/GlassesChat.js; sourceTree = SOURCE_ROOT; };
+		A4C0AD000000000000000044 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A4C0AD000000000000000074 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalWhisper.swift; sourceTree = "<group>"; };
+		A4C0AD000000000000000076 = {isa = PBXFileReference; lastKnownFileType = text; path = "Whisper-Licenses.txt"; sourceTree = "<group>"; };
+		A4C0AD000000000000000080 /* TalkToAvoShortcut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TalkToAvoShortcut.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+		A4C0AD000000000000000060 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A4C0AD000000000000000077, A4C0AD000000000000000053, A4C0AD000000000000000054 /* Assets.xcassets in Resources */,); runOnlyForDeploymentPostprocessing = 0; };
+
+		A4C0AD000000000000000073 = {
+            isa = PBXShellScriptBuildPhase;
+            name = "Bundle Whisper model";
+            buildActionMask = 2147483647;
+            files = ();
+            inputPaths = ("$(SRCROOT)/scripts/bundle-whisper-model.sh",);
+            outputPaths = ("$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ggml-base-q5_1.bin",);
+            shellPath = /bin/sh;
+            shellScript = "\"$SCRIPT_INPUT_FILE_0\" \"$SCRIPT_OUTPUT_FILE_0\"";
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+/* Begin PBXFrameworksBuildPhase section */
+		A4C0AD000000000000000014 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A4C0AD000000000000000034 /* MWDATCore in Frameworks */,
+				A4C0AD000000000000000035 /* MWDATCamera in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A4C0AD000000000000000030 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A4C0AD000000000000000071 /* WhisperRuntime in Frameworks */,
+				A4C0AD000000000000000036 /* MWDATCore in Frameworks */,
+				A4C0AD000000000000000037 /* MWDATCamera in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A4C0AD000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				A4C0AD000000000000000003 /* AvocadoGlasses */,
+				A4C0AD000000000000000004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A4C0AD000000000000000003 /* AvocadoGlasses */ = {
+			isa = PBXGroup;
+			children = (
+				A4C0AD000000000000000080 /* TalkToAvoShortcut.swift */,
+				A4C0AD000000000000000040 /* CompanionView.swift */,
+				A4C0AD000000000000000041 /* CompanionBrowser.swift */,
+				A4C0AD000000000000000042 /* GlassesDictation.swift */,
+				A4C0AD000000000000000074 /* LocalWhisper.swift */,
+				A4C0AD000000000000000076 /* Whisper-Licenses.txt */,
+				A4C0AD000000000000000043 /* GlassesChat.js */,
+				A4C0AD000000000000000044 /* Assets.xcassets */,
+				A4C0AD000000000000000005 /* AvocadoApp.swift */,
+				A4C0AD000000000000000006 /* AvoSpeaker.swift */,
+				A4C0AD000000000000000007 /* GlassesCamera.swift */,
+				A4C0AD00000000000000000D /* GlassesMicrophone.swift */,
+				A4C0AD000000000000000008 /* GlassesCheckView.swift */,
+				A4C0AD00000000000000000E /* AvocadoInfo.plist */,
+				A4C0AD000000000000000009 /* GlassesInfo.plist */,
+				A4C0AD00000000000000000A /* GlassesCheck.entitlements */,
+				A4C0AD000000000000000028 /* AvocadoGlasses/Avocado.xcconfig */,
+				A4C0AD000000000000000029 /* AvocadoGlasses/GlassesCheck.xcconfig */,
+			);
+			path = AvocadoGlasses;
+			sourceTree = "<group>";
+		};
+		A4C0AD000000000000000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A4C0AD00000000000000000B /* Avocado.app */,
+				A4C0AD00000000000000000C /* Glasses Check.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A4C0AD000000000000000010 /* Avocado */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A4C0AD000000000000000026 /* Build configuration list for PBXNativeTarget "Avocado" */;
+			buildPhases = (
+				A4C0AD000000000000000012 /* Sources */,
+				A4C0AD000000000000000073 /* Bundle Whisper model */,
+				A4C0AD000000000000000060 /* Resources */,
+				A4C0AD000000000000000030 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Avocado";
+			packageProductDependencies = (
+				A4C0AD000000000000000072 /* WhisperRuntime */,
+				A4C0AD000000000000000038 /* MWDATCore */,
+				A4C0AD000000000000000039 /* MWDATCamera */,
+			);
+			productName = "Avocado";
+			productReference = A4C0AD00000000000000000B /* Avocado.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A4C0AD000000000000000011 /* Glasses Check */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A4C0AD000000000000000027 /* Build configuration list for PBXNativeTarget "Glasses Check" */;
+			buildPhases = (
+				A4C0AD000000000000000013 /* Sources */,
+				A4C0AD000000000000000014 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Glasses Check";
+			packageProductDependencies = (
+				A4C0AD000000000000000032 /* MWDATCore */,
+				A4C0AD000000000000000033 /* MWDATCamera */,
+			);
+			productName = "Glasses Check";
+			productReference = A4C0AD00000000000000000C /* Glasses Check.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A4C0AD000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 2640;
+				LastUpgradeCheck = 2640;
+			};
+			buildConfigurationList = A4C0AD000000000000000025 /* Build configuration list for PBXProject "AvocadoGlasses" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A4C0AD000000000000000002;
+			packageReferences = (
+				A4C0AD000000000000000070 /* WhisperRuntime */,
+				A4C0AD000000000000000031 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */,
+			);
+			productRefGroup = A4C0AD000000000000000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A4C0AD000000000000000010 /* Avocado */,
+				A4C0AD000000000000000011 /* Glasses Check */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A4C0AD000000000000000012 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A4C0AD000000000000000081 /* TalkToAvoShortcut.swift in Sources */,
+				A4C0AD000000000000000050 /* CompanionView.swift in Sources */,
+				A4C0AD000000000000000051 /* CompanionBrowser.swift in Sources */,
+				A4C0AD000000000000000052 /* GlassesDictation.swift in Sources */,
+				A4C0AD000000000000000075 /* LocalWhisper.swift in Sources */,
+				A4C0AD000000000000000015 /* AvocadoApp.swift in Sources */,
+				A4C0AD000000000000000016 /* AvoSpeaker.swift in Sources */,
+				A4C0AD00000000000000001D /* GlassesCamera.swift in Sources */,
+				A4C0AD00000000000000001E /* GlassesCheckView.swift in Sources */,
+				A4C0AD00000000000000001F /* GlassesMicrophone.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A4C0AD000000000000000013 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A4C0AD000000000000000017 /* AvocadoApp.swift in Sources */,
+				A4C0AD000000000000000018 /* AvoSpeaker.swift in Sources */,
+				A4C0AD000000000000000019 /* GlassesCamera.swift in Sources */,
+				A4C0AD00000000000000001A /* GlassesCheckView.swift in Sources */,
+				A4C0AD000000000000000020 /* GlassesMicrophone.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A4C0AD00000000000000001B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A4C0AD00000000000000001C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		A4C0AD000000000000000021 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A4C0AD000000000000000028 /* AvocadoGlasses/Avocado.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				DEVELOPMENT_TEAM = "";
+			};
+			name = Debug;
+		};
+		A4C0AD000000000000000022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A4C0AD000000000000000028 /* AvocadoGlasses/Avocado.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				DEVELOPMENT_TEAM = "";
+			};
+			name = Release;
+		};
+		A4C0AD000000000000000023 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A4C0AD000000000000000029 /* AvocadoGlasses/GlassesCheck.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		A4C0AD000000000000000024 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A4C0AD000000000000000029 /* AvocadoGlasses/GlassesCheck.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A4C0AD000000000000000025 /* Build configuration list for PBXProject "AvocadoGlasses" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A4C0AD00000000000000001B /* Debug */,
+				A4C0AD00000000000000001C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A4C0AD000000000000000026 /* Build configuration list for PBXNativeTarget "Avocado" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A4C0AD000000000000000021 /* Debug */,
+				A4C0AD000000000000000022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A4C0AD000000000000000027 /* Build configuration list for PBXNativeTarget "Glasses Check" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A4C0AD000000000000000023 /* Debug */,
+				A4C0AD000000000000000024 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+		A4C0AD000000000000000070 = {isa = XCLocalSwiftPackageReference; relativePath = WhisperRuntime; };
+		A4C0AD000000000000000072 = {isa = XCSwiftPackageProductDependency; package = A4C0AD000000000000000070; productName = WhisperRuntime; };
+/* Begin XCRemoteSwiftPackageReference section */
+		A4C0AD000000000000000031 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/meta/meta-wearables-dat-ios";
+			requirement = {
+				kind = exactVersion;
+				version = 1.1.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A4C0AD000000000000000032 /* MWDATCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A4C0AD000000000000000031 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */;
+			productName = MWDATCore;
+		};
+		A4C0AD000000000000000033 /* MWDATCamera */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A4C0AD000000000000000031 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */;
+			productName = MWDATCamera;
+		};
+		A4C0AD000000000000000038 /* MWDATCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A4C0AD000000000000000031 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */;
+			productName = MWDATCore;
+		};
+		A4C0AD000000000000000039 /* MWDATCamera */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A4C0AD000000000000000031 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */;
+			productName = MWDATCamera;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A4C0AD000000000000000001 /* Project object */;
+}

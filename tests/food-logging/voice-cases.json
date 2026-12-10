@@ -1,0 +1,11 @@
+[
+  {
+    "id": "correction-without-model-handoff",
+    "first": "What is on my plate?",
+    "correction": "Wait, I only ate half the rice.",
+    "save": "Log it.",
+    "expectedRice": 0.5,
+    "expectedPhotos": 1,
+    "expectedEntries": 1
+  }
+]

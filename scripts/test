@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+project="avocado-test-$(date +%s)-$$"
+# Each invocation creates and removes its own database volume.
+export COMPANION_TAG="$project"
+export DB_ADMIN_PASSWORD=test-admin WEB_PASSWORD=test-web WORKER_PASSWORD=test-worker
+export ANTHROPIC_ENV_FILE="${ANTHROPIC_ENV_FILE:-/dev/null}"
+cleanup() { docker compose -p "$project" down -v --remove-orphans >/dev/null; }
+trap cleanup EXIT
+docker compose -p "$project" up -d --wait db
+docker compose -p "$project" build migrate
+docker compose -p "$project" run --rm --no-deps -T migrate python -m unittest discover -s tests
+docker compose -p "$project" run --rm --no-deps -T -e COMPANION_TEST_DB=1 -e LIVE_SERVICES -e ANTHROPIC_API_KEY migrate python -m tests.integration
