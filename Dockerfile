@@ -25,6 +25,7 @@ COPY --from=studio /build/avocado-host /app/studio/avocado-host
 COPY --from=studio /build/patient-studio/*.mjs /app/studio/patient-studio/
 COPY --from=studio /build/patient-studio/library /app/studio/patient-studio/library
 COPY --from=studio /build/actions.mjs /app/studio/
+COPY LICENSE NOTICE THIRD_PARTY_NOTICES.md /usr/share/doc/chow-chow/
 COPY companion companion
 COPY tests tests
 USER companion

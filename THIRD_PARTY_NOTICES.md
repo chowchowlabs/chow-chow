@@ -1,8 +1,8 @@
 # Third-party notices
 
-The root MIT license covers original project software. The following components retain their upstream terms.
+The root Apache 2.0 license covers original project software. The following components retain their upstream terms.
 
-- [Atkinson Hyperlegible Next](studio/patient-studio/assets/atkinson-license.txt) and [Barlow](studio/patient-studio/assets/barlow-license.txt) ship with SIL Open Font License notices. The website also includes [Bricolage Grotesque](website/assets/bricolage-license.txt) under that license.
+- [Atkinson Hyperlegible Next](studio/patient-studio/assets/atkinson-license.txt) and [Barlow](studio/patient-studio/assets/barlow-license.txt) ship with SIL Open Font License notices. Both fonts also ship with the landing page under the same license.
 - [Whisper and related components](studio/patient-studio/assets/whisper-licenses.txt) retain their notices. The iPhone build downloads pinned Whisper artifacts described in [the iOS README](ios/README.md).
 - [Tesseract and English OCR data](studio/web/inflammation/ocr/NOTICE.txt) ship under [Apache-2.0](studio/web/inflammation/ocr/LICENSE.txt).
 - The local Potion embeddings retain the [upstream MIT notice](studio/web/inflammation/embeddings.mjs). External articles, citations, and recipes retain their respective rights.

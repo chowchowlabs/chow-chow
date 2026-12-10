@@ -4,7 +4,7 @@
 
 Chow Chow is an open-source food journal you can talk to. Start a meal with text, a photo, or your voice, answer a follow-up about an uncertain ingredient or portion, and review the draft before saving. The web app and iPhone companion share the same journal. The iPhone app can also use paired Meta glasses.
 
-[Landing page and interactive example](https://chowchowlabs.github.io/chow-chow/) · [iPhone setup](ios/README.md) · [MIT license](LICENSE)
+[Landing page and interactive example](https://chowchowlabs.github.io/chow-chow/) · [iPhone setup](ios/README.md) · [Apache 2.0 license](LICENSE)
 
 The Companion source includes the Flask API, PostgreSQL migrations and review worker, the web studio, the iPhone frontend, and synthetic test fixtures. App and package names still use Avocado internally.
 
@@ -120,4 +120,8 @@ With Chrome installed and the hosted Studio built, run `node studio/patient-stud
 
 Open an issue or a pull request. Use synthetic journal entries and sample images in public reports. Run the checks under [Verification and release](#verification-and-release) for changes to the app.
 
-See [the license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES).
+## License and use
+
+The current Chow Chow release is licensed under [Apache License 2.0](LICENSE). See the [project notice](NOTICE) and [third-party notices](THIRD_PARTY_NOTICES.md). The initial public snapshot was distributed under MIT.
+
+Chow Chow is experimental software, provided as is. Use it at your own risk. It is intended for personal journaling and general information. Consult a qualified healthcare professional for medical advice, diagnosis, or treatment.
