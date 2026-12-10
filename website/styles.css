@@ -140,6 +140,21 @@ legend { font-size: .9375rem; font-weight: 700; padding: 0; margin-bottom: 8px; 
 .sample-recording p { margin: 4px 0 12px; color: var(--dim); font-size: .9375rem; }
 .sample-recording video { display: block; width: min(100%, 360px); height: auto; aspect-ratio: 1 / 2; margin-inline: auto; border: 1px solid var(--line); border-radius: var(--surface-radius); }
 
+.video-review { padding-block: clamp(44px, 6vw, 78px); border-block: 1px solid var(--line); }
+.video-review-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(22px, 4vw, 56px); align-items: start; margin-top: 26px; }
+.cross-contact-clip { min-width: 0; }
+.cross-contact-clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--panel); border: 1px solid var(--line); border-radius: var(--surface-radius); }
+.cross-contact-clip figcaption { color: var(--dim); font-size: .9375rem; margin-top: 10px; }
+.cross-contact-card { padding: clamp(16px, 3vw, 28px); border: 1px solid var(--line); border-radius: var(--surface-radius); background: var(--panel); }
+.cross-contact-card .eyebrow { color: var(--action); }
+.cross-contact-card h3 { margin-top: 7px; font-size: clamp(1.65rem, 3vw, 2.45rem); line-height: 1.08; }
+.video-cues { list-style: none; margin: 18px 0; padding: 0; border-block: 1px solid var(--line); }
+.video-cues li + li { border-top: 1px solid var(--line); }
+.video-cues a { display: flex; align-items: baseline; gap: 12px; min-height: 44px; padding: 8px; font-size: 1rem; text-decoration: none; }
+.video-cues a:hover { background: var(--wash); }
+.video-cues time { flex: none; color: var(--action); font-variant-numeric: tabular-nums; text-decoration: underline; text-underline-offset: .2em; }
+.cross-contact-reference { color: var(--dim); font-size: .9375rem; margin-top: 12px; }
+
 .source { background: var(--wash); padding-block: clamp(52px, 7vw, 90px); }
 .source-grid { align-items: center; }
 .source p:not(.eyebrow) { max-width: 40ch; }
@@ -153,13 +168,21 @@ legend { font-size: .9375rem; font-weight: 700; padding: 0; margin-bottom: 8px; 
   .wide { display: none; }
 }
 
+@media (max-width: 895px) {
+  .header nav { gap: 18px; }
+}
+
 @media (max-width: 820px) {
   .shell { width: min(100% - 48px, 620px); }
-  .hero, .work-grid, .sample-grid, .source-grid { grid-template-columns: 1fr; }
+  .hero, .work-grid, .sample-grid, .video-review-grid, .source-grid { grid-template-columns: 1fr; }
   .hero { padding-block: 45px 24px; gap: 30px; }
   h1 { font-size: clamp(3.25rem, 10.7vw, 5.4rem); }
   .hero-image > img { height: auto; aspect-ratio: 1.19; object-position: 50% 42%; }
   .platforms { column-gap: 22px; }
+}
+
+@media (max-width: 645px) {
+  .nav-video { display: none; }
 }
 
 @media (max-width: 490px) {
@@ -167,7 +190,7 @@ legend { font-size: .9375rem; font-weight: 700; padding: 0; margin-bottom: 8px; 
   .header { min-height: 67px; gap: 10px; }
   .header .brand { font-size: 1.6rem; gap: 7px; }
   .header .brand img { width: 30px; height: 30px; }
-  nav { gap: 13px; font-size: .875rem; }
+  .header nav { gap: 13px; font-size: .875rem; }
   nav > a:first-child { display: none; }
   .nav-github { padding: 5px 7px; gap: 5px; }
   .nav-github .icon { width: 16px; height: 16px; }

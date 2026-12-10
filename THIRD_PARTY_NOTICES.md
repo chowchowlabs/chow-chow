@@ -9,3 +9,5 @@ The root Apache 2.0 license covers original project software. The following comp
 - The Meta Wearables Device Access SDK is fetched from Meta by Xcode and governed by the [SDK's terms](https://github.com/facebook/meta-wearables-dat-ios). Other dependencies retain their licenses.
 
 The [meal example](website/) uses generated photography and a fictional conversation.
+
+The Video Analysis example includes a muted, re-encoded excerpt and poster from [*Grilled Peanut Butter and Jelly Sandwich Recipe | A Delicious Twist on a Classic Favorite*](https://www.youtube.com/watch?v=8wCyLwqQnjM&t=54s) by [Easy recipes](https://www.youtube.com/@easyrecipe120), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [asset notice](website/assets/cross-contact/NOTICE.txt).

@@ -61,3 +61,19 @@ reset.addEventListener("click", () => {
 });
 
 demo.classList.add("enabled");
+
+const crossContactVideo = document.querySelector("#cross-contact-video");
+document.querySelectorAll("[data-video-time]").forEach((cue) => {
+  cue.addEventListener("click", (event) => {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    crossContactVideo.pause();
+    if (crossContactVideo.readyState === 0 && crossContactVideo.preload === "none") {
+      crossContactVideo.preload = "auto";
+      crossContactVideo.load();
+    }
+    crossContactVideo.currentTime = Number(cue.dataset.videoTime);
+    crossContactVideo.focus({ preventScroll: true });
+    crossContactVideo.scrollIntoView({ block: "nearest" });
+  });
+});

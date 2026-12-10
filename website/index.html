@@ -10,8 +10,8 @@
   <meta property="og:description" content="Start with a photo or a few words. Keep the meal you actually ate.">
   <link rel="icon" href="assets/chow-chow-mark.svg?v=dbabe94be1" type="image/svg+xml">
   <link rel="preload" href="assets/barlow-semi-condensed-semibold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=5440132c64">
-  <script src="demo.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=8e623870c4">
+  <script src="demo.js?v=d5e3365eaa" defer></script>
   <title>Chow Chow | A food journal you can talk to</title>
 </head>
 <body>
@@ -33,6 +33,7 @@
       <nav aria-label="Main navigation">
         <a href="#how">How it works</a>
         <a href="#meal-examples">Examples</a>
+        <a class="nav-video" href="#video-analysis">Video Analysis</a>
         <a class="nav-source" href="#source">Open source</a>
         <a class="nav-github" aria-label="GitHub" href="https://github.com/chowchowlabs/chow-chow"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a>
       </nav>
@@ -153,6 +154,38 @@
             </details>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section class="video-review" id="video-analysis" aria-labelledby="video-analysis-title">
+      <div class="shell">
+        <p class="eyebrow">Avocado Video Analysis</p>
+        <h2 id="video-analysis-title">Gluten cross-contact on video</h2>
+        <p class="sample-intro">A separate cooking-video review prototype that flags possible transfer routes and shows the moments to check.</p>
+        <div class="video-review-grid">
+          <figure class="cross-contact-clip">
+            <video id="cross-contact-video" controls playsinline preload="none" width="800" height="450" poster="assets/cross-contact/shared-jelly-knife-poster.jpg" aria-label="A knife touches bread and returns to a jelly jar" aria-describedby="cross-contact-credit">
+              <source src="assets/cross-contact/shared-jelly-knife.mp4" type="video/mp4">
+              <a href="https://www.youtube.com/watch?v=8wCyLwqQnjM&amp;t=54s">Watch the original on YouTube</a>
+            </video>
+            <figcaption id="cross-contact-credit">
+              <a href="https://www.youtube.com/watch?v=8wCyLwqQnjM&amp;t=54s">Grilled Peanut Butter and Jelly Sandwich Recipe | A Delicious Twist on a Classic Favorite</a>
+              by <a href="https://www.youtube.com/@easyrecipe120">Easy recipes</a>.
+              Source 0:54–1:04, excerpted, muted and re-encoded under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+            </figcaption>
+          </figure>
+
+          <div class="cross-contact-card">
+            <p class="eyebrow">Needs confirmation</p>
+            <h3>The same knife goes back into the jar</h3>
+            <ol class="video-cues" aria-label="Cross-contact evidence in the excerpt">
+              <li><a href="assets/cross-contact/shared-jelly-knife.mp4#t=2.10" data-video-time="2.10"><time datetime="PT2.10S">0:02.10</time><span>Knife touches the bread</span></a></li>
+              <li><a href="assets/cross-contact/shared-jelly-knife.mp4#t=3.67" data-video-time="3.67"><time datetime="PT3.67S">0:03.67</time><span>Same knife goes into the jelly jar</span></a></li>
+            </ol>
+            <p>If the bread contained gluten, the knife could transfer residue into the remaining jelly. The bread package is off camera, and the gluten content of the jelly is unverified.</p>
+            <p class="cross-contact-reference"><a href="https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition">About gluten cross-contact (NIDDK)</a></p>
+          </div>
+        </div>
       </div>
     </section>
 
