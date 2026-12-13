@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A4C0AD000000000000000010"
-               BuildableName = "Avocado.app"
-               BlueprintName = "Avocado"
-               ReferencedContainer = "container:AvocadoGlasses.xcodeproj">
+               BuildableName = "Chow Chow.app"
+               BlueprintName = "Chow Chow"
+               ReferencedContainer = "container:ChowChowGlasses.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -44,9 +44,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A4C0AD000000000000000010"
-            BuildableName = "Avocado.app"
-            BlueprintName = "Avocado"
-            ReferencedContainer = "container:AvocadoGlasses.xcodeproj">
+            BuildableName = "Chow Chow.app"
+            BlueprintName = "Chow Chow"
+            ReferencedContainer = "container:ChowChowGlasses.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>

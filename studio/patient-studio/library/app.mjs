@@ -738,10 +738,10 @@ export function mountLibrary(root, host) {
     )
     .join(
       "",
-    )}<tr><td>Raw FII points</td><td>${signed(before.index.portionRaw)}</td><td>${signed(after.index.portionRaw)}</td></tr></tbody></table><p class="av-small">Index values are equal-weight percentiles among Avocado’s reference foods. A lower value means lower modeled dietary inflammatory potential. Food codes ${choice.original.code} and ${choice.candidate.code}.</p></details>
+    )}<tr><td>Raw FII points</td><td>${signed(before.index.portionRaw)}</td><td>${signed(after.index.portionRaw)}</td></tr></tbody></table><p class="av-small">Index values are equal-weight percentiles among Chow Chow’s reference foods. A lower value means lower modeled dietary inflammatory potential. Food codes ${choice.original.code} and ${choice.candidate.code}.</p></details>
   ${
     inRecipe
-      ? `<div>${btn("Review my version", "review-swap", "av-btn av-primary", "", "pencil")}${host.onlineRecipes ? btn("Ask Avocado about this swap", "explain-swap", "av-quiet", "", "sparkles") : ""}</div>`
+      ? `<div>${btn("Review my version", "review-swap", "av-btn av-primary", "", "pencil")}${host.onlineRecipes ? btn("Ask Chow Chow about this swap", "explain-swap", "av-quiet", "", "sparkles") : ""}</div>`
       : rs.length
         ? section(
             "Try this in a recipe",
@@ -1243,7 +1243,7 @@ export function mountLibrary(root, host) {
     return (
       back("new", "Back to create") +
       titleBlock("Start from a snapshot") +
-      `<div class="av-feature"><img src="${samplePhoto}" alt="Sample photo of chickpeas, rice, red onion and lemon"><div class="av-covertext"><span class="av-kicker">Sample photo</span><h2>Chickpea rice bowl</h2><p class="av-small">Try reviewing suggested ingredients and an unknown oil quantity.</p>${btn("Try sample photo", "sample", "av-btn av-primary", "", "camera")}</div></div><label class="av-field">Or use your own photo<input data-field="photo" type="file" accept="image/*"></label><p class="av-small">${host.readSnapshot ? "Choose a recipe photo and review the details Avocado can read." : "Choose a photo to use while you enter your recipe."}</p><p role="alert" class="av-error" data-error></p>`
+      `<div class="av-feature"><img src="${samplePhoto}" alt="Sample photo of chickpeas, rice, red onion and lemon"><div class="av-covertext"><span class="av-kicker">Sample photo</span><h2>Chickpea rice bowl</h2><p class="av-small">Try reviewing suggested ingredients and an unknown oil quantity.</p>${btn("Try sample photo", "sample", "av-btn av-primary", "", "camera")}</div></div><label class="av-field">Or use your own photo<input data-field="photo" type="file" accept="image/*"></label><p class="av-small">${host.readSnapshot ? "Choose a recipe photo and review the details Chow Chow can read." : "Choose a photo to use while you enter your recipe."}</p><p role="alert" class="av-error" data-error></p>`
     );
   }
   let snapshotMessage = "";
@@ -1257,7 +1257,7 @@ export function mountLibrary(root, host) {
       let message = "";
       if (host.readSnapshot) {
         try { extracted = await host.readSnapshot(src); }
-        catch { message = "Avocado couldn’t read this photo. You can still enter the recipe below."; }
+        catch { message = "Chow Chow couldn’t read this photo. You can still enter the recipe below."; }
       }
       if (!input.isConnected || screen !== "camera") return;
       snapshotMessage = message;
@@ -1881,7 +1881,7 @@ export function mountLibrary(root, host) {
     portion = logged ? logged.portion : Math.min(1, Number(recipe.yield) || 1);
     checks = new Set();
     step = Math.min(recipe.cookingStep ?? 0, Math.max(0, recipe.steps.length - 1));
-    document.title = recipe.title + " · Avocado";
+    document.title = recipe.title + " · Chow Chow";
     window.scrollTo(0, 0);
     go("detail");
     focusRecipeSection();

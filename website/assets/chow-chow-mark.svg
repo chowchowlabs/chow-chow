@@ -1,14 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
-  <title id="title">Chow Chow mark</title>
-  <style>
-    @media (prefers-color-scheme: dark) {
-      .tile { fill: #ffae99; }
-      .mark { stroke: #301a14; }
-    }
-  </style>
-  <rect class="tile" width="64" height="64" rx="10" fill="#9e3428"/>
-  <g class="mark" fill="none" stroke="#fffaf5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M29 19a14 14 0 1 0 0 25l-7 6"/>
-    <path d="M48 19a14 14 0 1 0 0 25"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Chow Chow, a smiling green chayote squash</title>
+  <rect width="128" height="128" rx="26" fill="#fee6be"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#788847" stroke="#354f32" stroke-width="3.5" d="M71 27c1-7 3-13 8-18l7 3c-6 5-9 10-9 17z"/>
+    <path fill="#b8d875" stroke="#354f32" stroke-width="4" d="M74 22c12-2 18 7 19 19 1 11 5 19 11 30 8 15 6 30-4 37-5 4-10 5-16 3-5 6-13 8-20 4-10 4-18 1-23-4-10 1-20-5-22-16-4-15 4-30 17-42 7-7 14-13 18-20 5-8 11-14 20-11z"/>
+    <path fill="#96bd60" d="M85 29c8 12 4 24 11 39 7 14 11 27 1 35-4 4-9 5-14 3-4 7-12 10-19 5 8-7 14-15 19-26 11-23 4-38 2-56z"/>
+    <g fill="none">
+      <path stroke="#79a450" stroke-width="3" d="M73 29c-2 13-13 20-19 31m28-26c-1 10-4 18-8 25M64 114c6-4 12-12 14-18m7 14c5-4 9-11 11-18"/>
+      <path stroke="#e2efa5" stroke-width="4" d="M62 33c-4 8-13 16-19 23M33 68c-5 7-8 15-7 22"/>
+    </g>
+    <g fill="#293c29">
+      <ellipse cx="46" cy="76" rx="4.2" ry="5.2"/>
+      <ellipse cx="76" cy="72" rx="4.2" ry="5.2"/>
+    </g>
+    <g fill="#f9ffe9"><circle cx="47" cy="74.5" r="1.2"/><circle cx="77" cy="70.5" r="1.2"/></g>
+    <g fill="#e6aa83"><ellipse cx="39" cy="84" rx="4.5" ry="2.5"/><ellipse cx="84" cy="79" rx="4.5" ry="2.5"/></g>
+    <path fill="none" stroke="#354f32" stroke-width="3.5" d="M55 82c3 6 11 6 15-2"/>
   </g>
 </svg>

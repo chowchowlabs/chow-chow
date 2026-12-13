@@ -20,68 +20,68 @@
     let recorder;
     const style = document.createElement('style');
     style.textContent = `
-      #app-tray .avo-compose { grid-template-columns:auto minmax(0,1fr) auto; align-items:center; column-gap:3px; }
-      #app-tray .avo-compose #question {
+      #app-tray .chow-chow-compose { grid-template-columns:auto minmax(0,1fr) auto; align-items:center; column-gap:3px; }
+      #app-tray .chow-chow-compose #question {
         box-sizing:border-box; grid-column:2; width:100%; min-width:0; min-height:0; field-sizing:content;
         max-height:min(8rem,30dvh); padding:10px 3px; font:inherit; font-size:1rem; line-height:1.3;
         overflow-y:auto; resize:none; }
-      #app-tray .avo-compose .compose-tools { grid-column:3; min-height:52px; }
-      .avo-add { position:relative; grid-column:1; display:grid; place-items:center; }
-      .avo-add > button { display:grid; place-items:center; width:44px; height:44px; border:0; border-radius:50%; background:transparent;
+      #app-tray .chow-chow-compose .compose-tools { grid-column:3; min-height:52px; }
+      .chow-chow-add { position:relative; grid-column:1; display:grid; place-items:center; }
+      .chow-chow-add > button { display:grid; place-items:center; width:44px; height:44px; border:0; border-radius:50%; background:transparent;
         color:var(--ink); padding:0; }
-      #avo-add svg { display:block; width:22px; height:22px; }
-      .avo-add > button[aria-expanded=true] { background:var(--wash); }
-      .avo-attachments { position:absolute; z-index:5; bottom:calc(100% + 8px); left:0; min-width:176px;
+      #chow-chow-add svg { display:block; width:22px; height:22px; }
+      .chow-chow-add > button[aria-expanded=true] { background:var(--wash); }
+      .chow-chow-attachments { position:absolute; z-index:5; bottom:calc(100% + 8px); left:0; min-width:176px;
         padding:5px; border:1px solid var(--field-edge); border-radius:13px; background:var(--panel);
         box-shadow:0 4px 16px #0003; }
-      #app-tray .avo-attachments button { display:grid; grid-template-columns:22px minmax(0,1fr); gap:12px;
+      #app-tray .chow-chow-attachments button { display:grid; grid-template-columns:22px minmax(0,1fr); gap:12px;
         align-items:center; justify-items:start; box-sizing:border-box; width:100%; height:auto; min-height:44px;
         padding:8px 12px; color:var(--ink); font:inherit; text-align:left; background:transparent; border:0; border-radius:8px; }
-      #app-tray .avo-attachments svg { display:block; width:22px; height:22px; }
-      #app-tray .avo-attachments button span { line-height:1.25; white-space:nowrap; }
-      #app-tray .avo-attachments button:hover, #app-tray .avo-attachments button:focus-visible { background:var(--wash); }
-      #app-tray .avo-attachments button[hidden], .avo-add:has([data-input="attach-photo"][hidden]),
-      #app-tray .avo-attachments[hidden] { display:none; }
-      #app-tray .avo-compose:has([data-input="attach-photo"][hidden]) #question { grid-column:1 / 3; }
-      #avo-capture { position:fixed; z-index:100; box-sizing:border-box; width:max-content;
+      #app-tray .chow-chow-attachments svg { display:block; width:22px; height:22px; }
+      #app-tray .chow-chow-attachments button span { line-height:1.25; white-space:nowrap; }
+      #app-tray .chow-chow-attachments button:hover, #app-tray .chow-chow-attachments button:focus-visible { background:var(--wash); }
+      #app-tray .chow-chow-attachments button[hidden], .chow-chow-add:has([data-input="attach-photo"][hidden]),
+      #app-tray .chow-chow-attachments[hidden] { display:none; }
+      #app-tray .chow-chow-compose:has([data-input="attach-photo"][hidden]) #question { grid-column:1 / 3; }
+      #chow-chow-capture { position:fixed; z-index:100; box-sizing:border-box; width:max-content;
         max-width:calc(100vw - 24px); padding:12px 14px; border-radius:14px;
         color:var(--ink); background:var(--panel); border:1px solid var(--field-edge);
         box-shadow:0 5px 22px #0003; font:15px/1.35 -apple-system,system-ui,sans-serif; }
-      #avo-capture::after { content:''; position:absolute; bottom:-6px; left:var(--tip);
+      #chow-chow-capture::after { content:''; position:absolute; bottom:-6px; left:var(--tip);
         width:10px; height:10px; transform:translateX(-50%) rotate(45deg);
         background:var(--panel); border-right:1px solid var(--field-edge); border-bottom:1px solid var(--field-edge); }
-      #avo-capture header, #avo-capture footer { display:flex; align-items:center; gap:9px; }
-      #avo-capture header { position:static; background:transparent; padding:0; border:0; }
-      #avo-capture strong { flex:1; }
-      #avo-capture p { color:var(--dim); margin:4px 0 9px; }
-      #avo-capture button { font:inherit; font-weight:600; color:inherit; background:transparent;
+      #chow-chow-capture header, #chow-chow-capture footer { display:flex; align-items:center; gap:9px; }
+      #chow-chow-capture header { position:static; background:transparent; padding:0; border:0; }
+      #chow-chow-capture strong { flex:1; }
+      #chow-chow-capture p { color:var(--dim); margin:4px 0 9px; }
+      #chow-chow-capture button { font:inherit; font-weight:600; color:inherit; background:transparent;
         padding:7px 11px; border:1px solid var(--field-edge); border-radius:10px; min-height:44px; }
-      #avo-capture .primary { background:var(--action); color:var(--on-action); border-color:transparent; }
-      #avo-capture .close { margin-left:10px; min-height:32px; min-width:32px; border:0; padding:0; font-size:22px; }
-      #app-tray #compose:has(.avo-recording) > :is(.avo-add, #question, .compose-tools, .compose-prompts) { display:none; }
-      #app-tray #compose:has(.avo-recording) { border-color:var(--action); border-radius:18px; }
-      .avo-recording { grid-column:1/-1; min-width:0; min-height:52px; width:100%; display:grid;
+      #chow-chow-capture .primary { background:var(--action); color:var(--on-action); border-color:transparent; }
+      #chow-chow-capture .close { margin-left:10px; min-height:32px; min-width:32px; border:0; padding:0; font-size:22px; }
+      #app-tray #compose:has(.chow-chow-recording) > :is(.chow-chow-add, #question, .compose-tools, .compose-prompts) { display:none; }
+      #app-tray #compose:has(.chow-chow-recording) { border-color:var(--action); border-radius:18px; }
+      .chow-chow-recording { grid-column:1/-1; min-width:0; min-height:52px; width:100%; display:grid;
         grid-template-columns:44px minmax(0,1fr) 44px 44px; align-items:center; gap:2px; }
-      #compose .avo-recording button { display:grid; width:44px; height:44px; place-items:center;
+      #compose .chow-chow-recording button { display:grid; width:44px; height:44px; place-items:center;
         padding:0; color:var(--ink); background:transparent; border:0; touch-action:manipulation; }
-      #compose .avo-recording button svg { box-sizing:border-box; padding:7px; width:34px; height:34px;
+      #compose .chow-chow-recording button svg { box-sizing:border-box; padding:7px; width:34px; height:34px;
         border:1px solid var(--field-edge); border-radius:50%; pointer-events:none; }
-      #compose .avo-recording [data-record=send] svg { color:var(--on-action); background:var(--action); border-color:transparent; }
-      #compose .avo-recording button:disabled { opacity:.45; }
-      .avo-meter { display:grid; justify-items:start; min-width:0; }
-      .avo-meter > svg { width:100%; height:22px; color:var(--action); }
-      .avo-meter small, #compose .avo-meter button { width:auto; height:auto; font:500 12px/1.3 -apple-system,system-ui,sans-serif; color:var(--dim); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-      #compose .avo-meter button { justify-self:stretch; justify-items:start; min-height:22px; }
-      #compose .avo-recording [hidden] { display:none; }
-      #compose .avo-capture-active { background:var(--wash); border-radius:50%; }
+      #compose .chow-chow-recording [data-record=send] svg { color:var(--on-action); background:var(--action); border-color:transparent; }
+      #compose .chow-chow-recording button:disabled { opacity:.45; }
+      .chow-chow-meter { display:grid; justify-items:start; min-width:0; }
+      .chow-chow-meter > svg { width:100%; height:22px; color:var(--action); }
+      .chow-chow-meter small, #compose .chow-chow-meter button { width:auto; height:auto; font:500 12px/1.3 -apple-system,system-ui,sans-serif; color:var(--dim); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      #compose .chow-chow-meter button { justify-self:stretch; justify-items:start; min-height:22px; }
+      #compose .chow-chow-recording [hidden] { display:none; }
+      #compose .chow-chow-capture-active { background:var(--wash); border-radius:50%; }
     `;
     document.head.append(style);
     const observedForm = new ResizeObserver(() => position());
     function closeAttachments(restoreFocus = false) {
-      const toggle = document.getElementById('avo-add');
+      const toggle = document.getElementById('chow-chow-add');
       if (!toggle || toggle.getAttribute('aria-expanded') !== 'true') return;
       toggle.setAttribute('aria-expanded', 'false');
-      document.getElementById('avo-attachments').hidden = true;
+      document.getElementById('chow-chow-attachments').hidden = true;
       if (restoreFocus) toggle.focus({preventScroll:true});
     }
     function lineIcon(shapes) {
@@ -95,15 +95,15 @@
     function installComposer() {
       const field = question();
       const form = field?.form;
-      if (!form || form.classList.contains('avo-compose')) return;
+      if (!form || form.classList.contains('chow-chow-compose')) return;
       const camera = form.querySelector('[data-input="attach-photo"]');
       const file = form.querySelector('[data-input="attach-file"]');
       if (!camera || !file) return;
       const group = document.createElement('div');
-      group.className = 'avo-add';
+      group.className = 'chow-chow-add';
       const menu = document.createElement('div');
-      menu.id = 'avo-attachments';
-      menu.className = 'avo-attachments';
+      menu.id = 'chow-chow-attachments';
+      menu.className = 'chow-chow-attachments';
       menu.hidden = true;
       const plus = button('', '', () => {
         if (!menu.hidden) { closeAttachments(); return; }
@@ -112,7 +112,7 @@
         menu.hidden = false;
         plus.setAttribute('aria-expanded', 'true');
       });
-      plus.id = 'avo-add';
+      plus.id = 'chow-chow-add';
       plus.setAttribute('aria-label', 'Add attachment');
       plus.setAttribute('aria-controls', menu.id);
       plus.setAttribute('aria-expanded', 'false');
@@ -129,12 +129,12 @@
       menu.append(camera, photos, file);
       group.append(plus, menu);
       form.insertBefore(group, field);
-      form.classList.add('avo-compose');
+      form.classList.add('chow-chow-compose');
       observedForm.disconnect();
       observedForm.observe(form);
     }
     window.addEventListener('pointerdown', e => {
-      if (!e.target.closest('.avo-add')) closeAttachments();
+      if (!e.target.closest('.chow-chow-add')) closeAttachments();
     }, true);
     window.addEventListener('keydown', e => {
       if (e.key === 'Escape') closeAttachments(true);
@@ -154,7 +154,7 @@
     window.visualViewport?.addEventListener('resize', position);
     window.visualViewport?.addEventListener('scroll', position);
     function hide() {
-      anchor?.classList.remove('avo-capture-active');
+      anchor?.classList.remove('chow-chow-capture-active');
       bubble?.remove();
       picker?.remove();
       recorder?.remove();
@@ -180,7 +180,7 @@
       if (!form) { reset(); return; }
       if (!recorder) {
         recorder = document.createElement('div');
-        recorder.className = 'avo-recording';
+        recorder.className = 'chow-chow-recording';
         recorder.setAttribute('role', 'group');
         recorder.setAttribute('aria-label', 'Voice recording');
         const control = (action, label, shape) => {
@@ -193,7 +193,7 @@
           return item;
         };
         const meter = document.createElement('div');
-        meter.className = 'avo-meter';
+        meter.className = 'chow-chow-meter';
         meter.innerHTML = '<svg viewBox="0 0 192 24" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><button type="button" data-record="source"></button><small role="status"></small>';
         recorder.append(control('cancel','Cancel recording','<path d="m6 6 12 12M18 6 6 18"/>'), meter,
           control('stop','Stop dictation','<rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor" stroke="none"/>'),
@@ -211,7 +211,7 @@
       const status = recorder.querySelector('[role=status]');
       status.hidden = canSwitch;
       status.textContent = listening ? name : capture.sendWhenReady && stage === 'transcribing' ? 'Transcribing to send…' : message;
-      recorder.querySelector('.avo-meter > svg').style.display = listening ? '' : 'none';
+      recorder.querySelector('.chow-chow-meter > svg').style.display = listening ? '' : 'none';
       recorder.querySelector('[data-record=stop]').disabled = stage === 'transcribing';
       recorder.querySelector('[data-record=send]').disabled = !!capture.sendWhenReady || form.querySelector('.send').disabled;
       if (listening) drawLevel(0);
@@ -221,7 +221,7 @@
       const values = capture.levels;
       values.shift();
       values.push(Math.min(1, Math.sqrt(Math.max(0, level)) * 1.8));
-      recorder.querySelector('.avo-meter path').setAttribute('d', values.map((value, i) => {
+      recorder.querySelector('.chow-chow-meter path').setAttribute('d', values.map((value, i) => {
         const height = 0.5 + value * 10;
         return 'M' + (i * 4 + 2) + ' ' + (12-height) + 'v' + (2*height);
       }).join(' '));
@@ -238,12 +238,12 @@
       recorder?.remove();
       recorder = null;
       const mic = document.querySelector('#compose [data-a=voice]');
-      anchor = voice ? mic : document.getElementById('avo-add');
+      anchor = voice ? mic : document.getElementById('chow-chow-add');
       if (!anchor) { reset(); return; }
-      anchor.classList.add('avo-capture-active');
+      anchor.classList.add('chow-chow-capture-active');
       if (!bubble) {
         bubble = document.createElement('section');
-        bubble.id = 'avo-capture';
+        bubble.id = 'chow-chow-capture';
         bubble.setAttribute('aria-label', 'Capture controls');
         document.body.append(bubble);
       }
@@ -375,7 +375,7 @@
         }
         return;
       }
-      if (control.closest('.avo-attachments')) closeAttachments(true);
+      if (control.closest('.chow-chow-attachments')) closeAttachments(true);
       const form = control.closest('#compose');
       const kind = form && (control.dataset.a === 'voice' ? 'voice' :
         control.dataset.input === 'attach-photo' ? 'photo' : '');
@@ -465,7 +465,8 @@
       if (last && chats.length > turn.chat && (!turn.q || asked?.endsWith(turn.q))) {
         const reply = last.querySelector('.reply');
         if (reply && !reply.querySelector('[role=status]')) {
-          answer = Array.from(reply.querySelectorAll(':scope > p'), clean).join(' ');
+          answer = clean(reply.querySelector('.answer-markdown')) ||
+            Array.from(reply.querySelectorAll(':scope > p'), clean).join(' ');
         }
       }
       const rows = document.querySelectorAll('.ap-transcript .ap-turn');
@@ -491,7 +492,7 @@
     window.installWebComposer = post => {
       // Installed iPhone builds through 16 already provide the entire composer in an isolated world.
       if (document.documentElement.dataset.avocadoNativeComposer ||
-          Array.from(document.querySelectorAll('style')).some(style => style.textContent.includes('#avo-capture::after'))) return;
+          Array.from(document.querySelectorAll('style')).some(style => style.textContent.includes('#chow-chow-capture::after'))) return;
       install(post, false);
     };
   }

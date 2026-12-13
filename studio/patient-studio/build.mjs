@@ -5,16 +5,16 @@ import { createRequire } from "node:module";
 const base = fileURLToPath(new URL(".", import.meta.url));
 const require = createRequire(import.meta.url);
 const esbuild = require(process.env.ESBUILD_MODULE || "esbuild");
-const hosted = process.env.AVOCADO_HOSTED === "1";
+const hosted = process.env.CHOW_CHOW_HOSTED === "1";
 const bundle = await esbuild.build({
-  define: { AVOCADO_HOSTED: JSON.stringify(hosted) },
+  define: { CHOW_CHOW_HOSTED: JSON.stringify(hosted) },
   entryPoints: [resolve(base, "app.mjs")],
   bundle: true,
   minify: true,
   write: false,
   format: "iife",
   legalComments: "none",
-  loader: { ".jpg": "dataurl" },
+  loader: { ".jpg": "dataurl", ".svg": "dataurl" },
   target: "es2020",
 });
 const typefaces = [
@@ -30,7 +30,9 @@ const faces = await Promise.all(typefaces.map(async ([family, asset, license, we
 }));
 const theme = faces.join("\n") + "\n" + await readFile(resolve(base, "theme.css"), "utf8");
 const css = (await Promise.all(["style.css", "library/library.css", "library/discovery.css"].map(file => readFile(resolve(base,file), "utf8")))).join("\n");
-const template = await readFile(resolve(base, "index.template.html"), "utf8");
+const mark = await readFile(resolve(base, "../../website/assets/chow-chow-mark.svg"));
+const template = (await readFile(resolve(base, "index.template.html"), "utf8"))
+  .replace("CHOW_CHOW_ICON", hosted ? "chow-chow-mark.svg" : "data:image/svg+xml;base64," + mark.toString("base64"));
 const appearance = await readFile(resolve(base, "appearance.js"), "utf8");
 const output = hosted
   ? template
@@ -54,6 +56,7 @@ const destination = resolve(base, "../web/patient/studio");
 await mkdir(destination, { recursive: true });
 await writeFile(resolve(destination, "index.html"), output);
 if (hosted) {
+  await writeFile(resolve(destination, "chow-chow-mark.svg"), mark);
   await writeFile(resolve(destination, "appearance.js"), appearance);
   await writeFile(resolve(destination, "app.js"), bundle.outputFiles[0].text);
   await writeFile(resolve(destination, "appearance.css"), theme);

@@ -4,7 +4,7 @@ import {answerMarkup} from "../studio/patient-studio/chat-output.mjs";
 import {flashTurn,historyFor} from "../studio/patient-studio/gemini-session.mjs";
 
 test("saved chat text renders emphasis and a list, with raw HTML escaped", () => {
-  const html = answerMarkup("Avo\n\n- **Meal analyzer:** Estimates portions\n- *Food database*\n\n<button>sample</button>");
+  const html = answerMarkup("Chow Chow\n\n- **Meal analyzer:** Estimates portions\n- *Food database*\n\n<button>sample</button>");
   assert.match(html, /<ul>\s*<li><strong>Meal analyzer:<\/strong>/);
   assert.match(html, /<em>Food database<\/em>/);
   assert.match(html, /&lt;button&gt;/);

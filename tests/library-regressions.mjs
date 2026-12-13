@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {effectiveRecipeQuestion, recommendFromCatalog} from "../studio/avocado-host/hybrid-catalog.mjs";
+import {effectiveRecipeQuestion, recommendFromCatalog} from "../studio/chow-chow-host/hybrid-catalog.mjs";
 
 test("changing a time limit preserves the ingredient and replaces the old limit", () => {
   const query = effectiveRecipeQuestion("Up to 30 minutes", "Chickpeas under 10 minutes");

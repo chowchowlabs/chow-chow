@@ -131,10 +131,10 @@ try {
     }, native);
     await page.goto("http://127.0.0.1:" + server.address().port + "/patient/studio/");
     const click = (label) => page.getByRole("button", { name: label, exact: true }).click();
-    await click("Talk to Avo");
+    await click("Talk to Chow Chow");
     await page.getByText(/Camera off ·/).waitFor();
     assert.equal(await page.evaluate(() => cameraOpens), 0);
-    await click("Show Avo");
+    await click("Show Chow Chow");
     await page.getByText("Preview · Only on this device").waitFor();
     assert.equal(captures, 0);
     await click("Cancel");
@@ -151,7 +151,7 @@ try {
     await page.evaluate(() => {
       window.delayed = true;
     });
-    await click("Show Avo");
+    await click("Show Chow Chow");
     await page.waitForFunction(() => !!window.release);
     await click("Cancel");
     await page.evaluate(() => release());
@@ -202,7 +202,7 @@ try {
     await page.evaluate(() => {
       window.delayed = false;
     });
-    await click("Show Avo");
+    await click("Show Chow Chow");
     await page.getByText("Preview · Only on this device").waitFor();
     const previews = await page.evaluate(() => cameraOpens);
     await click("Send photo");

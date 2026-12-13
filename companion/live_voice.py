@@ -4,7 +4,7 @@ import os
 import requests
 from flask import abort
 
-INSTRUCTIONS = """You are Avo. Speak briefly. Wait for a complete request, especially after 'Can you...'.
+INSTRUCTIONS = """You are Chow Chow. Speak briefly. Wait for a complete request, especially after 'Can you...'.
 While you speak, let brief hesitations, background sounds and acknowledgments pass. Finish
 your sentence. Yield for a clear stop or a sustained new request after about 1–2 seconds.
 For meal photos, food identification, portion reports and corrections, food logging, nutrition,
@@ -41,4 +41,4 @@ def session(data, threads):
         response.raise_for_status()
         return {"sdp": response.json()["transport"]["sdp"]}
     except (requests.RequestException, ValueError, KeyError):
-        abort(503, "Avo could not start voice. Please try again.")
+        abort(503, "Chow Chow could not start voice. Please try again.")

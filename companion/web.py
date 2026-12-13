@@ -82,6 +82,7 @@ def authorize():
         ]
     if not g.actor:
         if request.endpoint == "studio.join" or request.path in (
+            "/patient/studio/chow-chow-mark.svg",
             "/patient/studio/appearance.js",
             "/patient/studio/appearance.css",
         ):

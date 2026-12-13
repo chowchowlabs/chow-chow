@@ -11,6 +11,12 @@ def exercise(app, role, account):
     origin = {"Origin": "http://localhost"}
     native = {"X-Companion-Request": "1"}
     with role("companion_web"):
+        login = clients[0].get("/join")
+        invalid = clients[0].post("/join", data={"code": "invalid"}, headers=origin)
+        assert (login.status_code, invalid.status_code) == (200, 401)
+        for response in (login, invalid):
+            assert "<h1>Chowchow Labs</h1>" in response.text
+            assert "Chow Chow journal" in response.text
         for client, key in zip(clients, code):
             assert client.get("/").location == "/join"
             assert (

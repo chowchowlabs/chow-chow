@@ -6,7 +6,7 @@ Chow Chow is an open-source food journal you can talk to. Start a meal with text
 
 [Landing page and interactive example](https://chowchowlabs.github.io/chow-chow/) · [iPhone setup](ios/README.md) · [Apache 2.0 license](LICENSE)
 
-The Companion source includes the Flask API, PostgreSQL migrations and review worker, the web studio, the iPhone frontend, and synthetic test fixtures. App and package names still use Avocado internally.
+The Companion source includes the Flask API, PostgreSQL migrations and review worker, the web studio, the iPhone frontend, and synthetic test fixtures.
 
 ## Use the journal
 
@@ -15,6 +15,8 @@ Both frontends share the attachment menu, recording waveform, microphone prefere
 Whisper transcribes after recording stops. The web app downloads the 59.7 MB quantized multilingual base model on first dictation, uses a WebAssembly worker, and caches the model when browser storage is available. Recordings are processed on the device. The iPhone app bundles the same model.
 
 ## Run locally
+
+When upgrading an existing installation, keep its Compose project name so Docker reuses the journal volume and containers. For an installation created with the previous default, add `COMPOSE_PROJECT_NAME=avocado-companion` to its existing private `.env` before running setup.
 
 Requires Docker with Compose and Python 3. The first build downloads the web dictation model.
 
@@ -33,7 +35,7 @@ The web source is in `studio/patient-studio/`. To work on the landing page, run 
 
 Compose creates an independent PostgreSQL volume, applies versioned migrations, and starts the web service and insights worker. PostgreSQL has no published port. The app binds to host loopback. Configure the default interval, model, food service URL or port in the private `.env`, then rerun `scripts/setup`. Stop with `docker compose stop`.
 
-Talk to Avo connects to GPT-Live with the server’s `OPENAI_API_KEY`. For Compose deployments, set `AVOCADO_OPENAI_API_KEY` in the private Companion `.env` to retain it across web service recreations. The meal specialist uses the existing Anthropic credential for Haiku when an utterance needs interpretation. Gemini Flash handles typed chat and the existing meal analyzer. Set `AVOCADO_GEMINI_API_KEY` in Companion’s private, mode-0600 `.env` for Gemini. An explicit `GEMINI_API_KEY` takes precedence.
+Talk to Chow Chow connects to GPT-Live with the server’s `OPENAI_API_KEY`. For Compose deployments, set `CHOW_CHOW_OPENAI_API_KEY` in the private Companion `.env` to retain it across web service recreations. The meal specialist uses the existing Anthropic credential for Haiku when an utterance needs interpretation. Gemini Flash handles typed chat and the existing meal analyzer. Set `CHOW_CHOW_GEMINI_API_KEY` in Companion’s private, mode-0600 `.env` for Gemini. An explicit `GEMINI_API_KEY` takes precedence.
 
 ## Journal and Claude
 
@@ -41,7 +43,7 @@ Use the Home composer to ask a question, attach a photo or dictate. Journal supp
 
 ## Shared food service
 
-Set `FOOD_DATABASE_URL` to your compatible Food Database service. The shared catalog and recipe archive are separate from this release. The client contract is defined in [companion/food.py](companion/food.py) and [the web service adapter](studio/avocado-host/food-service.mjs). On Docker Desktop the default is `http://host.docker.internal:8486`. Set a random `FOOD_READ_TOKEN` in the private companion environment and its SHA-256 digest as `COMPANION_READ_TOKEN_SHA256` in the food service. Recreate both web services after rotating the token.
+Set `FOOD_DATABASE_URL` to your compatible Food Database service. The shared catalog and recipe archive are separate from this release. The client contract is defined in [companion/food.py](companion/food.py) and [the web service adapter](studio/chow-chow-host/food-service.mjs). On Docker Desktop the default is `http://host.docker.internal:8486`. Set a random `FOOD_READ_TOKEN` in the private companion environment and its SHA-256 digest as `COMPANION_READ_TOKEN_SHA256` in the food service. Recreate both web services after rotating the token.
 
 For Library food chat, set the web service’s private `FOOD_COMPANION_TOKEN` to the dedicated Food Database agent token. Food Database verifies it against `COMPANION_AGENT_TOKEN_SHA256` on `POST /api/v1/companion`. The shared bar sends the catalog UUID, the selected action or question, and the continuation for that food and chat.
 
@@ -81,7 +83,7 @@ npm ci --prefix studio/patient-studio
 LIBRARY_TEST_URL=http://localhost:8490/patient/studio/ \
 LIBRARY_TEST_CODE_FILE=/absolute/private/test-account.code \
 LIBRARY_TEST_LAYOUT=desktop \
-LIBRARY_TEST_OUTPUT=/tmp/avocado-library-results \
+LIBRARY_TEST_OUTPUT=/tmp/chow-chow-library-results \
 npm --prefix studio/patient-studio run test:library
 ```
 

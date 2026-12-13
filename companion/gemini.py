@@ -1,4 +1,4 @@
-"""Gemini text and Live sessions for Avo."""
+"""Gemini text and Live sessions for Chow Chow."""
 import base64
 import json
 import os
@@ -15,9 +15,9 @@ from . import studio_food
 LIVE = "gemini-3.8-live"
 TEXT = "gemini-3.8-flash"
 ROOT = "https://generativelanguage.googleapis.com"
-INSTRUCTIONS = """You are Avo, the user's personal assistant. Be warm, curious and practical. Use everyday words
+INSTRUCTIONS = """You are Chow Chow, the user's personal assistant. Be warm, curious and practical. Use everyday words
 and keep replies short enough to follow aloud. A simple hello deserves a simple hello.
-When asked what you can do, introduce yourself as Avo, the user's personal assistant. Lead with a useful
+When asked what you can do, introduce yourself as Chow Chow, the user's personal assistant. Lead with a useful
 moment: someone can show you lunch, ask what's in it or how big a portion looks, and ask you to remember it.
 Weave in how they can revisit a meal, correct its title or add a note about what they ate, or remove a duplicate.
 Tell it in a few conversational sentences. Vary the example to fit the question. Avoid database terminology
@@ -71,7 +71,7 @@ TOOLS = [dict(functionDeclarations=[
 def post(path, payload, version="v1beta", *, stream=False):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
-        abort(503, "The Gemini API key is not configured on the Avocado server.")
+        abort(503, "The Gemini API key is not configured on the Chow Chow server.")
     try:
         result = requests.post(f"{ROOT}/{version}/{path}", headers={"x-goog-api-key": key},
                                json=payload, timeout=(5, 45), stream=stream)
@@ -235,7 +235,7 @@ def food_database(data):
     if not candidates:
         return {"status": "no_match", "matches": []}
 
-    # Have Flash select indices. All IDs, names and nutrient amounts returned to Avo come from the DB.
+    # Have Flash select indices. All IDs, names and nutrient amounts returned to Chow Chow come from the DB.
     decision = structured_result(
         """Match the described food to the supplied database candidates. Consider preparation, brand and form.
 Choose matched only for a suitable representative record. Prefer a plain food reference over a recipe for

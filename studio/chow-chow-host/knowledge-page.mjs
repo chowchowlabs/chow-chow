@@ -13,10 +13,10 @@ export function knowledgeChatURL(question = "", card) {
 export function knowledgePage(title, content, { browse = false } = {}) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#faf9f6"><title>${esc(title)} · Avocado</title><script src="/patient/studio/appearance.js"></script>
+<meta name="theme-color" content="#faf9f6"><link rel="icon" href="/patient/studio/chow-chow-mark.svg" type="image/svg+xml"><title>${esc(title)} · Chow Chow</title><script src="/patient/studio/appearance.js"></script>
 <link rel="stylesheet" href="/patient/studio/appearance.css"><link rel="stylesheet" href="/patient/studio/style.css">
 </head><body class="knowledge-page"><main>
-<nav aria-label="Knowledge navigation"><a href="${browse ? "/patient/studio/" : "/knowledge"}">${browse ? "Back to Avocado" : "All guidance"}</a></nav>
+<nav aria-label="Knowledge navigation"><a href="${browse ? "/patient/studio/" : "/knowledge"}">${browse ? "Back to Chow Chow" : "All guidance"}</a></nav>
 <h1>${esc(title)}</h1>${content}</main></body></html>`;
 }
 

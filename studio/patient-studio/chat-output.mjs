@@ -21,7 +21,7 @@ const toolLabels = {
 export function toolStep(call) {
   const args = call.args || {};
   const detail = args.food || args.query || args.title || args.plate || args.amount || "";
-  return {label:toolLabels[call.name] || "Avo tool", detail:String(detail).slice(0,200), status:"Running"};
+  return {label:toolLabels[call.name] || "Chow Chow tool", detail:String(detail).slice(0,200), status:"Running"};
 }
 
 export function finishStep(step, result) {

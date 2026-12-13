@@ -1,9 +1,10 @@
 FROM node:22-bookworm-slim AS studio
-WORKDIR /build
+WORKDIR /build/studio
+COPY website/assets/chow-chow-mark.svg /build/website/assets/chow-chow-mark.svg
 COPY studio/patient-studio/package*.json patient-studio/
 RUN npm ci --prefix patient-studio
 COPY studio .
-RUN AVOCADO_HOSTED=1 npm run build --prefix patient-studio
+RUN CHOW_CHOW_HOSTED=1 npm run build --prefix patient-studio
 
 FROM debian:bookworm-slim AS whisper
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates && rm -rf /var/lib/apt/lists/*
@@ -18,13 +19,13 @@ COPY --from=whisper /build/model.bin /app/studio/public/whisper/base-q5_1.bin
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt && useradd -M -u 10001 companion
 COPY --from=studio /usr/local/bin/node /usr/local/bin/node
-COPY --from=studio /build/web/patient/studio /app/studio/public
-COPY --from=studio /build/web/inflammation /app/studio/web/inflammation
-COPY --from=studio /build/web/records.mjs /app/studio/web/
-COPY --from=studio /build/avocado-host /app/studio/avocado-host
-COPY --from=studio /build/patient-studio/*.mjs /app/studio/patient-studio/
-COPY --from=studio /build/patient-studio/library /app/studio/patient-studio/library
-COPY --from=studio /build/actions.mjs /app/studio/
+COPY --from=studio /build/studio/web/patient/studio /app/studio/public
+COPY --from=studio /build/studio/web/inflammation /app/studio/web/inflammation
+COPY --from=studio /build/studio/web/records.mjs /app/studio/web/
+COPY --from=studio /build/studio/chow-chow-host /app/studio/chow-chow-host
+COPY --from=studio /build/studio/patient-studio/*.mjs /app/studio/patient-studio/
+COPY --from=studio /build/studio/patient-studio/library /app/studio/patient-studio/library
+COPY --from=studio /build/studio/actions.mjs /app/studio/
 COPY LICENSE NOTICE THIRD_PARTY_NOTICES.md /usr/share/doc/chow-chow/
 COPY companion companion
 COPY tests tests

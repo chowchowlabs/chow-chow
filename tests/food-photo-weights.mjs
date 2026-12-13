@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {readFoodLog} from "../studio/avocado-host/food-log.mjs";
+import {readFoodLog} from "../studio/chow-chow-host/food-log.mjs";
 
 const photo = {src:"data:image/jpeg;base64,/9j/"};
 const serving = {estimate:40, low:25, high:65};

@@ -217,7 +217,7 @@ export async function recommendFromCatalog(input, state, signal, {guidanceOnly =
   if (guide?.tags.includes("inflammation")) used.add("composition-index");
   if (question && constraints.meatless && state.households?.[profile]?.enabled &&
       /\b(?:vegetarian|meatless)\b/i.test(context.preferences))
-    result.householdReason = "Avocado applied the meatless filter from your household preferences.";
+    result.householdReason = "Chow Chow applied the meatless filter from your household preferences.";
   if(!result.items.length){
     result.answer=guide ? "I couldn’t verify a recipe that meets both the dietary requirements and your other filters." : "I found no recipe meeting those filters. You can change the time limit or try another ingredient.";
     if (review) result.answer = review.summary + " " + result.answer;

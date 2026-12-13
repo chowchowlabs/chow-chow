@@ -1,6 +1,6 @@
-name: avocado-companion
+name: chow-chow-companion
 x-runtime: &runtime
-  image: avocado-companion:${COMPANION_TAG:-local}
+  image: chow-chow-companion:${COMPANION_TAG:-local}
   build: .
   restart: unless-stopped
   depends_on:
@@ -28,7 +28,7 @@ services:
       retries: 20
   migrate:
     build: .
-    image: avocado-companion:${COMPANION_TAG:-local}
+    image: chow-chow-companion:${COMPANION_TAG:-local}
     command: [python, -m, companion.admin, migrate]
     environment:
       <<: *common
@@ -46,8 +46,8 @@ services:
         required: false
     environment:
       <<: *common
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-${AVOCADO_OPENAI_API_KEY:-}}
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-${AVOCADO_GEMINI_API_KEY:-}}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-${CHOW_CHOW_OPENAI_API_KEY:-${AVOCADO_OPENAI_API_KEY:-}}}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-${CHOW_CHOW_GEMINI_API_KEY:-${AVOCADO_GEMINI_API_KEY:-}}}
       FOOD_COMPANION_TOKEN: ${FOOD_COMPANION_TOKEN:-}
       PGUSER: companion_web
       PGPASSWORD: ${WEB_PASSWORD}

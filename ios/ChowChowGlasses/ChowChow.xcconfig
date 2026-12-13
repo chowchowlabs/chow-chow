@@ -1,8 +1,8 @@
 CODE_SIGN_STYLE = Automatic
 CURRENT_PROJECT_VERSION = 22
 GENERATE_INFOPLIST_FILE = YES
-INFOPLIST_FILE = AvocadoGlasses/AvocadoInfo.plist
-INFOPLIST_KEY_CFBundleDisplayName = Avocado
+INFOPLIST_FILE = ChowChowGlasses/ChowChowInfo.plist
+INFOPLIST_KEY_CFBundleDisplayName = Chow Chow
 INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES
 INFOPLIST_KEY_UILaunchScreen_Generation = YES
 LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks

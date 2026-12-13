@@ -22,14 +22,14 @@ try {
   const requests = [];
   page.on("request", request => requests.push({url:request.url(), method:request.method()}));
   await page.getByRole("button",{name:"Dictate a voice note"}).click();
-  await page.waitForFunction(() => document.querySelector(".avo-meter > svg")?.style.display === "");
-  const label = await page.locator(".avo-meter [role=status]").innerText();
+  await page.waitForFunction(() => document.querySelector(".chow-chow-meter > svg")?.style.display === "");
+  const label = await page.locator(".chow-chow-meter [role=status]").innerText();
   assert.ok(label && !label.includes("Opening"));
   await page.waitForTimeout(4800);
   await page.getByRole("button",{name:"Stop dictation"}).click();
   await page.waitForFunction(() => document.querySelector("#question")?.value.trim() ||
-    document.querySelector("#avo-capture [role=status]")?.textContent, null,{timeout:150000});
-  const problem = page.locator("#avo-capture [role=status]");
+    document.querySelector("#chow-chow-capture [role=status]")?.textContent, null,{timeout:150000});
+  const problem = page.locator("#chow-chow-capture [role=status]");
   assert.equal(await problem.count() ? await problem.innerText() : "", "");
   const text = await page.locator("#question").inputValue();
   assert.ok(text.length > 4);

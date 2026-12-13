@@ -1,7 +1,7 @@
 import {
   bloatingCheckIn,
   insightIntent,
-} from "../avocado-host/dietitian/evidence.mjs";
+} from "../chow-chow-host/dietitian/evidence.mjs";
 
 const purposes = {
   opportunity: ["Worth a look", "search"],

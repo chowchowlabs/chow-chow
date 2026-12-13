@@ -1,13 +1,13 @@
 {
   "images": [
     {
-      "filename": "Avocado.png",
+      "filename": "ChowChow.png",
       "idiom": "universal",
       "platform": "ios",
       "size": "1024x1024"
     },
     {
-      "filename": "AvocadoDark.png",
+      "filename": "ChowChowDark.png",
       "idiom": "universal",
       "platform": "ios",
       "size": "1024x1024",

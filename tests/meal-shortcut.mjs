@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {mealShortcutJournal} from "../studio/patient-studio/meal-shortcut.mjs";
 
-globalThis.AVOCADO_HOSTED = true;
+globalThis.CHOW_CHOW_HOSTED = true;
 globalThis.addEventListener = () => {};
 const {journalStorage} = await import("../studio/patient-studio/persistence.mjs");
 let state = {profiles: {a: "First", b: "Second"}, profile: "a", entries: []};

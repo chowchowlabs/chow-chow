@@ -72,7 +72,7 @@ export function journalTools({db, thread, journal, writer, storage, confirmRemov
           return {recipes:await api("/api/library/similar?q="+encodeURIComponent(query),undefined,signal)};
         case "calculate_nutrition":
           return await api("/api/library/confirmed-log",{foods:[{reference:{kind:args.kind,id:args.id},amount:args.amount}]},callSignal);
-        default: throw Error("Unknown Avo tool.");
+        default: throw Error("Unknown Chow Chow tool.");
       }
     } catch(e) { return {error:e.message || "The tool could not finish."}; }
   }

@@ -26,7 +26,7 @@ export const titles = {
   ingredientSwap: "Ingredient replacement",
   insight: "Your insight",
   knowledge: "Knowledge base",
-  free: "Ask Avocado",
+  free: "Ask Chow Chow",
 };
 export function prepareTurn(question, kind, thread, db, data = {}) {
   const turn = reply(kind, thread, db, data);

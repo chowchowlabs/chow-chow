@@ -1,4 +1,4 @@
-# Avo voice meal logging evaluation
+# Chow Chow voice meal logging evaluation
 
 December 10, 2026 · Local Companion deployment · Disposable PostgreSQL journal
 

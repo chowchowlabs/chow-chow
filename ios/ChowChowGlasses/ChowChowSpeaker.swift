@@ -4,7 +4,7 @@ import Observation
 
 @MainActor
 @Observable
-final class AvoSpeaker: NSObject, AVSpeechSynthesizerDelegate {
+final class ChowChowSpeaker: NSObject, AVSpeechSynthesizerDelegate {
     private(set) var speaking = false
     private(set) var outputName: String?
     private(set) var errorMessage: String?
@@ -21,7 +21,7 @@ final class AvoSpeaker: NSObject, AVSpeechSynthesizerDelegate {
     }
 
     func testGlassesSpeakers(glassesNames: [String]) {
-        speak("Hi, I’m Avo.", glassesNames: glassesNames)
+        speak("Hi, I’m Chow Chow.", glassesNames: glassesNames)
     }
 
     func speak(_ text: String, glassesNames: [String]) {
@@ -73,7 +73,7 @@ final class AvoSpeaker: NSObject, AVSpeechSynthesizerDelegate {
             guard let self else { return }
             if let outputID = self.glassesOutputID,
                self.audioSession.currentRoute.outputs.contains(where: { $0.uid == outputID }) {
-                GlassesTestLog.event("Avo finished speaking with the glasses output selected")
+                GlassesTestLog.event("Chow Chow finished speaking with the glasses output selected")
             }
             self.finishPlayback()
         }

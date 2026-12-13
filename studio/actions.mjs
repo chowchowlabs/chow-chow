@@ -6,17 +6,17 @@ import {
   draftRecipe,
   interpretLibrarySearch,
   readRecipeSnapshot,
-} from "./avocado-host/patient-agents.mjs";
-import { collectEvidence } from "./avocado-host/dietitian/evidence.mjs";
+} from "./chow-chow-host/patient-agents.mjs";
+import { collectEvidence } from "./chow-chow-host/dietitian/evidence.mjs";
 import {
   knowledgeArticle,
   knowledgeIndex,
-} from "./avocado-host/knowledge-page.mjs";
+} from "./chow-chow-host/knowledge-page.mjs";
 import { insightSnapshot } from "./patient-studio/insight-cards.mjs";
 import {
   recommendFromCatalog,
   answerConversation,
-} from "./avocado-host/hybrid-catalog.mjs";
+} from "./chow-chow-host/hybrid-catalog.mjs";
 
 const input = [];
 for await (const chunk of process.stdin) input.push(chunk);
@@ -140,7 +140,7 @@ async function run() {
       return withGuidance(await recommendFromCatalog(args, state, signal));
     case "inflammation":
       return (
-        await import("./avocado-host/inflammation-search.mjs")
+        await import("./chow-chow-host/inflammation-search.mjs")
       ).searchInflammation(args);
     case "draft":
       return draftRecipe(args.description, signal);

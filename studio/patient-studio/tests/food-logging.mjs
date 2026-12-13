@@ -64,7 +64,7 @@ try{
       }
       if(c.audio){
         await page.getByRole("button",{name:"Dictate a voice note"}).click();
-        await page.waitForFunction(()=>document.querySelector(".avo-meter > svg")?.style.display==="");
+        await page.waitForFunction(()=>document.querySelector(".chow-chow-meter > svg")?.style.display==="");
         await page.waitForTimeout(4500);
         await page.getByRole("button",{name:"Stop dictation"}).click();
         await page.waitForFunction(()=>document.querySelector("#question")?.value.trim(),null,{timeout:150000});

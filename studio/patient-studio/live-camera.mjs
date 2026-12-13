@@ -120,6 +120,6 @@ export function liveCamera({native, source, sendImage, changed, receipt, cue}) {
 export function permitsCamera(action, utterance) {
   const text = utterance.toLowerCase().replace(/[’']/g,"").trim();
   if (/\b(dont|do not|never|without|no camera|stop|hypothetical|if i|if someone|what happens|what would|how do i)\b/.test(text)) return false;
-  if (action === "share") return /^(?:(?:hey |okay |ok )?avo[, ]*|please |can you |could you )*(?:keep (?:looking|watching|sharing)|(?:start |turn on )(?:continuous sharing|camera sharing)|share (?:my |the )?(?:glasses |phone )?camera)\b/.test(text);
+  if (action === "share") return /^(?:(?:hey |okay |ok )?chow chow[, ]*|please |can you |could you )*(?:keep (?:looking|watching|sharing)|(?:start |turn on )(?:continuous sharing|camera sharing)|share (?:my |the )?(?:glasses |phone )?camera)\b/.test(text);
   return /\b(?:take a look|look at (?:this|that|my|the)|(?:take|send|share) (?:one |a )?(?:photo|picture)|what(?:s| is) (?:on|in) (?:my|this|the) (?:plate|bowl|glass|cup)|what (?:am i (?:holding|looking at)|do you see)|(?:read|look at) this (?:label|package)|what does this (?:say|label say)|what is this|whats this)\b/.test(text);
 }
