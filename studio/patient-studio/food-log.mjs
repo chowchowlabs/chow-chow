@@ -16,7 +16,7 @@ export function logCard(log, index, esc, btn, updating=false) {
     <h3>${esc(log.title)}</h3>
     ${log.repeatName ? `<small>From your journal · ${esc(log.repeatName)}${log.repeatDate ? " · "+esc(log.repeatDate) : ""}</small>` : ""}
     ${log.dishReference ? `<p>Recipe match · ${esc(log.dishReference.name)}</p>` : ""}
-    <ul>${log.foods.map(f=>`<li><div><strong>${esc(f.name)}</strong><small>${f.reference ? "Food DB · "+esc(f.reference.name) : f.known ? "No reference selected" : "Identity unconfirmed"}</small>${portionWeights(f,esc)}</div><span>${esc(f.amount || (f.eatenGrams!=null ? "" : f.photoWeight ? "Amount eaten unknown" : "Amount unknown"))}</span></li>`).join("")}</ul>
+    <ul>${log.foods.map(f=>`<li><div><strong>${esc(f.name)}</strong><small>${f.reference ? "Food DB · "+esc(f.reference.name) : f.known ? "No reference selected" : "Identity unconfirmed"}</small>${portionWeights(f,esc)}</div><span>${esc(f.amount || (f.eatenGrams!=null ? "" : f.photoWeight ? "Amount unknown (consumed)" : "Amount unknown"))}</span></li>`).join("")}</ul>
     ${log.lookupFailed ? "<small>Food DB lookup unavailable. You can keep this as a partial log.</small>" : ""}
     ${canKeepRecipe && !updating ? `<label class="intake-recipe"><input type="checkbox" data-keep-log-recipe="${index}" ${log.keepRecipe ? "checked" : ""}> Keep this portion as a recipe</label>` : ""}
     <footer>${updating || !log.foods.length ? "" : btn(log.editingEntryId ? "Confirm changes" : "Confirm &amp; save","save-food-log",{i:index},"solid")}<small>${log.foods.some(f=>f.reference) || log.dishReference ? "Confirms the listed matches" : "Save with the details you know"}</small></footer>

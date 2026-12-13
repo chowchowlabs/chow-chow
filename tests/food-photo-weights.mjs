@@ -6,10 +6,10 @@ const photo = {src:"data:image/jpeg;base64,/9j/"};
 const serving = {estimate:40, low:25, high:65};
 const item = {name:"Creamy white food", amount:"", amountEvidence:"", query:"", known:false, referenceReady:false};
 
-function read(q, foods, previous=null, media=null) {
+function read(q, foods, previous=null, media=null, question="") {
   const state={entries:[],drafts:[]};
   const turn={q,turnId:"test-turn",localTime:"2026-12-08T12:00",media};
-  return readFoodLog(state,turn,previous,null,undefined,async()=>({foods,type:"Meal",title:"Snack",date:"",question:""}));
+  return readFoodLog(state,turn,previous,null,undefined,async()=>({foods,type:"Meal",title:"Snack",date:"",question}));
 }
 
 test("the first photo estimate survives identity clarification and a later scale reading", async()=>{
@@ -21,6 +21,14 @@ test("the first photo estimate survives identity clarification and a later scale
   assert.deepEqual(next.mealDraft.foods[0].photoWeight,serving);
   assert.equal(next.mealDraft.foods[0].scaleGrams,46);
   assert.equal(next.mealDraft.foods[0].amount,"");
+});
+
+test("a photo weight does not replace the question about an unidentified drink", async()=>{
+  const question = "What was in the glass?";
+  const result = await read("Log this drink.", [{...item, photoWeight:serving}], null, photo, question);
+  assert.equal(result.text, question);
+  assert.deepEqual(result.mealDraft.foods[0].photoWeight, serving);
+  assert.equal(result.mealDraft.quantityCheck, undefined);
 });
 
 test("text-only entries and invalid ranges cannot produce photo weights", async()=>{

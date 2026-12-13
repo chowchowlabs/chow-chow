@@ -25,6 +25,13 @@ function historyFor(state, current) {
   }).slice(0,45);
 }
 
+const volumeMeasure = /^(?:ml|millilit(?:er|re)s?|l|lit(?:er|re)s?|fl oz|fluid ounces?|cups?|tablespoons?|teaspoons?|tbsp|tsp)$/i;
+function portionMeasure(amount) {
+  const unit = amount.trim().replace(/^[\d./]+\s*/, "");
+  if (volumeMeasure.test(unit)) return "volume";
+  return amount.match(/\b(extra small|small|medium|extra large|large)\b/i)?.[1].toLowerCase();
+}
+
 async function references(food, signal) {
   const q=food.query || food.name;
   const searches=await Promise.allSettled([
@@ -39,15 +46,16 @@ async function references(food, signal) {
       .map(r=>({kind:"fdc",id:r.refs[0].fdc,catalogId:r.id,name:r.name})),
     ...(regional?.items || []).filter(r=>!r.refs?.length && !r.recipe_ref).slice(0,5)
       .map(r=>({kind:"catalog",id:r.id,catalogId:r.id,name:r.name}))];
-  const size=food.amount.match(/\b(extra small|small|medium|extra large|large)\b/i)?.[1].toLowerCase();
-  if (size) {
+  const measure = portionMeasure(food.amount);
+  if (measure) {
     await Promise.all(options.map(async option=>{
       try {
         const detail=option.kind==="ref" ? await foodService("patient-library/ref",{id:option.id},signal) :
           await foodService("foods/"+option.catalogId,option.kind==="fdc" ? {fdc:option.id} : {},signal);
-        option.hasSizeMeasure=Boolean(detail?.portions?.some(p=>{
+        option.hasPortionMeasure=Boolean(detail?.portions?.some(p=>{
           const label=Array.isArray(p) ? p[0].replace(/^\d+(?:\.\d+)?\s+/,"") : (p.modifier || p.description || p.unit || "");
-          return label.split(" (")[0].trim().toLowerCase()===size;
+          const unit = label.split(" (")[0].trim().toLowerCase();
+          return measure === "volume" ? volumeMeasure.test(unit) : unit === measure;
         }));
       } catch { /* A reference with unavailable measures can still identify the food. */ }
     }));
@@ -62,18 +70,18 @@ async function matchFoods(foods, previous, infer, signal, repeatedFoods=[]) {
     const priorItem=previous?.foods?.find(x=>x.name.toLowerCase()===f.name.toLowerCase());
     if (priorItem?.declinedReference) {f.declinedReference=true; f.options=priorItem.options; continue;}
     const old=[...(previous?.foods || []),...repeatedFoods].find(x=>x.name.toLowerCase()===f.name.toLowerCase() && x.known===f.known && (x.reference || x.query===f.query));
-    if (old?.options && (old.amount===f.amount || !/\b(?:small|medium|large)\b/i.test(f.amount))) {f.options=old.options; f.reference=old.reference;}
+    if (old?.options && (old.amount===f.amount || !portionMeasure(f.amount))) {f.options=old.options; f.reference=old.reference;}
     else if (f.known) pending.push(f);
   }
   if (!pending.length) return;
   const lists=await Promise.all(pending.map(f=>references(f,signal)));
   if (!lists.some(a=>a.length)) return;
-  const result=await infer("recipe-agent","For each food select up to three appropriate nutrient references from its numbered list, best first. Return one array per food in order, using 1-based indices. Only select plausible equivalents. An unknown dilution or fortification cannot be resolved by picking a generic ready-to-drink beverage. A homemade soup or dal cannot be represented by one of its individual cooked ingredients unless the user described that ingredient separately with its own amount. A match for the whole dish must describe the dish. Respect preparation, ingredients, plain versus sweetened, regular versus diet, and raw versus cooked. For tap water prefer ordinary drinking water. For unspecified 100% juice prefer a generic 100% reference. For equivalent options prefer a measured FDC or survey (ref) food over a catalog-only identity. For each semantically suitable food, prefer a candidate where hasSizeMeasure is true when the person reports a size. Exclude unrelated mixtures, baby foods, specific brands or unsupported variants. Return an empty array when there is no suitable reference. Never add an ingredient.",
-    [{type:"text",text:JSON.stringify(pending.map((f,i)=>({food:f.name,amount:f.amount,candidates:lists[i].map(x=>({name:x.name,source:x.kind,hasSizeMeasure:x.hasSizeMeasure}))})))}],
+  const result=await infer("recipe-agent","For each food select up to three appropriate nutrient references from its numbered list, best first. Return one array per food in order, using 1-based indices. Only select plausible equivalents. An unknown dilution or fortification cannot be resolved by picking a generic ready-to-drink beverage. A homemade soup or dal cannot be represented by one of its individual cooked ingredients unless the user described that ingredient separately with its own amount. A match for the whole dish must describe the dish. Respect preparation, ingredients, plain versus sweetened, regular versus diet, and raw versus cooked. For tap water prefer ordinary drinking water. For unspecified 100% juice prefer a generic 100% reference. For equivalent options prefer a measured FDC or survey (ref) food over a catalog-only identity. For each semantically suitable food, prefer a candidate where hasPortionMeasure is true for the reported size or volume. Exclude unrelated mixtures, baby foods, specific brands or unsupported variants. Return an empty array when there is no suitable reference. Never add an ingredient.",
+    [{type:"text",text:JSON.stringify(pending.map((f,i)=>({food:f.name,amount:f.amount,candidates:lists[i].map(x=>({name:x.name,source:x.kind,hasPortionMeasure:x.hasPortionMeasure}))})))}],
     {choices:{type:"array",items:{type:"array",items:{type:"integer"}}}},signal);
   pending.forEach((f,i)=>{
     f.options=[...new Set(result.choices[i] || [])].filter(Number.isInteger).map(n=>lists[i][n-1]).filter(Boolean).slice(0,3);
-    f.options.sort((a,b)=>Number(b.hasSizeMeasure===true)-Number(a.hasSizeMeasure===true));
+    f.options.sort((a,b)=>Number(b.hasPortionMeasure===true)-Number(a.hasPortionMeasure===true));
     f.reference=f.options[0] || null;
   });
 }
@@ -265,8 +273,8 @@ export async function readFoodLog(state, turn, previous, savedRecipe, signal, in
       ...(r.servings>0 ? {portion:r.servings} : {}),...(repeat ? {repeatId:repeat.id,repeatName:repeat.name,repeatDate:repeat.date} : {}),
       ...(prior?.editingEntryId ? {editingEntryId:prior.editingEntryId} : {})};
   if (revised) return checkEstimatedPortions(draft,check.kind,check.nextQuestion);
-  if (hasPhoto && !prior && foods.some(f=>f.photoWeight)) return checkEstimatedPortions(draft,"served",question);
-  if (foods.some(f=>f.eatenGrams!=null) && !draft.awaitingLeftoverConfirmation && !question)
+  if (hasPhoto && !prior && !question && foods.some(f=>f.photoWeight && !f.amount)) return checkEstimatedPortions(draft,"served",question);
+  if (foods.some(f=>f.eatenGrams!=null && !f.amount) && !draft.awaitingLeftoverConfirmation && !question)
     return checkEstimatedPortions(draft,"eaten");
   return {text:question || (foods.length ? "Ready for your review." : "Add a food or drink when you’re ready."),ids:[],mealDraft:draft};
 }
