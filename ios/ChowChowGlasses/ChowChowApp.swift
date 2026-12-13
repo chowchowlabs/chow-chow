@@ -4,9 +4,9 @@ import SwiftUI
 
 @main
 @MainActor
-struct AvocadoApp: App {
+struct ChowChowApp: App {
     @Environment(\.scenePhase) private var scenePhase
-    @State private var speaker = AvoSpeaker()
+    @State private var speaker = ChowChowSpeaker()
     @State private var camera = GlassesCamera()
     @State private var microphone = GlassesMicrophone()
 

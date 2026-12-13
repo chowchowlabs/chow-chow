@@ -304,7 +304,7 @@ export function searchCatalog(query, recipes, isMine, savedOnly) {
       (effectiveMine && !isMine(r)) ||
       (intent.hero && r.origin !== "Food Hero") ||
       (vals.source === "kitchen" &&
-        (r.origin === "Food Hero" || r.origin === "Avocado")) ||
+        (r.origin === "Food Hero" || r.origin === "Chow Chow")) ||
       unknown
     )
       continue;

@@ -10,7 +10,7 @@ export function createDiscovery(documents, profile, {compose, focusComposer, cle
   const split = createLibrarySplit();
   const remote = !Array.isArray(documents);
   const root = document.createElement("section");
-  root.id = "avocado-phone";
+  root.id = "chow-chow-phone";
   root.innerHTML = `  <div class="ap-browse">
   <div class="ap-search-modes" role="group" aria-label="Library search mode">
    <button type="button" data-do="filters" aria-expanded="false" aria-controls="ap-filters"><i data-lucide="sliders-horizontal" aria-hidden="true"></i> Filters</button>
@@ -209,7 +209,7 @@ export function createDiscovery(documents, profile, {compose, focusComposer, cle
     const el = document.createElement("div");
     el.className = "ap-turn";
     el.dataset.who = turn.who;
-    const label = turn.who === "user" ? "You" : "Avocado";
+    const label = turn.who === "user" ? "You" : "Chow Chow";
     const action = (id, title) => '<button type="button" data-turn-action="' + id + '">' + esc(title) + '</button>';
     const citations = chatCitations(turn.sources, esc, label => action("sources", label));
     const body = esc(turn.text).replace(/\[(S\d+)\]/g, (marker, key) => {
@@ -323,7 +323,7 @@ export function createDiscovery(documents, profile, {compose, focusComposer, cle
       <small>${esc([r.m != null && r.m + " min", sourceName(r)].filter(Boolean).join(" · "))}</small></span></a>`;
   }
   function sourceName(r) {
-    if(r.source === "starter") return "Avocado";
+    if(r.source === "starter") return "Chow Chow";
     if(r.source!=="web") return r.source;
     try{return new URL(r.url).hostname.replace(/^www\./,"");}catch{return "Recipe source";}
   }

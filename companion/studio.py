@@ -56,7 +56,7 @@ def action(name, args, state=None, cards=None):
     if result.returncode:
         abort(
             400 if result.returncode == 2 else 503,
-            "Avocado couldn’t complete that request.",
+            "Chow Chow couldn’t complete that request.",
         )
     return json.loads(result.stdout)
 
@@ -104,6 +104,7 @@ def patient():
 def assets(name="index.html"):
     if name not in {
         "index.html",
+        "chow-chow-mark.svg",
         "appearance.js",
         "app.js",
         "appearance.css",

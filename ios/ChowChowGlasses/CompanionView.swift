@@ -4,14 +4,14 @@ import WebKit
 struct CompanionView: View {
     let camera: GlassesCamera
     let microphone: GlassesMicrophone
-    let speaker: AvoSpeaker
+    let speaker: ChowChowSpeaker
     @StateObject private var browser: CompanionBrowser
     @State private var pageBackground = UIColor.systemBackground
 
     @AppStorage("glassesInChat") private var useGlasses = true
     @Environment(\.scenePhase) private var scenePhase
 
-    init(camera: GlassesCamera, microphone: GlassesMicrophone, speaker: AvoSpeaker) {
+    init(camera: GlassesCamera, microphone: GlassesMicrophone, speaker: ChowChowSpeaker) {
         self.camera = camera
         self.microphone = microphone
         self.speaker = speaker
@@ -40,7 +40,7 @@ struct CompanionView: View {
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(.background)
-                } else if browser.loading { ProgressView("Opening Avocado…").padding().background(.regularMaterial, in: Capsule()) }
+                } else if browser.loading { ProgressView("Opening Chow Chow…").padding().background(.regularMaterial, in: Capsule()) }
             }
         }
         .background {
@@ -55,7 +55,7 @@ struct CompanionView: View {
             if scenePhase == .background, camera.phase == .authorizing, camera.capturingPhoto { return }
             browser.configureCapture(glasses: glassesActive, foreground: chatActive)
         }
-        .onChange(of: [scenePhase == .active, TalkToAvoRequest.shared.pending], initial: true) { _, _ in
+        .onChange(of: [scenePhase == .active, TalkToChowChowRequest.shared.pending], initial: true) { _, _ in
             browser.updateLiveShortcut(sceneActive: scenePhase == .active)
         }
         .onChange(of: camera.photo?.id) { _, _ in browser.photoReceived() }
@@ -67,7 +67,7 @@ struct CompanionView: View {
         .sheet(isPresented: $browser.glassesSettingsOpen) {
             NavigationStack {
                 VStack(spacing: 0) {
-                    Toggle("Use glasses for Avo chat", isOn: $useGlasses)
+                    Toggle("Use glasses for Chow Chow chat", isOn: $useGlasses)
                         .padding(.horizontal, 20).padding(.vertical, 12)
                     GlassesCheckView(camera: camera, microphone: microphone, speaker: speaker)
                 }

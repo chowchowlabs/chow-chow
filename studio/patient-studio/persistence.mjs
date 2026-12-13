@@ -1,4 +1,4 @@
-const hosted = typeof AVOCADO_HOSTED !== "undefined" && AVOCADO_HOSTED;
+const hosted = typeof CHOW_CHOW_HOSTED !== "undefined" && CHOW_CHOW_HOSTED;
 
 export { hosted };
 

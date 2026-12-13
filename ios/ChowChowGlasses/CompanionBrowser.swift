@@ -19,7 +19,7 @@ final class CompanionBrowser: NSObject, ObservableObject, WKNavigationDelegate, 
     let web: WKWebView
     private let camera: GlassesCamera
     private let microphone: GlassesMicrophone
-    private let speaker: AvoSpeaker
+    private let speaker: ChowChowSpeaker
     private let dictation: GlassesDictation
     private var livePageReady = false
     private var sceneActive = false
@@ -44,7 +44,7 @@ final class CompanionBrowser: NSObject, ObservableObject, WKNavigationDelegate, 
         var id: URL { url }
     }
 
-    init(camera: GlassesCamera, microphone: GlassesMicrophone, speaker: AvoSpeaker) {
+    init(camera: GlassesCamera, microphone: GlassesMicrophone, speaker: ChowChowSpeaker) {
         self.camera = camera
         self.microphone = microphone
         self.speaker = speaker
@@ -122,20 +122,20 @@ final class CompanionBrowser: NSObject, ObservableObject, WKNavigationDelegate, 
 
     func updateLiveShortcut(sceneActive: Bool) {
         self.sceneActive = sceneActive
-        if sceneActive && TalkToAvoRequest.shared.pending { glassesSettingsOpen = false }
+        if sceneActive && TalkToChowChowRequest.shared.pending { glassesSettingsOpen = false }
         startPendingLiveShortcut()
     }
 
     private func startPendingLiveShortcut() {
         guard sceneActive, foreground, !loading, livePageReady, companionOpen,
-              TalkToAvoRequest.shared.pending else { return }
-        TalkToAvoRequest.shared.pending = false
+              TalkToChowChowRequest.shared.pending else { return }
+        TalkToChowChowRequest.shared.pending = false
         web.callAsyncJavaScript("""
             if (location.origin !== origin) return false;
             return window.avocadoLive?.start() ?? false;
             """, arguments: ["origin": "https://" + Self.companion], in: nil, in: .page) { [weak self] result in
             if (try? result.get() as? Bool) != true {
-                self?.status = "Open Avo and tap the waveform to start Live."
+                self?.status = "Open Chow Chow and tap the waveform to start Live."
             }
         }
     }
@@ -161,13 +161,13 @@ final class CompanionBrowser: NSObject, ObservableObject, WKNavigationDelegate, 
     fileprivate func live(_ message: WKScriptMessage) async throws -> String? {
         let origin = message.frameInfo.securityOrigin
         guard message.frameInfo.isMainFrame, origin.protocol == "https", origin.host == Self.companion,
-              [0, 443].contains(origin.port), companionOpen, let body = message.body as? [String:String] else { throw LiveError("Open Avocado to start Live.") }
+              [0, 443].contains(origin.port), companionOpen, let body = message.body as? [String:String] else { throw LiveError("Open Chow Chow to start Live.") }
         if body["action"] == "ready" {
             livePageReady = true
             startPendingLiveShortcut()
             return nil
         }
-        guard let id = body["id"], UUID(uuidString: id) != nil else { throw LiveError("Open Avocado to start Live.") }
+        guard let id = body["id"], UUID(uuidString: id) != nil else { throw LiveError("Open Chow Chow to start Live.") }
         if body["action"] == "stop" {
             if liveID == id { endLive() }
             return nil

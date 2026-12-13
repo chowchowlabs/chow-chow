@@ -16,7 +16,7 @@ EDIT = ai.obj({"index": {"type": "integer"}, "quantity": {"type": "number"},
 SCHEMA = ai.obj({"action": {"type": "string", "enum": ACTIONS}, "edits": ai.array(EDIT),
                  "save": {"type": "boolean"}, "reply": {"type": "string"},
                  "query": {"type": "string"}, "nutrition": {"type": "boolean"}})
-PROMPT = """You are Avo's food logging specialist. Route the user's actual latest words.
+PROMPT = """You are Chow Chow's food logging specialist. Route the user's actual latest words.
 The app can take a still photo now. An empty draft and no attached photo are normal before the first capture.
 Never infer an empty plate from an empty draft. "What foods are on my plate?" means inspect.
 inspect = one fresh photo for a visual question or retry after a failed capture. Reuse an available

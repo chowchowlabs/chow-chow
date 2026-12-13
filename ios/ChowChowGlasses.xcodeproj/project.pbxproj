@@ -7,10 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A4C0AD000000000000000015 /* AvocadoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000005 /* AvocadoApp.swift */; };
-		A4C0AD000000000000000016 /* AvoSpeaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000006 /* AvoSpeaker.swift */; };
-		A4C0AD000000000000000017 /* AvocadoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000005 /* AvocadoApp.swift */; };
-		A4C0AD000000000000000018 /* AvoSpeaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000006 /* AvoSpeaker.swift */; };
+		A4C0AD000000000000000015 /* ChowChowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000005 /* ChowChowApp.swift */; };
+		A4C0AD000000000000000016 /* ChowChowSpeaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000006 /* ChowChowSpeaker.swift */; };
+		A4C0AD000000000000000017 /* ChowChowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000005 /* ChowChowApp.swift */; };
+		A4C0AD000000000000000018 /* ChowChowSpeaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000006 /* ChowChowSpeaker.swift */; };
 		A4C0AD000000000000000019 /* GlassesCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000007 /* GlassesCamera.swift */; };
 		A4C0AD00000000000000001A /* GlassesCheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000008 /* GlassesCheckView.swift */; };
 		A4C0AD00000000000000001D /* GlassesCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000007 /* GlassesCamera.swift */; };
@@ -29,22 +29,22 @@
 		A4C0AD000000000000000071 = {isa = PBXBuildFile; productRef = A4C0AD000000000000000072; };
 		A4C0AD000000000000000075 /* LocalWhisper.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000074; };
 		A4C0AD000000000000000077 /* Whisper-Licenses.txt in Resources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000076; };
-		A4C0AD000000000000000081 /* TalkToAvoShortcut.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000080; };
+		A4C0AD000000000000000081 /* TalkToChowChowShortcut.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000080; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A4C0AD000000000000000005 /* AvocadoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvocadoApp.swift; sourceTree = "<group>"; };
-		A4C0AD000000000000000006 /* AvoSpeaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvoSpeaker.swift; sourceTree = "<group>"; };
+		A4C0AD000000000000000005 /* ChowChowApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChowChowApp.swift; sourceTree = "<group>"; };
+		A4C0AD000000000000000006 /* ChowChowSpeaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChowChowSpeaker.swift; sourceTree = "<group>"; };
 		A4C0AD000000000000000007 /* GlassesCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesCamera.swift; sourceTree = "<group>"; };
 		A4C0AD000000000000000008 /* GlassesCheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesCheckView.swift; sourceTree = "<group>"; };
 		A4C0AD000000000000000009 /* GlassesInfo.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = GlassesInfo.plist; sourceTree = "<group>"; };
 		A4C0AD00000000000000000A /* GlassesCheck.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GlassesCheck.entitlements; sourceTree = "<group>"; };
-		A4C0AD00000000000000000B /* Avocado.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Avocado.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A4C0AD00000000000000000B /* Chow Chow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Chow Chow.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A4C0AD00000000000000000C /* Glasses Check.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Glasses Check.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A4C0AD00000000000000000D /* GlassesMicrophone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesMicrophone.swift; sourceTree = "<group>"; };
-		A4C0AD00000000000000000E /* AvocadoInfo.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = AvocadoInfo.plist; sourceTree = "<group>"; };
-		A4C0AD000000000000000028 /* AvocadoGlasses/Avocado.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = AvocadoGlasses/Avocado.xcconfig; sourceTree = SOURCE_ROOT; };
-		A4C0AD000000000000000029 /* AvocadoGlasses/GlassesCheck.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = AvocadoGlasses/GlassesCheck.xcconfig; sourceTree = SOURCE_ROOT; };
+		A4C0AD00000000000000000E /* ChowChowInfo.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = ChowChowInfo.plist; sourceTree = "<group>"; };
+		A4C0AD000000000000000028 /* ChowChowGlasses/ChowChow.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = ChowChowGlasses/ChowChow.xcconfig; sourceTree = SOURCE_ROOT; };
+		A4C0AD000000000000000029 /* ChowChowGlasses/GlassesCheck.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = ChowChowGlasses/GlassesCheck.xcconfig; sourceTree = SOURCE_ROOT; };
 		A4C0AD000000000000000040 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionView.swift; sourceTree = "<group>"; };
 		A4C0AD000000000000000041 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionBrowser.swift; sourceTree = "<group>"; };
 		A4C0AD000000000000000042 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesDictation.swift; sourceTree = "<group>"; };
@@ -52,7 +52,7 @@
 		A4C0AD000000000000000044 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A4C0AD000000000000000074 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalWhisper.swift; sourceTree = "<group>"; };
 		A4C0AD000000000000000076 = {isa = PBXFileReference; lastKnownFileType = text; path = "Whisper-Licenses.txt"; sourceTree = "<group>"; };
-		A4C0AD000000000000000080 /* TalkToAvoShortcut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TalkToAvoShortcut.swift; sourceTree = "<group>"; };
+		A4C0AD000000000000000080 /* TalkToChowChowShortcut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TalkToChowChowShortcut.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 		A4C0AD000000000000000060 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A4C0AD000000000000000077, A4C0AD000000000000000053, A4C0AD000000000000000054 /* Assets.xcassets in Resources */,); runOnlyForDeploymentPostprocessing = 0; };
@@ -94,15 +94,15 @@
 		A4C0AD000000000000000002 = {
 			isa = PBXGroup;
 			children = (
-				A4C0AD000000000000000003 /* AvocadoGlasses */,
+				A4C0AD000000000000000003 /* ChowChowGlasses */,
 				A4C0AD000000000000000004 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		A4C0AD000000000000000003 /* AvocadoGlasses */ = {
+		A4C0AD000000000000000003 /* ChowChowGlasses */ = {
 			isa = PBXGroup;
 			children = (
-				A4C0AD000000000000000080 /* TalkToAvoShortcut.swift */,
+				A4C0AD000000000000000080 /* TalkToChowChowShortcut.swift */,
 				A4C0AD000000000000000040 /* CompanionView.swift */,
 				A4C0AD000000000000000041 /* CompanionBrowser.swift */,
 				A4C0AD000000000000000042 /* GlassesDictation.swift */,
@@ -110,24 +110,24 @@
 				A4C0AD000000000000000076 /* Whisper-Licenses.txt */,
 				A4C0AD000000000000000043 /* GlassesChat.js */,
 				A4C0AD000000000000000044 /* Assets.xcassets */,
-				A4C0AD000000000000000005 /* AvocadoApp.swift */,
-				A4C0AD000000000000000006 /* AvoSpeaker.swift */,
+				A4C0AD000000000000000005 /* ChowChowApp.swift */,
+				A4C0AD000000000000000006 /* ChowChowSpeaker.swift */,
 				A4C0AD000000000000000007 /* GlassesCamera.swift */,
 				A4C0AD00000000000000000D /* GlassesMicrophone.swift */,
 				A4C0AD000000000000000008 /* GlassesCheckView.swift */,
-				A4C0AD00000000000000000E /* AvocadoInfo.plist */,
+				A4C0AD00000000000000000E /* ChowChowInfo.plist */,
 				A4C0AD000000000000000009 /* GlassesInfo.plist */,
 				A4C0AD00000000000000000A /* GlassesCheck.entitlements */,
-				A4C0AD000000000000000028 /* AvocadoGlasses/Avocado.xcconfig */,
-				A4C0AD000000000000000029 /* AvocadoGlasses/GlassesCheck.xcconfig */,
+				A4C0AD000000000000000028 /* ChowChowGlasses/ChowChow.xcconfig */,
+				A4C0AD000000000000000029 /* ChowChowGlasses/GlassesCheck.xcconfig */,
 			);
-			path = AvocadoGlasses;
+			path = ChowChowGlasses;
 			sourceTree = "<group>";
 		};
 		A4C0AD000000000000000004 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A4C0AD00000000000000000B /* Avocado.app */,
+				A4C0AD00000000000000000B /* Chow Chow.app */,
 				A4C0AD00000000000000000C /* Glasses Check.app */,
 			);
 			name = Products;
@@ -136,9 +136,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A4C0AD000000000000000010 /* Avocado */ = {
+		A4C0AD000000000000000010 /* Chow Chow */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A4C0AD000000000000000026 /* Build configuration list for PBXNativeTarget "Avocado" */;
+			buildConfigurationList = A4C0AD000000000000000026 /* Build configuration list for PBXNativeTarget "Chow Chow" */;
 			buildPhases = (
 				A4C0AD000000000000000012 /* Sources */,
 				A4C0AD000000000000000073 /* Bundle Whisper model */,
@@ -149,14 +149,14 @@
 			);
 			dependencies = (
 			);
-			name = "Avocado";
+			name = "Chow Chow";
 			packageProductDependencies = (
 				A4C0AD000000000000000072 /* WhisperRuntime */,
 				A4C0AD000000000000000038 /* MWDATCore */,
 				A4C0AD000000000000000039 /* MWDATCamera */,
 			);
-			productName = "Avocado";
-			productReference = A4C0AD00000000000000000B /* Avocado.app */;
+			productName = "Chow Chow";
+			productReference = A4C0AD00000000000000000B /* Chow Chow.app */;
 			productType = "com.apple.product-type.application";
 		};
 		A4C0AD000000000000000011 /* Glasses Check */ = {
@@ -188,7 +188,7 @@
 				LastSwiftUpdateCheck = 2640;
 				LastUpgradeCheck = 2640;
 			};
-			buildConfigurationList = A4C0AD000000000000000025 /* Build configuration list for PBXProject "AvocadoGlasses" */;
+			buildConfigurationList = A4C0AD000000000000000025 /* Build configuration list for PBXProject "ChowChowGlasses" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -205,7 +205,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A4C0AD000000000000000010 /* Avocado */,
+				A4C0AD000000000000000010 /* Chow Chow */,
 				A4C0AD000000000000000011 /* Glasses Check */,
 			);
 		};
@@ -216,13 +216,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A4C0AD000000000000000081 /* TalkToAvoShortcut.swift in Sources */,
+				A4C0AD000000000000000081 /* TalkToChowChowShortcut.swift in Sources */,
 				A4C0AD000000000000000050 /* CompanionView.swift in Sources */,
 				A4C0AD000000000000000051 /* CompanionBrowser.swift in Sources */,
 				A4C0AD000000000000000052 /* GlassesDictation.swift in Sources */,
 				A4C0AD000000000000000075 /* LocalWhisper.swift in Sources */,
-				A4C0AD000000000000000015 /* AvocadoApp.swift in Sources */,
-				A4C0AD000000000000000016 /* AvoSpeaker.swift in Sources */,
+				A4C0AD000000000000000015 /* ChowChowApp.swift in Sources */,
+				A4C0AD000000000000000016 /* ChowChowSpeaker.swift in Sources */,
 				A4C0AD00000000000000001D /* GlassesCamera.swift in Sources */,
 				A4C0AD00000000000000001E /* GlassesCheckView.swift in Sources */,
 				A4C0AD00000000000000001F /* GlassesMicrophone.swift in Sources */,
@@ -233,8 +233,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A4C0AD000000000000000017 /* AvocadoApp.swift in Sources */,
-				A4C0AD000000000000000018 /* AvoSpeaker.swift in Sources */,
+				A4C0AD000000000000000017 /* ChowChowApp.swift in Sources */,
+				A4C0AD000000000000000018 /* ChowChowSpeaker.swift in Sources */,
 				A4C0AD000000000000000019 /* GlassesCamera.swift in Sources */,
 				A4C0AD00000000000000001A /* GlassesCheckView.swift in Sources */,
 				A4C0AD000000000000000020 /* GlassesMicrophone.swift in Sources */,
@@ -268,7 +268,7 @@
 		};
 		A4C0AD000000000000000021 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A4C0AD000000000000000028 /* AvocadoGlasses/Avocado.xcconfig */;
+			baseConfigurationReference = A4C0AD000000000000000028 /* ChowChowGlasses/ChowChow.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				DEVELOPMENT_TEAM = "";
@@ -277,7 +277,7 @@
 		};
 		A4C0AD000000000000000022 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A4C0AD000000000000000028 /* AvocadoGlasses/Avocado.xcconfig */;
+			baseConfigurationReference = A4C0AD000000000000000028 /* ChowChowGlasses/ChowChow.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				DEVELOPMENT_TEAM = "";
@@ -286,14 +286,14 @@
 		};
 		A4C0AD000000000000000023 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A4C0AD000000000000000029 /* AvocadoGlasses/GlassesCheck.xcconfig */;
+			baseConfigurationReference = A4C0AD000000000000000029 /* ChowChowGlasses/GlassesCheck.xcconfig */;
 			buildSettings = {
 			};
 			name = Debug;
 		};
 		A4C0AD000000000000000024 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A4C0AD000000000000000029 /* AvocadoGlasses/GlassesCheck.xcconfig */;
+			baseConfigurationReference = A4C0AD000000000000000029 /* ChowChowGlasses/GlassesCheck.xcconfig */;
 			buildSettings = {
 			};
 			name = Release;
@@ -301,7 +301,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A4C0AD000000000000000025 /* Build configuration list for PBXProject "AvocadoGlasses" */ = {
+		A4C0AD000000000000000025 /* Build configuration list for PBXProject "ChowChowGlasses" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A4C0AD00000000000000001B /* Debug */,
@@ -310,7 +310,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A4C0AD000000000000000026 /* Build configuration list for PBXNativeTarget "Avocado" */ = {
+		A4C0AD000000000000000026 /* Build configuration list for PBXNativeTarget "Chow Chow" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A4C0AD000000000000000021 /* Debug */,

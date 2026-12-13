@@ -146,9 +146,9 @@
   {
     "id": "composition-index",
     "version": "2026-12-03.2",
-    "text": "Avocado compares fully mapped recipes using their weighted food-composition index per 100 grams. This research measure describes composition. It cannot predict an individual’s symptoms or inflammatory response.",
+    "text": "Chow Chow compares fully mapped recipes using their weighted food-composition index per 100 grams. This research measure describes composition. It cannot predict an individual’s symptoms or inflammatory response.",
     "topic": "Food composition",
-    "title": "How Avocado compares food composition",
+    "title": "How Chow Chow compares food composition",
     "source": {
       "issuer": "Food Inflammation Index study authors",
       "title": "Food inflammation index reveals the key inflammatory components in foods and heterogeneity within food groups",

@@ -339,7 +339,7 @@ export function voiceSession({
 
     async type(text, sendPreview = false) {
       if (!ready) throw Error("Wait until voice is ready.");
-      if (typedBusy) throw Error("Avo is finishing your request.");
+      if (typedBusy) throw Error("Chow Chow is finishing your request.");
       typedBusy = true;
       try {
         if (turn && expectsMeal(turn.text)) await dispatch(turn);

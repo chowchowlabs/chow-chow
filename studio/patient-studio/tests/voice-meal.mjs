@@ -110,7 +110,7 @@ try {
   const before = await state();
   const existingIds = new Set(before.entries.map((e) => e.id));
   const priorDrafts = new Set(before.threads.map((t) => t.mealLoggingDraft?.id));
-  await page.getByRole("button", { name: "Talk to Avo", exact: true }).click();
+  await page.getByRole("button", { name: "Talk to Chow Chow", exact: true }).click();
   await page.waitForFunction(
     () => document.querySelector(".live-source")?.textContent.includes("Test mic"),
     null,

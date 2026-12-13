@@ -35,7 +35,7 @@ try {
   const add = page.getByRole("button", {name:"Add attachment"});
   await add.click();
   assert.equal(await page.getByRole("button",{name:"Camera",exact:true}).isVisible(), true);
-  const rows = await page.locator("#avo-attachments button").evaluateAll(items => items.map(item => {
+  const rows = await page.locator("#chow-chow-attachments button").evaluateAll(items => items.map(item => {
     const icon = item.querySelector("svg").getBoundingClientRect();
     const label = item.querySelector("span").getBoundingClientRect();
     return {iconX: icon.x, labelX: label.x, offset: (icon.top + icon.height/2) - (label.top + label.height/2)};
@@ -55,7 +55,7 @@ try {
       }
       const field = form.querySelector("#question");
       return {
-        centers: ["#avo-add svg", "#question", "[data-a=voice] svg", ".send svg"].map(midY),
+        centers: ["#chow-chow-add svg", "#question", "[data-a=voice] svg", ".send svg"].map(midY),
         fits: field.scrollHeight <= field.clientHeight + 1,
         alignment: getComputedStyle(field).textAlign,
         height: form.getBoundingClientRect().height
@@ -71,7 +71,7 @@ try {
   assert.equal(capture.action, "voice");
   assert.equal(capture.source, "glasses");
   await page.evaluate(id => window.glassesChat.progress(id, "listening", "Glasses mic"), capture.id);
-  const waveform = page.locator(".avo-meter path");
+  const waveform = page.locator(".chow-chow-meter path");
   const quiet = await waveform.getAttribute("d");
   await page.evaluate(id => window.glassesChat.level(id,0.65), capture.id);
   assert.notEqual(await waveform.getAttribute("d"), quiet);
@@ -169,7 +169,7 @@ try {
   const builtIn = await page.evaluate(() => window.messages.at(-1));
   assert.equal(builtIn.source, "automatic");
   await page.evaluate(id => window.glassesChat.progress(id,"listening","iPhone mic"), builtIn.id);
-  assert.equal(await page.locator(".avo-meter [role=status]").innerText(), "iPhone mic");
+  assert.equal(await page.locator(".chow-chow-meter [role=status]").innerText(), "iPhone mic");
   await page.getByRole("button", {name: "Cancel recording"}).click();
   const filePicker = page.waitForEvent("filechooser");
   await add.click();

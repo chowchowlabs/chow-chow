@@ -13,7 +13,7 @@ export const bowl = {
   photo: true,
   yield: 2,
   version: 1,
-  origin: "Avocado",
+  origin: "Chow Chow",
   ingredients: [
     item("Cooked brown rice", 56205018, 300),
     item("Chickpeas, drained", 41302080, 260),
@@ -34,7 +34,7 @@ export const lentils = {
   time: "15 min",
   yield: 2,
   version: 1,
-  origin: "Avocado",
+  origin: "Chow Chow",
   ingredients: [
     item("Canned lentils, drained", 41305020, 350),
     item("Tomatoes", 74101000, 180),

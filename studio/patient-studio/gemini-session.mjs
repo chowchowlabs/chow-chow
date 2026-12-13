@@ -2,7 +2,7 @@ export async function api(url, data, signal) {
   const response = await fetch(url, data === undefined ? {signal} : {method:"POST", signal,
     headers:{"Content-Type":"application/json"}, body:JSON.stringify(data)});
   const body = await response.json();
-  if (!response.ok || body.error) throw Error(body.error || "Avocado could not complete the request.");
+  if (!response.ok || body.error) throw Error(body.error || "Chow Chow could not complete the request.");
   return body;
 }
 
@@ -16,7 +16,7 @@ export function historyFor(thread) {
 async function readFlashReply(profile, contents, signal, onText) {
   const response = await fetch("/api/live/text", {method:"POST", signal, headers:{"Content-Type":"application/json"},
     body:JSON.stringify({profile, contents, stream:true})});
-  if (!response.ok) throw Error((await response.json()).error || "Avo could not finish the reply.");
+  if (!response.ok) throw Error((await response.json()).error || "Chow Chow could not finish the reply.");
   const parts = [];
   let finishReason = "", pending = "";
   const reader = response.body.getReader();
@@ -62,7 +62,7 @@ export async function flashTurn({profile, history, question, image, tool, signal
     contents.push(reply);
     const calls = reply.parts.filter(p => p.functionCall).map(p => p.functionCall);
     if (!calls.length) {
-      if (!reply.parts.some(p=>!p.thought && p.text?.trim())) throw Error("Avo did not return an answer.");
+      if (!reply.parts.some(p=>!p.thought && p.text?.trim())) throw Error("Chow Chow did not return an answer.");
       return;
     }
     if (reply.parts.some(p=>!p.thought && p.text?.trim())) onText("\n\n");

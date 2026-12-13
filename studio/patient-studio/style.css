@@ -100,9 +100,9 @@ svg.ico {
   color: var(--interactive);
   padding: 0;
 }
-.logo svg {
+.logo img {
   width: 30px;
-  height: 36px;
+  height: auto;
 }
 .logotype {
   font: 400 34px/0.9 var(--heading);
@@ -223,9 +223,6 @@ h2 em {
   gap: 9px;
   font-size: 12px;
   font-weight: 600;
-}
-.agent-mark svg {
-  color: #efae88;
 }
 .agent-card h2 {
   font: 400 clamp(35px, 3.7vw, 55px) / 0.99 var(--heading);
@@ -567,16 +564,16 @@ h2 em {
 .reply > .agent-mark {
   color: var(--interactive);
 }
-.reply > .agent-mark svg {
+.reply > .agent-mark img {
   width: 18px;
-  height: 21px;
+  height: auto;
   flex: none;
 }
 .reply p {
   max-width: 66ch;
 }
 .chat-view .citation,
-#avocado-phone .citation {
+#chow-chow-phone .citation {
   display: inline-block;
   max-width: min(26ch, 100%);
   padding: 2px 6px;
@@ -592,7 +589,7 @@ h2 em {
   vertical-align: middle;
 }
 .chat-view .citation:hover,
-#avocado-phone .citation:hover {
+#chow-chow-phone .citation:hover {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -966,9 +963,9 @@ input[type="file"] {
   .logotype {
     font-size: 29px;
   }
-  .logo svg {
+  .logo img {
     width: 25px;
-    height: 31px;
+    height: auto;
   }
   .logotype small {
     font-size: 7px;
@@ -1311,9 +1308,9 @@ dialog details summary {
   font: 700 25px/1 var(--sans);
   letter-spacing: -0.045em;
 }
-.logo svg {
+.logo img {
   width: 25px;
-  height: 30px;
+  height: auto;
 }
 h1,
 .chat-head h1 {
@@ -1755,9 +1752,9 @@ h2 em {
     font-size: 22px;
   }
   .logo { gap: 5px; }
-  .logo svg {
+  .logo img {
     width: 21px;
-    height: 26px;
+    height: auto;
   }
   .top-end { gap: 0; }
   .header-profile {
@@ -1976,7 +1973,6 @@ h2 em {
   background: var(--panel);
   color: var(--ink);
 }
-.logo svg path { fill: var(--ink); }
 
 /* Assistant Home */
 .assistant-home {
@@ -2465,7 +2461,7 @@ h1, h2, .logotype, .home-heading h1, .home-copy h2,
 .intake-edit{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px;min-width:0}.intake-edit select{max-width:100%}
 .intake-saved small{display:block;color:var(--dim);font-size:.84rem}
 
-#app-tray .compose .send:is(.avo-live,.avo-stop) {
+#app-tray .compose .send:is(.chow-chow-live,.chow-chow-stop) {
   border: 0;
   border-radius: 50%;
   width: 42px;
@@ -2476,15 +2472,15 @@ h1, h2, .logotype, .home-heading h1, .home-copy h2,
   color: var(--on-action);
   cursor: pointer;
 }
-#app-tray .compose .send:is(.avo-live,.avo-stop):hover { background: var(--action-hover); }
-.avo-stop .stop-square {display:block;width:14px;height:14px;border-radius:2.5px;background:currentColor}
+#app-tray .compose .send:is(.chow-chow-live,.chow-chow-stop):hover { background: var(--action-hover); }
+.chow-chow-stop .stop-square {display:block;width:14px;height:14px;border-radius:2.5px;background:currentColor}
 .meal-removal {padding:.65rem 1rem;background:var(--panel);color:var(--ink)}
 .meal-removal p {margin:0 0 .45rem}
 .meal-removal button {min-height:40px}
-#app-tray .compose .send:is(.avo-live,.avo-stop)[hidden],.compose .avo-live-status[hidden] {display:none}
-.avo-live-status {grid-column:1/-1;grid-row:1;font-size:.84rem;padding:.2rem .65rem;color:var(--ink)}
+#app-tray .compose .send:is(.chow-chow-live,.chow-chow-stop)[hidden],.compose .chow-chow-live-status[hidden] {display:none}
+.chow-chow-live-status {grid-column:1/-1;grid-row:1;font-size:.84rem;padding:.2rem .65rem;color:var(--ink)}
 
-.avo-live-status .live-source {display:block;margin:.25rem 0}
+.chow-chow-live-status .live-source {display:block;margin:.25rem 0}
 .live-controls {display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
 #app-tray .live-controls button {min-height:44px;width:auto;padding:.25rem .65rem}
 .live-image {display:flex;align-items:center;gap:.65rem;margin:.4rem 0}

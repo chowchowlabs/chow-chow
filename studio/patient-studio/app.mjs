@@ -1,3 +1,4 @@
+import coyoteIcon from "../../website/assets/chow-chow-mark.svg";
 import {answerMarkup, toolStep, finishStep, stepsMarkup} from "./chat-output.mjs";
 import {voiceSession} from "./live-voice.mjs";
 import {mealSpecialist} from "./meal-specialist.mjs";
@@ -13,7 +14,7 @@ import { recipeAt, recipeHash } from './library/recipe-route.mjs';
 import { inflammationAt, inflammationHash } from "./library/inflammation-search.mjs";
 import {libraryRecipe, libraryMeal, libraryMealRecord, storeLibraryRecipe} from './library/journal-adapter.mjs';
 import { insightSnapshot, reviewFeed, reviewDetail, nextStep } from "./insight-cards.mjs";
-import { collectEvidence } from "../avocado-host/dietitian/evidence.mjs";
+import { collectEvidence } from "../chow-chow-host/dietitian/evidence.mjs";
 import { homeReturns, homeSelection } from "./home-return.mjs";
 import { mealShortcutJournal } from "./meal-shortcut.mjs";
 import { hosted, journalStorage } from "./persistence.mjs";
@@ -96,9 +97,9 @@ const paths = {
 function icon(name) {
   return `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name] || paths.agent}"/></svg>`;
 }
-const avoLogo = `<svg viewBox="0 0 38 44" aria-hidden="true"><path fill="#48283f" d="M17 3c7-6 12 3 12 9 0 8 8 12 7 20-1 8-10 12-20 10C6 40 1 33 4 24c2-7 9-12 10-17z"/><ellipse cx="20" cy="29" rx="8.4" ry="8.8" fill="#e8ab8d"/><path d="M18 20c-3 0-6 4-6 7" fill="none" stroke="#faf7f1" stroke-width="1.6"/></svg>`;
+const coyoteMark = '<img src="' + coyoteIcon + '" alt="" width="28" height="28">';
 function brand() {
-  return `<button class="logo" data-a="nav" data-page="home" aria-label="Avocado Home">${avoLogo}<span class="logotype">Avocado</span></button>`;
+  return `<button class="logo" data-a="nav" data-page="home" aria-label="Chow Chow Home">${coyoteMark}<span class="logotype">Chow Chow</span></button>`;
 }
 const storage = "nourish-avocado-personal-studio-v1";
 const sampleAssets = {
@@ -142,7 +143,7 @@ const storageClient = journalStorage({
       conflict: "This journal changed in another tab or device. Reload to see the saved version. Changes in this tab are pending.",
       signin: "Your session expired. Sign in again, then retry saving here.",
       full: "The journal exceeds the server’s size limit. Recent edits are pending.",
-      error: "Avocado could not save your changes. Keep this page open and retry.",
+      error: "Chow Chow could not save your changes. Keep this page open and retry.",
     };
     element.hidden = status === "saved";
     element.innerHTML = messages[status] ?? "";
@@ -150,7 +151,7 @@ const storageClient = journalStorage({
     if (status === "signin") element.innerHTML += ' <a href="/join" target="_blank" rel="noopener">Sign in again</a>';
   },
 });
-if (hosted) window.avocadoMealShortcut = mealShortcutJournal(() => db, storageClient, render);
+if (hosted) window.chowChowMealShortcut = mealShortcutJournal(() => db, storageClient, render);
 const health = { period: "week", date: localDay(), metric: null, focus: null };
 let connectionPreview = null;
 let journalEntryView = "browse";
@@ -177,7 +178,7 @@ const uid = () =>
   globalThis.crypto?.randomUUID?.() ||
   Date.now().toString(36) + Math.random().toString(36).slice(2);
 // Older releases created a dedicated Live journal. Keep its history under an ordinary display name.
-const journalLabel = name => name === "Avo Live Demo" ? "Avo journal" : name;
+const journalLabel = name => ["Chow Chow Live Demo", "Avo Live Demo"].includes(name) ? "Chow Chow journal" : name;
 const profileName = p => journalLabel(db.profiles[p] ?? (p === "mira" && storageClient.displayName || "My profile"));
 const myEntries = () => db.entries.filter((e) => e.p === db.profile);
 const getThread = () => db.threads.find((t) => t.id === activeThread);
@@ -215,7 +216,7 @@ function geminiThread() {
   const existing = page === "chat" && getThread();
   if (existing?.p === db.profile) return existing;
   const date = localDay();
-  const thread = {id:uid(),p:db.profile,topic:"chat",title:"Talk to Avo",origin:"home",start:date,end:date,date,messages:[]};
+  const thread = {id:uid(),p:db.profile,topic:"chat",title:"Talk to Chow Chow",origin:"home",start:date,end:date,date,messages:[]};
   db.threads.unshift(thread);
   activeThread = thread.id;
   go("chat");
@@ -333,9 +334,9 @@ async function startGemini() {
   unlocked.catch(()=>{});
   const thread = geminiThread();
   const controller = new AbortController();
-  const tools = journalTools({db,thread,confirmRemoval:confirmMealRemoval,journal:window.avocadoMealShortcut,storage:storageClient,
+  const tools = journalTools({db,thread,confirmRemoval:confirmMealRemoval,journal:window.chowChowMealShortcut,storage:storageClient,
     writer:render,signal:controller.signal});
-  const specialist = mealSpecialist({db,thread,journal:window.avocadoMealShortcut,storage:storageClient,
+  const specialist = mealSpecialist({db,thread,journal:window.chowChowMealShortcut,storage:storageClient,
     signal:controller.signal,capture:()=>geminiLive.capture(),otherTool:tools.execute,
     async manageJournal(words) {
       let text="";
@@ -358,7 +359,7 @@ async function startGemini() {
     }
     return liveReply;
   };
-  liveLabel = "Connecting to Avo…";
+  liveLabel = "Connecting to Chow Chow…";
   geminiLive = voiceSession({audio,unlocked,profile:thread.p,threadId:thread.id,notice:toast,hasDraft:()=>!!thread.mealLoggingDraft,
     runMeal:async(words,image)=>{
       const reply = current();
@@ -391,7 +392,7 @@ async function startGemini() {
     changed:view=>{cameraView=view; paintLiveCamera();},
     receipt:({src,source})=>{
       const reply = current();
-      const photo = {src,name:"Sent to Avo · " + source};
+      const photo = {src,name:"Sent to Chow Chow · " + source};
       if (reply.turn.media) (reply.turn.additionalPhotos ||= []).push(photo);
       else reply.turn.media = photo;
       liveTranscripts?.checkpoint(thread,reply.turn);
@@ -412,7 +413,7 @@ function useGeminiChat() {
 async function typeGemini() {
   const q = $("#question").value.trim();
   if (!q && !pendingMedia) return;
-  if (geminiRequest) {toast("Avo is finishing your previous message.");return;}
+  if (geminiRequest) {toast("Chow Chow is finishing your previous message.");return;}
   if (geminiLive) {
     if (pendingMedia) {toast("End Live to send an attachment in text chat.");return;}
     try {voiceText="";renderComposer();await geminiLive.type(q);} catch(e) {toast(e.message);}
@@ -426,10 +427,10 @@ async function typeGemini() {
   const thread = geminiThread();
   const controller = new AbortController();
   geminiRequest=controller;
-  const tools = journalTools({db,thread,confirmRemoval:confirmMealRemoval,journal:window.avocadoMealShortcut,storage:storageClient,writer:render,
+  const tools = journalTools({db,thread,confirmRemoval:confirmMealRemoval,journal:window.chowChowMealShortcut,storage:storageClient,writer:render,
     signal:controller.signal});
-  const specialist = mealSpecialist({db,thread,journal:window.avocadoMealShortcut,storage:storageClient,
-    signal:controller.signal,capture:()=>{throw Error("Attach a meal photo or use Talk to Avo.");},otherTool:tools.execute});
+  const specialist = mealSpecialist({db,thread,journal:window.chowChowMealShortcut,storage:storageClient,
+    signal:controller.signal,capture:()=>{throw Error("Attach a meal photo or use Talk to Chow Chow.");},otherTool:tools.execute});
   let specialistResult;
   const attachment = pendingMedia;
   pendingMedia=null;voiceText="";
@@ -648,17 +649,17 @@ function iconControl(glyph, label, action, data = {}, cls = "capture-btn") {
   return `<button type="button" class="${cls} icon-control" data-a="${action}"${attrs(data)} aria-label="${esc(label)}" title="${esc(label)}">${icon(glyph)}</button>`;
 }
 function composer() {
-  return `<form class="compose" id="compose"><label class="sr" for="question">Ask Avocado</label>
+  return `<form class="compose" id="compose"><label class="sr" for="question">Ask Chow Chow</label>
     <div class="compose-prompts" hidden><button type="button" class="soft" data-a="library-prompt"></button></div>
     <div class="compose-context" hidden><span></span>${btn("Clear", "clear-question-context", {}, "link-btn")}</div>
     <div class="compose-attachment" hidden></div>
     <textarea id="question" rows="1" enterkeyhint="send"></textarea>
     <div class="compose-dictation" hidden><span role="status"></span>${btn("Cancel", "cancel-dictation", {}, "link-btn")}</div>
-    <section class="avo-live-status" hidden aria-label="Voice and camera">
+    <section class="chow-chow-live-status" hidden aria-label="Voice and camera">
       <strong class="live-source" role="status"></strong>
-      <small class="live-intro" hidden>Ask Avo to look to share one photo.</small>
+      <small class="live-intro" hidden>Ask Chow Chow to look to share one photo.</small>
       <div class="live-image" hidden><img alt=""><small></small></div>
-      <div class="live-controls">${btn("Show Avo","avo-photo",{},"soft")}${btn("Send photo","avo-send-photo",{},"solid")}${btn("Cancel","avo-camera-off",{},"soft")}${btn("Use phone camera","avo-use-phone",{},"soft")}</div>
+      <div class="live-controls">${btn("Show Chow Chow","chow-chow-photo",{},"soft")}${btn("Send photo","chow-chow-send-photo",{},"solid")}${btn("Cancel","chow-chow-camera-off",{},"soft")}${btn("Use phone camera","chow-chow-use-phone",{},"soft")}</div>
     </section>
     <div class="compose-tools">${iconControl("camera", "Take or attach a photo", "pick-composer-file", { input: "attach-photo" })}${iconControl("attach", "Attach a file", "pick-composer-file", { input: "attach-file" })}${iconControl("mic", "Dictate a voice note", "voice")}<button class="send" aria-label="Send question" type="submit">${icon("up")}</button></div></form>`;
 }
@@ -669,20 +670,20 @@ function updateComposerAction(form) {
   const voice = hosted && !composerProvider() && ["home","chat"].includes(page) &&
     !stopping && !form.querySelector("textarea").value.trim() && !composerMedia();
   const endingLive = Boolean(geminiLive && (voice || activeReply));
-  const action = endingLive ? "avo-live" : stopping ? "stop-reply" : voice ? "avo-live" : "";
-  const label = endingLive ? "End Live" : stopping ? "Stop reply" : voice ? "Talk to Avo" : "Send question";
+  const action = endingLive ? "chow-chow-live" : stopping ? "stop-reply" : voice ? "chow-chow-live" : "";
+  const label = endingLive ? "End Live" : stopping ? "Stop reply" : voice ? "Talk to Chow Chow" : "Send question";
   if (send.title === label) return;
   send.title = label;
   send.setAttribute("aria-label",label);
   send.type = action ? "button" : "submit";
   if (action) send.dataset.a = action; else delete send.dataset.a;
-  send.classList.toggle("avo-live",voice && !endingLive);
-  send.classList.toggle("avo-stop",stopping || endingLive);
+  send.classList.toggle("chow-chow-live",voice && !endingLive);
+  send.classList.toggle("chow-chow-stop",stopping || endingLive);
   if (voice) send.setAttribute("aria-pressed",String(Boolean(geminiLive))); else send.removeAttribute("aria-pressed");
   send.innerHTML = stopping || endingLive ? '<span class="stop-square" aria-hidden="true"></span>' : voice ? waveformIcon : icon("up");
 }
 function paintLiveCamera() {
-  const panel = document.querySelector(".avo-live-status");
+  const panel = document.querySelector(".chow-chow-live-status");
   if (!panel) return;
   panel.hidden = !liveLabel;
   if (panel.hidden) return;
@@ -700,14 +701,14 @@ function paintLiveCamera() {
   const img = picture.querySelector("img");
   if (src && img.getAttribute("src") !== src) img.src = src;
   if (!src) img.removeAttribute("src");
-  img.alt = reviewing ? "Photo preview" : "Last image sent to Avo";
+  img.alt = reviewing ? "Photo preview" : "Last image sent to Chow Chow";
   picture.querySelector("small").textContent = reviewing ? source + " · Ready to send" :
     last ? last.source + " · Last sent " + new Date(last.time).toLocaleTimeString() + (showing ? " · About one image per second" : "") : "";
-  const visible = {"avo-photo":mode === "off","avo-share":mode === "off" || reviewing,
-    "avo-send-photo":reviewing,"avo-camera-off":mode && mode !== "off",
-    "avo-use-phone":error && source === "Glasses camera"};
+  const visible = {"chow-chow-photo":mode === "off","chow-chow-share":mode === "off" || reviewing,
+    "chow-chow-send-photo":reviewing,"chow-chow-camera-off":mode && mode !== "off",
+    "chow-chow-use-phone":error && source === "Glasses camera"};
   for (const button of panel.querySelectorAll("button")) button.hidden = !visible[button.dataset.a];
-  panel.querySelector('[data-a="avo-camera-off"]').textContent = showing ? "Stop sharing" : "Cancel";
+  panel.querySelector('[data-a="chow-chow-camera-off"]').textContent = showing ? "Stop sharing" : "Cancel";
 }
 let visibleAttachment = "";
 function renderComposer() {
@@ -727,9 +728,9 @@ function renderComposer() {
   if (provider) question.maxLength = provider.maxLength ?? 540;
   else question.removeAttribute("maxlength");
   const prompts = {home: "Ask about your day or log a meal…", chart: "Ask about meal composition…", library: "Search recipes or ask a question…", entries: "Ask about your journal…", timeline: "Ask about these trends…", insights: "Ask about your insights…"};
-  question.placeholder = provider?.placeholder ?? (stagedQuestion ? "Ask Avocado…" :
+  question.placeholder = provider?.placeholder ?? (stagedQuestion ? "Ask Chow Chow…" :
     page === "chat" && getThread()?.messages.at(-1)?.mealDraft?.version===2 && !getThread().messages.at(-1).savedEntryId ? "Answer or change your log…" :
-    page === "chat" ? "Ask a follow-up…" : prompts[page] || "Ask Avocado…");
+    page === "chat" ? "Ask a follow-up…" : prompts[page] || "Ask Chow Chow…");
   form.querySelector("label[for=question]").textContent = question.placeholder.replace(/…$/, "");
   const suggestions = form.querySelector(".compose-prompts");
   suggestions.hidden = !provider?.prompt;
@@ -1142,7 +1143,7 @@ function visual(r, i) {
   }
 }
 function chatReply(r, i) {
-  const author = `<span class="agent-mark">${avoLogo}Avo${r.answeredBy==="built-in" && !pendingTurns.has(r.turnId) ? " · Built-in reply" : ""}</span>`;
+  const author = `<span class="agent-mark">${coyoteMark}Chow Chow${r.answeredBy==="built-in" && !pendingTurns.has(r.turnId) ? " · Built-in reply" : ""}</span>`;
   if (activeReply?.turn === r) return author + '<div class="tool-activity">' + stepsMarkup(r.steps,esc) +
     '</div><div class="answer-markdown">' + answerMarkup(r.text) + '</div><small role="status" class="reply-wait"' +
     (r.text || r.steps.some(s=>s.status==="Running") ? " hidden" : "") + '>Working…</small>';
@@ -1202,7 +1203,7 @@ function chat() {
   const repeatedTitle = first?.answeredBy === "gemini" && first.q?.startsWith(t.title);
   return `<div class="chat-view">
     ${btn(icon("back") + " " + chatOriginLabel(chatOrigin(t)), "chat-back", {}, "back")}
-    <div class="chat-head"><h1${repeatedTitle ? ' class="sr"' : ""}>${repeatedTitle ? "Conversation with Avo" : esc(t.title)}</h1>${details ? `<p class="chat-context">${esc(details)}</p>` : ""}${t.entryId ? btn("Return to chart", "open-chart", {}, "link-btn") : ""}</div>
+    <div class="chat-head"><h1${repeatedTitle ? ' class="sr"' : ""}>${repeatedTitle ? "Conversation with Chow Chow" : esc(t.title)}</h1>${details ? `<p class="chat-context">${esc(details)}</p>` : ""}${t.entryId ? btn("Return to chart", "open-chart", {}, "link-btn") : ""}</div>
     <div class="thread">${messages.map((r, i) => `<article class="turn" id="${r === pending ? "pending-reply" : "turn-"+i}"><div class="question">${sentAttachment(r.media, i)}${(r.additionalPhotos || []).map((photo,j)=>sentAttachment(photo,i,j)).join("")}<span class="question-text">${esc(r.q)}</span></div><div class="reply">${chatReply(r,i)}</div></article>`).join("")}</div>
   </div>`;
 }
@@ -1359,10 +1360,10 @@ function openInflammationPage(search) {
 async function renderLibrary(snapshotFile) {
   const profileId = db.profile;
   const area = $("#main");
-  if (area.firstElementChild?.id === "avocado-recipe-workspace" &&
+  if (area.firstElementChild?.id === "chow-chow-recipe-workspace" &&
       area.firstElementChild.dataset.profile === profileId) return;
   discoveryComposerState = null;
-  area.innerHTML = '<section id="avocado-recipe-workspace" aria-label="Recipe library"><div class="av-body" data-main></div><div class="av-announce" aria-live="polite"></div><dialog class="nutrient-map" aria-labelledby="nutrient-map-heading"></dialog></section>';
+  area.innerHTML = '<section id="chow-chow-recipe-workspace" aria-label="Recipe library"><div class="av-body" data-main></div><div class="av-announce" aria-live="polite"></div><dialog class="nutrient-map" aria-labelledby="nutrient-map-heading"></dialog></section>';
   const workspace = area.firstElementChild;
   workspace.dataset.profile = profileId;
   libraryAssistant=null;
@@ -2471,19 +2472,19 @@ function chooseAction(a, d = {}) {
     case "stop-reply":
       geminiRequest?.abort();
       break;
-    case "avo-photo":
+    case "chow-chow-photo":
       geminiLive?.camera?.take(true).catch(e=>toast(e.message));
       break;
-    case "avo-send-photo":
+    case "chow-chow-send-photo":
       geminiLive?.type("What foods are in this photo?",true).catch(e=>toast(e.message));
       break;
-    case "avo-camera-off":
+    case "chow-chow-camera-off":
       geminiLive?.camera?.stop();
       break;
-    case "avo-use-phone":
+    case "chow-chow-use-phone":
       geminiLive?.camera?.usePhone();
       break;
-    case "avo-live":
+    case "chow-chow-live":
       startGemini().catch(e=>toast(e.message));
       break;
     case "retry-save":
@@ -2813,7 +2814,7 @@ function chooseAction(a, d = {}) {
           discoveryMedia = null;
         }
         discoveryThreadId = t.id;
-        if (page === "library" && libraryAssistant && $("#avocado-recipe-workspace")?.dataset.profile === t.p) {
+        if (page === "library" && libraryAssistant && $("#chow-chow-recipe-workspace")?.dataset.profile === t.p) {
           closeSheet();
           if (recipeAt(location.hash)) {
             recipeOrigin = null;
@@ -3308,8 +3309,8 @@ async function sendDiscoveryQuestion(form) {
     context = new TextDecoder().decode(bytes).replace(/\s+/g, " ").trim();
   }
   if (!draft && !context) {
-    if (media) toast(media.src ? "Type the food’s name so Avocado can find recipes for it." :
-      "Tell Avocado which ingredients from the file to use.");
+    if (media) toast(media.src ? "Type the food’s name so Chow Chow can find recipes for it." :
+      "Tell Chow Chow which ingredients from the file to use.");
     $("#compose[data-discovery] textarea")?.focus();
     return;
   }

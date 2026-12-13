@@ -6,7 +6,7 @@ import SwiftUI
 struct GlassesCheckView: View {
     let camera: GlassesCamera
     let microphone: GlassesMicrophone
-    let speaker: AvoSpeaker
+    let speaker: ChowChowSpeaker
     @State private var photoPreview: GlassesCamera.CapturedPhoto?
 
     var body: some View {
@@ -75,7 +75,7 @@ struct GlassesCheckView: View {
                     .buttonStyle(.bordered)
                 }
             } else {
-                Text("Pair or reconnect the glasses in Meta AI. Then grant Avocado access to begin testing.")
+                Text("Pair or reconnect the glasses in Meta AI. Then grant Chow Chow access to begin testing.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 switch camera.registration {

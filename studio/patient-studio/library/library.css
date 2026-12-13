@@ -1,4 +1,4 @@
-#avocado-recipe-workspace {
+#chow-chow-recipe-workspace {
   --field: var(--field-edge);
   --nutrient-lower: light-dark(#397567, #88c4ae);
   --nutrient-higher: light-dark(#a35338, #f6ac8c);
@@ -13,32 +13,32 @@
   color: var(--ink);
   container-type: inline-size;
 }
-#avocado-recipe-workspace * {
+#chow-chow-recipe-workspace * {
   box-sizing: border-box;
 }
-#avocado-recipe-workspace :is(h1, h2, h3, p, ul, ol, dl, dd, figure) {
+#chow-chow-recipe-workspace :is(h1, h2, h3, p, ul, ol, dl, dd, figure) {
   margin: 0;
 }
-#avocado-recipe-workspace
+#chow-chow-recipe-workspace
   :is(h1, h2, h3, .av-brand, .av-card-title, .av-value) {
   font-family: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
   font-weight: 600;
   letter-spacing: -0.025em;
   color: var(--ink);
 }
-#avocado-recipe-workspace h1 {
+#chow-chow-recipe-workspace h1 {
   font-size: clamp(36px, 6.2vw, 58px);
   line-height: 1;
 }
-#avocado-recipe-workspace h2 {
+#chow-chow-recipe-workspace h2 {
   font-size: 27px;
   line-height: 1.12;
 }
-#avocado-recipe-workspace h3 {
+#chow-chow-recipe-workspace h3 {
   font-size: 21px;
   line-height: 1.14;
 }
-#avocado-recipe-workspace button:where(:not(.compose *)) {
+#chow-chow-recipe-workspace button:where(:not(.compose *)) {
   font: inherit;
   color: inherit;
   background: transparent;
@@ -48,22 +48,22 @@
   min-width: 0;
   text-align: inherit;
 }
-#avocado-recipe-workspace button:disabled {
+#chow-chow-recipe-workspace button:disabled {
   opacity: 0.55;
   cursor: default;
 }
-#avocado-recipe-workspace
+#chow-chow-recipe-workspace
   :is(button, input, textarea, select, summary, a):where(:not(.compose *)):focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
-#avocado-recipe-workspace svg.lucide {
+#chow-chow-recipe-workspace svg.lucide {
   width: 18px;
   height: 18px;
   flex: none;
   stroke-width: 1.7;
 }
-#avocado-recipe-workspace :is(input, textarea, select):where(:not(.compose *)) {
+#chow-chow-recipe-workspace :is(input, textarea, select):where(:not(.compose *)) {
   min-width: 0;
   width: 100%;
   min-height: 42px;
@@ -76,11 +76,11 @@
     sans-serif;
   padding: 8px 10px;
 }
-#avocado-recipe-workspace textarea:where(:not(.compose *)) {
+#chow-chow-recipe-workspace textarea:where(:not(.compose *)) {
   min-height: 84px;
   resize: vertical;
 }
-#avocado-recipe-workspace .av-shell {
+#chow-chow-recipe-workspace .av-shell {
   max-width: 980px;
   margin: auto;
   background: var(--paper);
@@ -88,44 +88,44 @@
   border-radius: 6px;
   overflow: hidden;
 }
-#avocado-recipe-workspace .av-mast {
+#chow-chow-recipe-workspace .av-mast {
   display: flex;
   align-items: center;
   gap: 14px;
   border-bottom: 1px solid var(--line);
   padding: 12px clamp(15px, 4.5%, 40px);
 }
-#avocado-recipe-workspace .av-brand {
+#chow-chow-recipe-workspace .av-brand {
   font-size: 26px;
   line-height: 1;
 }
-#avocado-recipe-workspace .av-brand-dot {
+#chow-chow-recipe-workspace .av-brand-dot {
   color: var(--action);
 }
-#avocado-recipe-workspace .av-context {
+#chow-chow-recipe-workspace .av-context {
   border-left: 1px solid var(--line);
   padding-left: 13px;
   font-size: 13px;
   color: var(--dim);
 }
-#avocado-recipe-workspace .av-body {
+#chow-chow-recipe-workspace .av-body {
   padding: 24px clamp(15px, 4.5%, 40px) 26px;
   display: grid;
   gap: 19px;
 }
-#avocado-recipe-workspace .av-top,
-#avocado-recipe-workspace .av-spread,
-#avocado-recipe-workspace .av-row {
+#chow-chow-recipe-workspace .av-top,
+#chow-chow-recipe-workspace .av-spread,
+#chow-chow-recipe-workspace .av-row {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
-#avocado-recipe-workspace .av-top,
-#avocado-recipe-workspace .av-spread {
+#chow-chow-recipe-workspace .av-top,
+#chow-chow-recipe-workspace .av-spread {
   justify-content: space-between;
 }
-#avocado-recipe-workspace .av-btn {
+#chow-chow-recipe-workspace .av-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -137,13 +137,13 @@
   background: var(--panel);
   font-weight: 560;
 }
-#avocado-recipe-workspace .av-primary {
+#chow-chow-recipe-workspace .av-primary {
   background: var(--action);
   color: var(--on-action);
   border-color: var(--action);
   border-bottom: 2px solid var(--key-edge);
 }
-#avocado-recipe-workspace .av-link {
+#chow-chow-recipe-workspace .av-link {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -152,7 +152,7 @@
   text-underline-offset: 4px;
   font-weight: 550;
 }
-#avocado-recipe-workspace .av-back {
+#chow-chow-recipe-workspace .av-back {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -161,7 +161,7 @@
   font-size: 14px;
   min-height: 30px;
 }
-#avocado-recipe-workspace .av-kicker {
+#chow-chow-recipe-workspace .av-kicker {
   font:
     600 12px/1.15 "Atkinson Hyperlegible Next",
     sans-serif;
@@ -169,13 +169,13 @@
   text-transform: uppercase;
   color: var(--action);
 }
-#avocado-recipe-workspace .av-small,
-#avocado-recipe-workspace small {
+#chow-chow-recipe-workspace .av-small,
+#chow-chow-recipe-workspace small {
   font-size: 13px;
   line-height: 1.4;
   color: var(--dim);
 }
-#avocado-recipe-workspace .av-meta {
+#chow-chow-recipe-workspace .av-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -184,21 +184,21 @@
   font-size: 14px;
   color: var(--dim);
 }
-#avocado-recipe-workspace .av-meta span {
+#chow-chow-recipe-workspace .av-meta span {
   display: inline-flex;
   align-items: center;
   gap: 5px;
 }
-#avocado-recipe-workspace .av-meta svg.lucide {
+#chow-chow-recipe-workspace .av-meta svg.lucide {
   width: 15px;
   height: 15px;
 }
-#avocado-recipe-workspace .av-field {
+#chow-chow-recipe-workspace .av-field {
   display: grid;
   gap: 4px;
   font-weight: 550;
 }
-#avocado-recipe-workspace .av-search {
+#chow-chow-recipe-workspace .av-search {
   display: flex;
   align-items: center;
   gap: 9px;
@@ -207,32 +207,32 @@
   border-radius: 3px;
   padding-inline: 12px;
 }
-#avocado-recipe-workspace .av-search input {
+#chow-chow-recipe-workspace .av-search input {
   padding-inline: 0;
   border: 0;
   background: transparent;
 }
-#avocado-recipe-workspace .av-tabs {
+#chow-chow-recipe-workspace .av-tabs {
   display: flex;
   gap: 23px;
   border-bottom: 1px solid var(--line);
   flex-wrap: wrap;
 }
-#avocado-recipe-workspace .av-tab {
+#chow-chow-recipe-workspace .av-tab {
   min-height: 40px;
   border-bottom: 3px solid transparent;
   color: var(--dim);
   font-size: 15px;
   font-weight: 540;
 }
-#avocado-recipe-workspace .av-tab[aria-pressed="true"] {
+#chow-chow-recipe-workspace .av-tab[aria-pressed="true"] {
   color: var(--ink);
   border-color: var(--action);
 }
-#avocado-recipe-workspace .av-tabs + .av-stack {
+#chow-chow-recipe-workspace .av-tabs + .av-stack {
   margin-top: -4px;
 }
-#avocado-recipe-workspace .av-feature {
+#chow-chow-recipe-workspace .av-feature {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   padding: 6px;
@@ -243,7 +243,7 @@
   overflow: hidden;
   text-align: left;
 }
-#avocado-recipe-workspace .av-feature img {
+#chow-chow-recipe-workspace .av-feature img {
   display: block;
   width: 100%;
   height: 100%;
@@ -252,7 +252,7 @@
   object-fit: cover;
   border-radius: 2px;
 }
-#avocado-recipe-workspace .av-covertext {
+#chow-chow-recipe-workspace .av-covertext {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -260,11 +260,11 @@
   gap: 12px;
   padding: 15px clamp(14px, 4%, 35px);
 }
-#avocado-recipe-workspace .av-card-title {
+#chow-chow-recipe-workspace .av-card-title {
   font-size: clamp(30px, 4.8vw, 46px);
   line-height: 1.01;
 }
-#avocado-recipe-workspace .av-actionword {
+#chow-chow-recipe-workspace .av-actionword {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -273,13 +273,13 @@
   font-size: 14px;
   font-weight: 600;
 }
-#avocado-recipe-workspace .av-nav {
+#chow-chow-recipe-workspace .av-nav {
   display: flex;
   border-top: 1px solid var(--line);
   background: var(--panel);
   justify-content: space-evenly;
 }
-#avocado-recipe-workspace .av-nav button {
+#chow-chow-recipe-workspace .av-nav button {
   position: relative;
   display: grid;
   justify-items: center;
@@ -290,11 +290,11 @@
   font-size: 12px;
   color: var(--dim);
 }
-#avocado-recipe-workspace .av-nav button[aria-current="page"] {
+#chow-chow-recipe-workspace .av-nav button[aria-current="page"] {
   color: var(--action);
   font-weight: 600;
 }
-#avocado-recipe-workspace .av-nav button[aria-current="page"]:before {
+#chow-chow-recipe-workspace .av-nav button[aria-current="page"]:before {
   content: "";
   position: absolute;
   top: 0;
@@ -302,18 +302,18 @@
   height: 3px;
   background: var(--action);
 }
-#avocado-recipe-workspace .av-stack {
+#chow-chow-recipe-workspace .av-stack {
   display: grid;
   gap: 12px;
   min-width: 0;
 }
-#avocado-recipe-workspace .av-cols {
+#chow-chow-recipe-workspace .av-cols {
   display: grid;
   grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
   gap: clamp(16px, 4%, 36px);
   align-items: start;
 }
-#avocado-recipe-workspace .av-item {
+#chow-chow-recipe-workspace .av-item {
   width: 100%;
   display: flex;
   align-items: center;
@@ -323,20 +323,20 @@
   border-bottom: 1px solid var(--line);
   text-align: left;
 }
-#avocado-recipe-workspace .av-item > span:not(.av-iconbox) {
+#chow-chow-recipe-workspace .av-item > span:not(.av-iconbox) {
   flex: 1;
   display: grid;
   gap: 2px;
 }
-#avocado-recipe-workspace .av-item strong {
+#chow-chow-recipe-workspace .av-item strong {
   font-weight: 580;
 }
-#avocado-recipe-workspace .av-item:hover strong,
-#avocado-recipe-workspace .av-feature:hover .av-card-title {
+#chow-chow-recipe-workspace .av-item:hover strong,
+#chow-chow-recipe-workspace .av-feature:hover .av-card-title {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-#avocado-recipe-workspace .av-iconbox {
+#chow-chow-recipe-workspace .av-iconbox {
   display: grid;
   place-items: center;
   flex: none;
@@ -346,13 +346,13 @@
   background: var(--wash);
   border-radius: 3px;
 }
-#avocado-recipe-workspace .av-note {
+#chow-chow-recipe-workspace .av-note {
   background: var(--wash);
   padding: 13px 15px;
   border-radius: 4px;
   font-size: 14px;
 }
-#avocado-recipe-workspace .av-assist {
+#chow-chow-recipe-workspace .av-assist {
   padding: 14px 16px;
   border: 1px solid var(--line);
   border-radius: 5px;
@@ -360,48 +360,48 @@
   display: grid;
   gap: 9px;
 }
-#avocado-recipe-workspace .av-assist h3 {
+#chow-chow-recipe-workspace .av-assist h3 {
   display: flex;
   align-items: center;
   gap: 7px;
 }
-#avocado-recipe-workspace .av-hero-detail {
+#chow-chow-recipe-workspace .av-hero-detail {
   width: 100%;
   height: clamp(125px, 21vw, 200px);
   object-fit: cover;
   object-position: center 49%;
   border-radius: 3px;
 }
-#avocado-recipe-workspace .av-numbers {
+#chow-chow-recipe-workspace .av-numbers {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-block: 1px solid var(--line);
   padding: 12px 0;
 }
-#avocado-recipe-workspace .av-numbers > div {
+#chow-chow-recipe-workspace .av-numbers > div {
   padding: 0 10px;
   border-left: 1px solid var(--line);
 }
-#avocado-recipe-workspace .av-numbers > div:first-child {
+#chow-chow-recipe-workspace .av-numbers > div:first-child {
   padding-left: 0;
   border-left: 0;
 }
-#avocado-recipe-workspace .av-numbers b {
+#chow-chow-recipe-workspace .av-numbers b {
   display: block;
   font:
     600 24px/1.16 "Barlow Semi Condensed",
     sans-serif;
 }
-#avocado-recipe-workspace .av-details {
+#chow-chow-recipe-workspace .av-details {
   border-block-start: 1px solid var(--line);
   padding-block: 9px;
 }
-#avocado-recipe-workspace summary {
+#chow-chow-recipe-workspace summary {
   cursor: pointer;
   font-weight: 560;
   min-height: 32px;
 }
-#avocado-recipe-workspace .av-line {
+#chow-chow-recipe-workspace .av-line {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -409,11 +409,11 @@
   border-bottom: 1px solid var(--line);
   padding: 7px 0;
 }
-#avocado-recipe-workspace .av-line > span:last-child {
+#chow-chow-recipe-workspace .av-line > span:last-child {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-#avocado-recipe-workspace .av-editorrow {
+#chow-chow-recipe-workspace .av-editorrow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 85px minmax(74px, 115px) 38px;
   gap: 7px;
@@ -421,33 +421,33 @@
   border-top: 1px solid var(--line);
   padding: 9px 0;
 }
-#avocado-recipe-workspace .av-editorrow label {
+#chow-chow-recipe-workspace .av-editorrow label {
   display: grid;
   gap: 3px;
   font-size: 13px;
   color: var(--dim);
 }
-#avocado-recipe-workspace .av-icon-btn {
+#chow-chow-recipe-workspace .av-icon-btn {
   align-self: center;
   display: grid;
   place-items: center;
   min-height: 40px;
   width: 38px;
 }
-#avocado-recipe-workspace .av-notice,
-#avocado-recipe-workspace .av-error {
+#chow-chow-recipe-workspace .av-notice,
+#chow-chow-recipe-workspace .av-error {
   color: var(--action);
   font-weight: 550;
   font-size: 14px;
 }
-#avocado-recipe-workspace .av-check {
+#chow-chow-recipe-workspace .av-check {
   display: flex;
   align-items: flex-start;
   gap: 10px;
   padding: 6px 0;
   cursor: pointer;
 }
-#avocado-recipe-workspace .av-check input {
+#chow-chow-recipe-workspace .av-check input {
   width: 18px;
   height: 18px;
   min-height: 0;
@@ -455,23 +455,23 @@
   accent-color: var(--action);
   flex: none;
 }
-#avocado-recipe-workspace .av-check:has(input:checked) span {
+#chow-chow-recipe-workspace .av-check:has(input:checked) span {
   text-decoration: line-through;
   color: var(--dim);
 }
-#avocado-recipe-workspace a {
+#chow-chow-recipe-workspace a {
   color: var(--action);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-#avocado-recipe-workspace .av-heading-meta {
+#chow-chow-recipe-workspace .av-heading-meta {
   display: grid;
   gap: 8px;
 }
-#avocado-recipe-workspace .av-short {
+#chow-chow-recipe-workspace .av-short {
   max-width: 160px;
 }
-#avocado-recipe-workspace .av-chip {
+#chow-chow-recipe-workspace .av-chip {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 3px;
@@ -479,7 +479,7 @@
   min-height: 36px;
   font-size: 14px;
 }
-#avocado-recipe-workspace .av-bubble {
+#chow-chow-recipe-workspace .av-bubble {
   justify-self: end;
   background: var(--wash);
   border-radius: 5px;
@@ -487,120 +487,120 @@
   max-width: 88%;
   overflow-wrap: anywhere;
 }
-#avocado-recipe-workspace .av-step {
+#chow-chow-recipe-workspace .av-step {
   font:
     600 31px/1.2 "Barlow Semi Condensed",
     sans-serif;
 }
-#avocado-recipe-workspace .av-table {
+#chow-chow-recipe-workspace .av-table {
   width: 100%;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
 }
-#avocado-recipe-workspace .av-table :is(th, td) {
+#chow-chow-recipe-workspace .av-table :is(th, td) {
   text-align: right;
   border-bottom: 1px solid var(--line);
   padding: 8px 3px;
 }
-#avocado-recipe-workspace .av-table :is(th, td):first-child {
+#chow-chow-recipe-workspace .av-table :is(th, td):first-child {
   text-align: left;
 }
-#avocado-recipe-workspace .av-announce {
+#chow-chow-recipe-workspace .av-announce {
   position: absolute;
   width: 1px;
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
 }
-#avocado-recipe-workspace [hidden] {
+#chow-chow-recipe-workspace [hidden] {
   display: none !important;
 }
-#avocado-recipe-workspace .av-body * {
+#chow-chow-recipe-workspace .av-body * {
   overflow-wrap: anywhere;
 }
-#avocado-recipe-workspace .av-detail-portion {
+#chow-chow-recipe-workspace .av-detail-portion {
   width: auto;
   max-width: 100%;
   font-size: 15px;
 }
 @container (max-width:570px) {
-  #avocado-recipe-workspace .av-cols {
+  #chow-chow-recipe-workspace .av-cols {
     grid-template-columns: 1fr;
   }
-  #avocado-recipe-workspace .av-feature {
+  #chow-chow-recipe-workspace .av-feature {
     grid-template-columns: 1fr;
   }
-  #avocado-recipe-workspace .av-feature img {
+  #chow-chow-recipe-workspace .av-feature img {
     height: 158px;
     min-height: 0;
   }
-  #avocado-recipe-workspace .av-covertext {
+  #chow-chow-recipe-workspace .av-covertext {
     padding: 12px 11px 14px;
     gap: 7px;
   }
-  #avocado-recipe-workspace .av-feature .av-actionword {
+  #chow-chow-recipe-workspace .av-feature .av-actionword {
     display: none;
   }
-  #avocado-recipe-workspace .av-body {
+  #chow-chow-recipe-workspace .av-body {
     gap: 15px;
     padding-top: 18px;
   }
-  #avocado-recipe-workspace .av-tabs {
+  #chow-chow-recipe-workspace .av-tabs {
     gap: 16px;
   }
-  #avocado-recipe-workspace .av-editorrow {
+  #chow-chow-recipe-workspace .av-editorrow {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 38px;
   }
-  #avocado-recipe-workspace .av-editorrow > div:first-child {
+  #chow-chow-recipe-workspace .av-editorrow > div:first-child {
     grid-column: 1/-1;
   }
-  #avocado-recipe-workspace .av-mast {
+  #chow-chow-recipe-workspace .av-mast {
     padding-top: 10px;
     padding-bottom: 10px;
   }
-  #avocado-recipe-workspace .av-btn {
+  #chow-chow-recipe-workspace .av-btn {
     min-height: 42px;
   }
 }
 @media (pointer: coarse) {
-  #avocado-recipe-workspace
+  #chow-chow-recipe-workspace
     :is(.av-btn, .av-chip, .av-tab, .av-back, .av-link, .av-icon-btn) {
     min-height: 44px;
   }
 }
-#avocado-recipe-workspace .av-shell {
+#chow-chow-recipe-workspace .av-shell {
   max-width: 820px;
 }
-#avocado-recipe-workspace .av-mast {
+#chow-chow-recipe-workspace .av-mast {
   padding: 10px clamp(18px, 5.8%, 50px);
   border-bottom: 0;
 }
-#avocado-recipe-workspace .av-brand {
+#chow-chow-recipe-workspace .av-brand {
   font-size: 22px;
 }
-#avocado-recipe-workspace .av-context {
+#chow-chow-recipe-workspace .av-context {
   display: none;
 }
-#avocado-recipe-workspace .av-body {
+#chow-chow-recipe-workspace .av-body {
   padding: 17px clamp(18px, 5.8%, 50px) 30px;
   gap: 19px;
 }
-#avocado-recipe-workspace .av-body[data-page="library"] {
+#chow-chow-recipe-workspace .av-body[data-page="library"] {
   padding-top: 18px;
   padding-bottom: 30px;
   gap: 24px;
 }
-#avocado-recipe-workspace .av-library-head {
+#chow-chow-recipe-workspace .av-library-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
 }
-#avocado-recipe-workspace .av-library-head h1 {
+#chow-chow-recipe-workspace .av-library-head h1 {
   font-size: clamp(40px, 6.3vw, 60px);
   line-height: 1.04;
 }
-#avocado-recipe-workspace .av-quiet {
+#chow-chow-recipe-workspace .av-quiet {
   display: inline-flex;
   gap: 6px;
   align-items: center;
@@ -608,15 +608,15 @@
   font-weight: 570;
   min-height: 35px;
 }
-#avocado-recipe-workspace .av-quiet:hover,
-#avocado-recipe-workspace .av-example:hover {
+#chow-chow-recipe-workspace .av-quiet:hover,
+#chow-chow-recipe-workspace .av-example:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-#avocado-recipe-workspace .create-action {
+#chow-chow-recipe-workspace .create-action {
   color: var(--action);
 }
-#avocado-recipe-workspace .av-omnibox {
+#chow-chow-recipe-workspace .av-omnibox {
   display: grid;
   gap: 8px;
   padding: 13px 14px 9px;
@@ -625,15 +625,15 @@
   background: var(--panel);
   margin: 0;
 }
-#avocado-recipe-workspace .av-omnibox:focus-within {
+#chow-chow-recipe-workspace .av-omnibox:focus-within {
   border-color: var(--focus);
 }
-#avocado-recipe-workspace .av-queryline {
+#chow-chow-recipe-workspace .av-queryline {
   display: flex;
   align-items: center;
   gap: 9px;
 }
-#avocado-recipe-workspace .av-queryline input {
+#chow-chow-recipe-workspace .av-queryline input {
   border: 0;
   min-height: 31px;
   background: transparent;
@@ -641,13 +641,13 @@
   flex: 1;
   font-size: 18px;
 }
-#avocado-recipe-workspace .av-querytools {
+#chow-chow-recipe-workspace .av-querytools {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 6px;
 }
-#avocado-recipe-workspace button.av-scope {
+#chow-chow-recipe-workspace button.av-scope {
   background: transparent;
   color: var(--dim);
   border: 1px solid var(--line);
@@ -659,16 +659,16 @@
   border-radius: 16px;
   min-height: 28px;
 }
-#avocado-recipe-workspace .av-scope[aria-pressed="true"] {
+#chow-chow-recipe-workspace .av-scope[aria-pressed="true"] {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--paper);
 }
-#avocado-recipe-workspace .av-scope .lucide {
+#chow-chow-recipe-workspace .av-scope .lucide {
   width: 14px;
   height: 14px;
 }
-#avocado-recipe-workspace button.av-submit {
+#chow-chow-recipe-workspace button.av-submit {
   display: grid;
   place-items: center;
   background: var(--action);
@@ -677,7 +677,7 @@
   width: 34px;
   min-height: 32px;
 }
-#avocado-recipe-workspace button.av-example {
+#chow-chow-recipe-workspace button.av-example {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -685,23 +685,23 @@
   min-height: 38px;
   font-size: 13px;
 }
-#avocado-recipe-workspace .av-example .lucide {
+#chow-chow-recipe-workspace .av-example .lucide {
   width: 15px;
   height: 15px;
 }
-#avocado-recipe-workspace .av-results,
-#avocado-recipe-workspace .av-searchsection,
-#avocado-recipe-workspace .av-swapanswer {
+#chow-chow-recipe-workspace .av-results,
+#chow-chow-recipe-workspace .av-searchsection,
+#chow-chow-recipe-workspace .av-swapanswer {
   display: grid;
   gap: 8px;
 }
-#avocado-recipe-workspace .av-results {
+#chow-chow-recipe-workspace .av-results {
   gap: 21px;
 }
-#avocado-recipe-workspace h2.av-listhead {
+#chow-chow-recipe-workspace h2.av-listhead {
   font-size: 24px;
 }
-#avocado-recipe-workspace button.av-recent {
+#chow-chow-recipe-workspace button.av-recent {
   display: flex;
   align-items: center;
   gap: 15px;
@@ -709,163 +709,163 @@
   padding: 13px 0 2px;
   border-top: 1px solid var(--line);
 }
-#avocado-recipe-workspace .av-recent img {
+#chow-chow-recipe-workspace .av-recent img {
   width: 110px;
   height: 75px;
   object-fit: cover;
   border-radius: 3px;
 }
-#avocado-recipe-workspace .av-recent > span {
+#chow-chow-recipe-workspace .av-recent > span {
   display: grid;
   flex: 1;
   gap: 4px;
 }
-#avocado-recipe-workspace .av-recent strong {
+#chow-chow-recipe-workspace .av-recent strong {
   font:
     600 24px/1.1 "Barlow Semi Condensed",
     sans-serif;
 }
-#avocado-recipe-workspace .av-recentsection .av-spread {
+#chow-chow-recipe-workspace .av-recentsection .av-spread {
   margin-bottom: 4px;
 }
-#avocado-recipe-workspace .av-searchsection .av-item {
+#chow-chow-recipe-workspace .av-searchsection .av-item {
   padding-block: 7px;
 }
-#avocado-recipe-workspace .av-detailtop {
+#chow-chow-recipe-workspace .av-detailtop {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
 }
-#avocado-recipe-workspace .av-detailtop h1 {
+#chow-chow-recipe-workspace .av-detailtop h1 {
   font-size: clamp(31px, 4.8vw, 46px);
 }
-#avocado-recipe-workspace .av-detailtop p {
+#chow-chow-recipe-workspace .av-detailtop p {
   margin-top: 7px;
 }
-#avocado-recipe-workspace .av-detailtop img {
+#chow-chow-recipe-workspace .av-detailtop img {
   width: clamp(76px, 14%, 115px);
   height: 81px;
   object-fit: cover;
   border-radius: 4px;
 }
-#avocado-recipe-workspace .av-detailtop a {
+#chow-chow-recipe-workspace .av-detailtop a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
 }
-#avocado-recipe-workspace [data-act="bookmark"][aria-pressed="true"] {
+#chow-chow-recipe-workspace [data-act="bookmark"][aria-pressed="true"] {
   background: var(--wash);
   box-shadow: inset 0 -2px var(--action);
 }
-#avocado-recipe-workspace .av-contributions > .av-line {
+#chow-chow-recipe-workspace .av-contributions > .av-line {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(42px, 32%) minmax(6.25ch, max-content);
   gap: 10px;
   font-variant-numeric: tabular-nums;
 }
-#avocado-recipe-workspace .av-chart-panel {
+#chow-chow-recipe-workspace .av-chart-panel {
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--panel);
   padding: 14px;
   margin-block: 8px 16px;
 }
-#avocado-recipe-workspace .av-chart-head,
-#avocado-recipe-workspace .av-chart-scale {
+#chow-chow-recipe-workspace .av-chart-head,
+#chow-chow-recipe-workspace .av-chart-scale {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 6px 12px;
 }
-#avocado-recipe-workspace .av-chart-head h3,
-#avocado-recipe-workspace .av-chart-head p {
+#chow-chow-recipe-workspace .av-chart-head h3,
+#chow-chow-recipe-workspace .av-chart-head p {
   margin: 0;
 }
-#avocado-recipe-workspace .av-chart-head strong {
+#chow-chow-recipe-workspace .av-chart-head strong {
   font-size: 19px;
 }
-#avocado-recipe-workspace .av-chart-scale,
-#avocado-recipe-workspace .av-contributions small {
+#chow-chow-recipe-workspace .av-chart-scale,
+#chow-chow-recipe-workspace .av-contributions small {
   color: var(--dim);
   font-size: 13px;
 }
-#avocado-recipe-workspace .av-contributions small {
+#chow-chow-recipe-workspace .av-contributions small {
   display: block;
 }
-#avocado-recipe-workspace .av-chart-panel meter {
+#chow-chow-recipe-workspace .av-chart-panel meter {
   width: 100%;
   height: 16px;
   accent-color: var(--accent);
 }
-#avocado-recipe-workspace .av-chart-panel .av-field {
+#chow-chow-recipe-workspace .av-chart-panel .av-field {
   min-width: 0;
   font-size: 14px;
 }
-#avocado-recipe-workspace .av-chart-panel .av-field select {
+#chow-chow-recipe-workspace .av-chart-panel .av-field select {
   min-height: 44px;
   font-size: 16px;
 }
-#avocado-recipe-workspace .av-chart-panel .av-berry-choice {
+#chow-chow-recipe-workspace .av-chart-panel .av-berry-choice {
   max-width: 100%;
   margin-block: 8px 12px;
 }
-#avocado-recipe-workspace .av-chart-panel .av-contributions > .av-line {
+#chow-chow-recipe-workspace .av-chart-panel .av-contributions > .av-line {
   grid-template-columns: minmax(0, 1fr) minmax(40px, 24%) 5.5rem;
   gap: 8px;
 }
-#avocado-recipe-workspace .av-chart-panel .av-contributions > .av-line > :last-child {
+#chow-chow-recipe-workspace .av-chart-panel .av-contributions > .av-line > :last-child {
   overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
 }
-#avocado-recipe-workspace .av-contributions > .av-line > :last-child {
+#chow-chow-recipe-workspace .av-contributions > .av-line > :last-child {
   white-space: nowrap;
 }
-#avocado-recipe-workspace .av-contribution-track {
+#chow-chow-recipe-workspace .av-contribution-track {
   position: relative;
   height: 9px;
   background: var(--wash);
 }
-#avocado-recipe-workspace .av-contribution-track::before {
+#chow-chow-recipe-workspace .av-contribution-track::before {
   position: absolute;
   inset: 0 auto 0 50%;
   width: 1px;
   background: var(--line);
   content: "";
 }
-#avocado-recipe-workspace .av-contribution-track i {
+#chow-chow-recipe-workspace .av-contribution-track i {
   position: absolute;
   inset-block: 1px;
   width: var(--contribution);
 }
-#avocado-recipe-workspace .av-contribution-track .negative {
+#chow-chow-recipe-workspace .av-contribution-track .negative {
   right: 50%;
   background: var(--nutrient-lower);
 }
-#avocado-recipe-workspace .av-contribution-track .positive {
+#chow-chow-recipe-workspace .av-contribution-track .positive {
   left: 50%;
   background: var(--nutrient-higher);
 }
-#avocado-recipe-workspace .av-detaildisclosures .av-details {
+#chow-chow-recipe-workspace .av-detaildisclosures .av-details {
   padding: 10px 0 5px;
 }
-#avocado-recipe-workspace .av-detaildisclosures summary small {
+#chow-chow-recipe-workspace .av-detaildisclosures summary small {
   margin-left: 7px;
 }
-#avocado-recipe-workspace .av-detaildisclosures .av-item {
+#chow-chow-recipe-workspace .av-detaildisclosures .av-item {
   border-top: 1px solid var(--line);
 }
-#avocado-recipe-workspace .av-swapanswer h3 {
+#chow-chow-recipe-workspace .av-swapanswer h3 {
   font-size: 24px;
 }
-#avocado-recipe-workspace .av-swapanswer h3 span {
+#chow-chow-recipe-workspace .av-swapanswer h3 span {
   font:
     400 15px/1.3 "Atkinson Hyperlegible Next",
     sans-serif;
   color: var(--dim);
 }
-#avocado-recipe-workspace .av-scorerow {
+#chow-chow-recipe-workspace .av-scorerow {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -873,7 +873,7 @@
   min-height: 52px;
   border-block: 1px solid var(--line);
 }
-#avocado-recipe-workspace .av-scorerow strong {
+#chow-chow-recipe-workspace .av-scorerow strong {
   display: inline-flex;
   gap: 9px;
   align-items: center;
@@ -882,50 +882,50 @@
     sans-serif;
   white-space: nowrap;
 }
-#avocado-recipe-workspace .av-swapfields {
+#chow-chow-recipe-workspace .av-swapfields {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
 @container (max-width:450px) {
-  #avocado-recipe-workspace .av-omnibox {
+  #chow-chow-recipe-workspace .av-omnibox {
     padding: 10px 10px 7px;
   }
-  #avocado-recipe-workspace .av-queryline input {
+  #chow-chow-recipe-workspace .av-queryline input {
     font-size: 16px;
   }
-  #avocado-recipe-workspace .av-body[data-page="library"] {
+  #chow-chow-recipe-workspace .av-body[data-page="library"] {
     gap: 16px;
   }
-  #avocado-recipe-workspace .av-recent img {
+  #chow-chow-recipe-workspace .av-recent img {
     width: 76px;
     height: 65px;
   }
-  #avocado-recipe-workspace .av-recent {
+  #chow-chow-recipe-workspace .av-recent {
     gap: 10px;
   }
-  #avocado-recipe-workspace .av-recent strong {
+  #chow-chow-recipe-workspace .av-recent strong {
     font-size: 21px;
   }
-  #avocado-recipe-workspace .av-swapfields {
+  #chow-chow-recipe-workspace .av-swapfields {
     grid-template-columns: 1fr;
   }
 }
 @media (pointer: coarse) {
-  #avocado-recipe-workspace
+  #chow-chow-recipe-workspace
     :is(button.av-scope, button.av-submit, .av-quiet, .av-example) {
     min-height: 44px;
   }
-  #avocado-recipe-workspace button.av-submit {
+  #chow-chow-recipe-workspace button.av-submit {
     width: 44px;
   }
 }
-#avocado-recipe-workspace .rf-tools {
+#chow-chow-recipe-workspace .rf-tools {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-#avocado-recipe-workspace .rf-button {
+#chow-chow-recipe-workspace .rf-button {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -934,45 +934,45 @@
   min-height: 32px;
   padding: 1px 5px;
 }
-#avocado-recipe-workspace .rf-button .lucide,
-#avocado-recipe-workspace .rf-suggestion .lucide {
+#chow-chow-recipe-workspace .rf-button .lucide,
+#chow-chow-recipe-workspace .rf-suggestion .lucide {
   width: 15px;
   height: 15px;
 }
-#avocado-recipe-workspace .rf-chips {
+#chow-chow-recipe-workspace .rf-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   align-items: center;
   margin-top: 9px;
 }
-#avocado-recipe-workspace .rf-chip {
+#chow-chow-recipe-workspace .rf-chip {
   display: inline-flex;
   align-items: center;
   background: var(--wash);
   border-radius: 4px;
   max-width: 100%;
 }
-#avocado-recipe-workspace .rf-chip button {
+#chow-chow-recipe-workspace .rf-chip button {
   font-size: 13px;
   min-height: 28px;
   padding: 2px 6px;
 }
-#avocado-recipe-workspace .rf-chip button:last-child {
+#chow-chow-recipe-workspace .rf-chip button:last-child {
   padding-inline: 3px 7px;
   display: grid;
   place-items: center;
 }
-#avocado-recipe-workspace .rf-chip .lucide {
+#chow-chow-recipe-workspace .rf-chip .lucide {
   width: 13px;
   height: 13px;
 }
-#avocado-recipe-workspace .rf-choices {
+#chow-chow-recipe-workspace .rf-choices {
   display: flex;
   flex-wrap: wrap;
   gap: 0 16px;
 }
-#avocado-recipe-workspace .rf-suggestion {
+#chow-chow-recipe-workspace .rf-suggestion {
   width: fit-content;
   display: inline-flex;
   align-items: center;
@@ -983,96 +983,96 @@
   min-height: 36px;
   color: var(--action);
 }
-#avocado-recipe-workspace .rf-original {
+#chow-chow-recipe-workspace .rf-original {
   color: var(--dim);
   font-size: 15px;
   margin-top: -7px;
 }
-#avocado-recipe-workspace .rf-grid {
+#chow-chow-recipe-workspace .rf-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px 20px;
 }
-#avocado-recipe-workspace .rf-quantity {
+#chow-chow-recipe-workspace .rf-quantity {
   border: 0;
   padding: 0;
   margin: 0;
   min-width: 0;
 }
-#avocado-recipe-workspace .rf-quantity legend {
+#chow-chow-recipe-workspace .rf-quantity legend {
   font-weight: 550;
   padding: 0;
   margin-bottom: 4px;
 }
-#avocado-recipe-workspace .rf-quantity legend small {
+#chow-chow-recipe-workspace .rf-quantity legend small {
   font-weight: 400;
 }
-#avocado-recipe-workspace .rf-quantity > div {
+#chow-chow-recipe-workspace .rf-quantity > div {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(46px, 0.8fr);
   gap: 5px;
 }
-#avocado-recipe-workspace .rf-check {
+#chow-chow-recipe-workspace .rf-check {
   display: flex;
   align-items: center;
   gap: 8px;
   min-height: 34px;
 }
-#avocado-recipe-workspace .rf-check input {
+#chow-chow-recipe-workspace .rf-check input {
   width: 17px;
   height: 17px;
   min-height: 0;
   accent-color: var(--action);
 }
-#avocado-recipe-workspace .rf-detail {
+#chow-chow-recipe-workspace .rf-detail {
   border-top: 1px solid var(--line);
   padding-top: 10px;
 }
-#avocado-recipe-workspace .rf-detail summary {
+#chow-chow-recipe-workspace .rf-detail summary {
   font-size: 16px;
   min-height: 32px;
 }
-#avocado-recipe-workspace .rf-detail[open] summary {
+#chow-chow-recipe-workspace .rf-detail[open] summary {
   margin-bottom: 7px;
 }
-#avocado-recipe-workspace .rf-footer {
+#chow-chow-recipe-workspace .rf-footer {
   border-top: 1px solid var(--line);
   padding-top: 12px;
 }
-#avocado-recipe-workspace .av-body[data-page="filters"] {
+#chow-chow-recipe-workspace .av-body[data-page="filters"] {
   gap: 13px;
 }
 @container (max-width:510px) {
-  #avocado-recipe-workspace .rf-grid {
+  #chow-chow-recipe-workspace .rf-grid {
     grid-template-columns: 1fr;
     gap: 10px;
   }
-  #avocado-recipe-workspace .rf-field,
-  #avocado-recipe-workspace .rf-quantity {
+  #chow-chow-recipe-workspace .rf-field,
+  #chow-chow-recipe-workspace .rf-quantity {
     width: 100%;
   }
 }
 @media (pointer: coarse) {
-  #avocado-recipe-workspace
+  #chow-chow-recipe-workspace
     :is(.rf-button, .rf-chip button, .rf-check, .rf-suggestion) {
     min-height: 44px;
   }
-  #avocado-recipe-workspace .rf-chip button:last-child {
+  #chow-chow-recipe-workspace .rf-chip button:last-child {
     min-width: 36px;
   }
 }
 
-#avocado-recipe-workspace .rf-language {
+#chow-chow-recipe-workspace .rf-language {
   display: grid;
   gap: 3px;
   margin: 0;
 }
-#avocado-recipe-workspace .rf-language > div {
+#chow-chow-recipe-workspace .rf-language > div {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 7px;
 }
-#avocado-recipe-workspace .rf-language small:empty {
+#chow-chow-recipe-workspace .rf-language small:empty {
   display: none;
 }
 
@@ -1592,95 +1592,95 @@
   }
 }
 
-#avocado-recipe-workspace .nutrient-map {
+#chow-chow-recipe-workspace .nutrient-map {
   color: var(--ink);
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 6px;
   min-height: 0;
 }
-#avocado-recipe-workspace .nutrient-map::backdrop {
+#chow-chow-recipe-workspace .nutrient-map::backdrop {
   background: rgba(30, 30, 25, 0.43);
 }
-#avocado-recipe-workspace .nutrient-map-head {
+#chow-chow-recipe-workspace .nutrient-map-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
-#avocado-recipe-workspace .nutrient-map-head h2 {
+#chow-chow-recipe-workspace .nutrient-map-head h2 {
   font:
     600 26px/1 "Barlow Semi Condensed",
     sans-serif;
 }
-#avocado-recipe-workspace .nutrient-map .pill,
-#avocado-recipe-workspace .nutrient-map-views button,
-#avocado-recipe-workspace .nutrient-map-zoom button {
+#chow-chow-recipe-workspace .nutrient-map .pill,
+#chow-chow-recipe-workspace .nutrient-map-views button,
+#chow-chow-recipe-workspace .nutrient-map-zoom button {
   width: auto;
   padding: 6px 10px;
   border: 1px solid var(--line);
   border-radius: 3px;
 }
-#avocado-recipe-workspace .nutrient-map-views button[aria-pressed="true"] {
+#chow-chow-recipe-workspace .nutrient-map-views button[aria-pressed="true"] {
   background: var(--wash);
   border-color: var(--action);
   box-shadow: inset 0 -2px var(--action);
 }
-#avocado-recipe-workspace .nutrient-map .text-button {
+#chow-chow-recipe-workspace .nutrient-map .text-button {
   text-decoration: underline;
   color: var(--action);
 }
-#avocado-recipe-workspace .nutrient-map label select {
+#chow-chow-recipe-workspace .nutrient-map label select {
   width: auto;
 }
-#avocado-recipe-workspace .nutrient-map .recipe-method-row {
+#chow-chow-recipe-workspace .nutrient-map .recipe-method-row {
   padding-block: 9px;
 }
-#avocado-recipe-workspace .nutrient-map .recipe-method-chart {
+#chow-chow-recipe-workspace .nutrient-map .recipe-method-chart {
   margin: 12px 0;
   padding: 0;
 }
-#avocado-recipe-workspace .nutrient-map .recipe-method-context {
+#chow-chow-recipe-workspace .nutrient-map .recipe-method-context {
   margin: 8px 0;
 }
-#avocado-recipe-workspace .nutrient-map .recipe-method-total {
+#chow-chow-recipe-workspace .nutrient-map .recipe-method-total {
   margin: 8px 0;
 }
-#avocado-recipe-workspace [data-tone="lower"] {
+#chow-chow-recipe-workspace [data-tone="lower"] {
   color: var(--nutrient-lower);
 }
-#avocado-recipe-workspace [data-tone="higher"] {
+#chow-chow-recipe-workspace [data-tone="higher"] {
   color: var(--nutrient-higher);
 }
-#avocado-recipe-workspace .nutrient-map button.nutrient-map-node {
+#chow-chow-recipe-workspace .nutrient-map button.nutrient-map-node {
   position: absolute;
 }
-#avocado-recipe-workspace .nutrient-map .nutrient-map-stage svg {
+#chow-chow-recipe-workspace .nutrient-map .nutrient-map-stage svg {
   max-width: none;
   height: 100%;
 }
-#avocado-recipe-workspace .nutrient-map .nutrient-map-node strong {
+#chow-chow-recipe-workspace .nutrient-map .nutrient-map-node strong {
   font-size: 14px;
 }
 @media (max-width: 420px) {
-  #avocado-recipe-workspace .nutrient-map-toolbar {
+  #chow-chow-recipe-workspace .nutrient-map-toolbar {
     padding: 5px 8px;
   }
-  #avocado-recipe-workspace .nutrient-map-zoom {
+  #chow-chow-recipe-workspace .nutrient-map-zoom {
     margin-left: 0;
   }
 }
 
-#avocado-recipe-workspace .av-body {
+#chow-chow-recipe-workspace .av-body {
   padding-inline: 0;
 }
 
-#avocado-recipe-workspace .local-recipe-cards {
+#chow-chow-recipe-workspace .local-recipe-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
   gap: .65rem;
 }
-#avocado-recipe-workspace .local-recipe-cards .av-recent {
+#chow-chow-recipe-workspace .local-recipe-cards .av-recent {
   display: grid;
   align-content: end;
   border: 1px solid var(--line);
@@ -1688,24 +1688,24 @@
   padding: .75rem;
 }
 
-#avocado-recipe-workspace .av-record-section {
+#chow-chow-recipe-workspace .av-record-section {
   border-top: 1px solid var(--line);
   padding-block: 1.1rem .35rem;
 }
-#avocado-recipe-workspace .av-record-section h2 { margin-bottom: .5rem; }
-#avocado-recipe-workspace .av-highlights {
+#chow-chow-recipe-workspace .av-record-section h2 { margin-bottom: .5rem; }
+#chow-chow-recipe-workspace .av-highlights {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .75rem;
   margin-block: .9rem;
 }
-#avocado-recipe-workspace .av-highlights dt { color: var(--dim); font-size: .9rem; }
-#avocado-recipe-workspace .av-highlights dd { font: 600 clamp(1.15rem, 4.5cqi, 2rem)/1.2 "Barlow Semi Condensed", sans-serif; overflow-wrap: anywhere; }
-#avocado-recipe-workspace .av-record-details summary { cursor: pointer; color: var(--interactive); padding-block: .5rem; }
-#avocado-recipe-workspace .av-ingredient-list { list-style: none; padding: 0; }
-#avocado-recipe-workspace .av-ingredient-list li { padding-block: .45rem; }
-#avocado-recipe-workspace .av-ingredient-list li + li { border-top: 1px solid var(--line); }
-#avocado-recipe-workspace .av-food-link { color: var(--interactive); text-decoration: underline; text-underline-offset: .18em; }
-#avocado-recipe-workspace .av-preparation { padding-inline-start: 1.8rem; max-width: 70ch; }
-#avocado-recipe-workspace .av-preparation li { padding: .55rem 0 .55rem .4rem; }
-#avocado-recipe-workspace .av-preparation li::marker { font-weight: bold; color: var(--interactive); }
+#chow-chow-recipe-workspace .av-highlights dt { color: var(--dim); font-size: .9rem; }
+#chow-chow-recipe-workspace .av-highlights dd { font: 600 clamp(1.15rem, 4.5cqi, 2rem)/1.2 "Barlow Semi Condensed", sans-serif; overflow-wrap: anywhere; }
+#chow-chow-recipe-workspace .av-record-details summary { cursor: pointer; color: var(--interactive); padding-block: .5rem; }
+#chow-chow-recipe-workspace .av-ingredient-list { list-style: none; padding: 0; }
+#chow-chow-recipe-workspace .av-ingredient-list li { padding-block: .45rem; }
+#chow-chow-recipe-workspace .av-ingredient-list li + li { border-top: 1px solid var(--line); }
+#chow-chow-recipe-workspace .av-food-link { color: var(--interactive); text-decoration: underline; text-underline-offset: .18em; }
+#chow-chow-recipe-workspace .av-preparation { padding-inline-start: 1.8rem; max-width: 70ch; }
+#chow-chow-recipe-workspace .av-preparation li { padding: .55rem 0 .55rem .4rem; }
+#chow-chow-recipe-workspace .av-preparation li::marker { font-weight: bold; color: var(--interactive); }

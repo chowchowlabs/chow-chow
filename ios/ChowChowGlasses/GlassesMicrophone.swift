@@ -25,7 +25,7 @@ enum GlassesAudioRoute {
 enum GlassesTestLog {
     static func event(_ message: String) {
         #if DEBUG
-        FileHandle.standardOutput.write(Data("Avocado glasses test: \(message)\n".utf8))
+        FileHandle.standardOutput.write(Data("Chow Chow glasses test: \(message)\n".utf8))
         #endif
     }
 }
@@ -65,7 +65,7 @@ final class GlassesMicrophone {
         let allowed = await AVAudioApplication.requestRecordPermission()
         guard activeAttempt == attempt else { return }
         guard allowed else {
-            fail("Allow Avocado to use the microphone in iPhone Settings, then try again.")
+            fail("Allow Chow Chow to use the microphone in iPhone Settings, then try again.")
             return
         }
 

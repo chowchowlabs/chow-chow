@@ -11,7 +11,7 @@ function fixture() {
     setItem: (key,value)=>items.set(key,value),
     removeItem: key=>items.delete(key),
   };
-  const thread = {id:"voice-chat",p:"profile-current",title:"Talk to Avo",topic:"chat"};
+  const thread = {id:"voice-chat",p:"profile-current",title:"Talk to Chow Chow",topic:"chat"};
   const state = {profiles:{"profile-current":"QA"},threads:[]};
   const turn = {turnId:"turn1",stamp:1,q:"What is in my lunch?",text:"I see",steps:[{status:"Running"}]};
   return {storage,thread,state,turn,transcripts:liveHistory(storage,"account-1")};

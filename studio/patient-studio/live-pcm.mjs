@@ -1,5 +1,5 @@
 // Batch 100 ms of mono signed PCM. The MIME type carries the AudioContext sample rate.
-class AvoPCM extends AudioWorkletProcessor {
+class ChowChowPCM extends AudioWorkletProcessor {
   constructor() {
     super();
     this.packet = new Int16Array(Math.round(sampleRate / 10));
@@ -17,4 +17,4 @@ class AvoPCM extends AudioWorkletProcessor {
     return true;
   }
 }
-registerProcessor("avo-pcm", AvoPCM);
+registerProcessor("chow-chow-pcm", ChowChowPCM);
