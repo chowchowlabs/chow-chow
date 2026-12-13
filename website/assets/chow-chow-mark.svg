@@ -1,15 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
-  <title id="title">Chow Chow's smiling coyote</title>
+  <title id="title">Chow Chow, a smiling green chayote squash</title>
   <rect width="128" height="128" rx="26" fill="#fee6be"/>
-  <!-- Tall ears, a sandy winter coat and a narrow cream muzzle. -->
-  <g stroke="#46322c" stroke-linecap="round" stroke-linejoin="round">
-    <path fill="#c98d56" stroke-width="4" d="M29 60C21 50 17 28 21 13c1-4 4-4 7-2 11 7 20 18 25 29l7-4-1 5 11-6-2 6 8-1c5-10 14-22 26-30 3-2 6 0 6 3 3 17-2 37-9 49l9 9-7 1 9 7c-9 4-16 6-21 13-6 8-13 17-24 20-11 2-21-9-29-17-5-6-14-11-22-14l9-6-7-1z"/>
-    <path fill="#edb59a" stroke="none" d="M29 23c7 6 13 15 17 25l-13 8c-5-10-7-24-4-33zm71-1c2 11 0 23-6 34l-13-8c4-10 12-20 19-26z"/>
-    <path fill="#fff4da" stroke="none" d="M24 78c9-4 18-3 26 2 6 4 10 10 15 10 6 0 11-10 20-14 6-3 12-3 17-1-6 4-11 7-16 14-9 13-17 22-25 20-9-2-17-13-24-20-4-5-9-8-13-11z"/>
-    <path d="M36 63q5-5 10-3m33-4q5-4 10-1" fill="none" stroke-width="3"/>
-    <g fill="#382c2a" stroke="none"><ellipse cx="45" cy="72" rx="4.8" ry="6"/><ellipse cx="83" cy="68" rx="4.8" ry="6"/></g>
-    <g fill="#fffaf1" stroke="none"><circle cx="46.5" cy="70" r="1.7"/><circle cx="84.5" cy="66" r="1.7"/></g>
-    <path fill="#46322c" stroke-width="2" d="M57 84c2-3 12-4 15-2 2 2-2 9-6 10-3 0-10-5-9-8z"/>
-    <path d="M66 92v4m-11-2c4 6 9 6 12 2 4 2 10 0 13-5" fill="none" stroke-width="3"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#788847" stroke="#354f32" stroke-width="3.5" d="M71 27c1-7 3-13 8-18l7 3c-6 5-9 10-9 17z"/>
+    <path fill="#b8d875" stroke="#354f32" stroke-width="4" d="M74 22c12-2 18 7 19 19 1 11 5 19 11 30 8 15 6 30-4 37-5 4-10 5-16 3-5 6-13 8-20 4-10 4-18 1-23-4-10 1-20-5-22-16-4-15 4-30 17-42 7-7 14-13 18-20 5-8 11-14 20-11z"/>
+    <path fill="#96bd60" d="M85 29c8 12 4 24 11 39 7 14 11 27 1 35-4 4-9 5-14 3-4 7-12 10-19 5 8-7 14-15 19-26 11-23 4-38 2-56z"/>
+    <g fill="none">
+      <path stroke="#79a450" stroke-width="3" d="M73 29c-2 13-13 20-19 31m28-26c-1 10-4 18-8 25M64 114c6-4 12-12 14-18m7 14c5-4 9-11 11-18"/>
+      <path stroke="#e2efa5" stroke-width="4" d="M62 33c-4 8-13 16-19 23M33 68c-5 7-8 15-7 22"/>
+    </g>
+    <g fill="#293c29">
+      <ellipse cx="46" cy="76" rx="4.2" ry="5.2"/>
+      <ellipse cx="76" cy="72" rx="4.2" ry="5.2"/>
+    </g>
+    <g fill="#f9ffe9"><circle cx="47" cy="74.5" r="1.2"/><circle cx="77" cy="70.5" r="1.2"/></g>
+    <g fill="#e6aa83"><ellipse cx="39" cy="84" rx="4.5" ry="2.5"/><ellipse cx="84" cy="79" rx="4.5" ry="2.5"/></g>
+    <path fill="none" stroke="#354f32" stroke-width="3.5" d="M55 82c3 6 11 6 15-2"/>
   </g>
 </svg>

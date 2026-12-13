@@ -1,4 +1,4 @@
-import coyoteIcon from "../../website/assets/chow-chow-mark.svg";
+import chayoteIcon from "../../website/assets/chow-chow-mark.svg";
 import {answerMarkup, toolStep, finishStep, stepsMarkup} from "./chat-output.mjs";
 import {voiceSession} from "./live-voice.mjs";
 import {mealSpecialist} from "./meal-specialist.mjs";
@@ -97,9 +97,9 @@ const paths = {
 function icon(name) {
   return `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name] || paths.agent}"/></svg>`;
 }
-const coyoteMark = '<img src="' + esc(coyoteIcon) + '" alt="" width="28" height="28">';
+const chayoteMark = '<img src="' + esc(chayoteIcon) + '" alt="" width="28" height="28">';
 function brand() {
-  return `<button class="logo" data-a="nav" data-page="home" aria-label="Chow Chow Home">${coyoteMark}<span class="logotype">Chow Chow</span></button>`;
+  return `<button class="logo" data-a="nav" data-page="home" aria-label="Chow Chow Home">${chayoteMark}<span class="logotype">Chow Chow</span></button>`;
 }
 const storage = "nourish-avocado-personal-studio-v1";
 const sampleAssets = {
@@ -1143,7 +1143,7 @@ function visual(r, i) {
   }
 }
 function chatReply(r, i) {
-  const author = `<span class="agent-mark">${coyoteMark}Chow Chow${r.answeredBy==="built-in" && !pendingTurns.has(r.turnId) ? " · Built-in reply" : ""}</span>`;
+  const author = `<span class="agent-mark">${chayoteMark}Chow Chow${r.answeredBy==="built-in" && !pendingTurns.has(r.turnId) ? " · Built-in reply" : ""}</span>`;
   if (activeReply?.turn === r) return author + '<div class="tool-activity">' + stepsMarkup(r.steps,esc) +
     '</div><div class="answer-markdown">' + answerMarkup(r.text) + '</div><small role="status" class="reply-wait"' +
     (r.text || r.steps.some(s=>s.status==="Running") ? " hidden" : "") + '>Working…</small>';
