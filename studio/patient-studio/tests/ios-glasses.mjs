@@ -15,6 +15,9 @@ try {
   await page.addInitScript(() => { window.webkit = {messageHandlers:{glasses:{postMessage:message => (window.messages ||= []).push(message)}}}; });
   await page.goto(pageURL);
   await page.locator("#compose").waitFor();
+  const brand = page.getByRole("button", {name: "Chow Chow Home"});
+  assert.equal(await brand.innerText(), "Chow Chow");
+  await brand.locator("img").evaluate(img => img.decode());
   await page.evaluate(() => {
     window.messages = [];
     window.submissions = [];

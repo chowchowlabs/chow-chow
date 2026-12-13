@@ -97,7 +97,7 @@ const paths = {
 function icon(name) {
   return `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name] || paths.agent}"/></svg>`;
 }
-const coyoteMark = '<img src="' + coyoteIcon + '" alt="" width="28" height="28">';
+const coyoteMark = '<img src="' + esc(coyoteIcon) + '" alt="" width="28" height="28">';
 function brand() {
   return `<button class="logo" data-a="nav" data-page="home" aria-label="Chow Chow Home">${coyoteMark}<span class="logotype">Chow Chow</span></button>`;
 }
