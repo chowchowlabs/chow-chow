@@ -55,9 +55,10 @@ export function mealSpecialist({
     check();
     if (!storage.synced) throw Error("The meal draft has not synced. Check your connection.");
   }
-  async function handle(words, image) {
+  async function handle(words, image, progress) {
     check();
     let draft = thread.mealLoggingDraft;
+    progress("Reading your request…");
     const plan = await request(
       "/api/live/meal",
       {
@@ -72,8 +73,12 @@ export function mealSpecialist({
     );
     check();
     if (["clarify", "general"].includes(plan.action)) return { text: plan.reply };
-    if (plan.action === "journal_change" && manageJournal) return manageJournal(words);
+    if (plan.action === "journal_change" && manageJournal) {
+      progress("Reviewing your journal request…");
+      return manageJournal(words);
+    }
     if (plan.action === "journal" || plan.action === "recipes") {
+      progress(plan.action === "journal" ? "Checking your journal…" : "Searching recipes…");
       const result = await otherTool({
         name: plan.action === "journal" ? "search_journal" : "search_recipes",
         args: { query: plan.query },
@@ -88,8 +93,10 @@ export function mealSpecialist({
       thread.mealCaptureFailed = true;
       await remember();
       const source = image || plan.action === "inspect" ? "photo" : "description";
+      if (source === "photo" && !image) progress("Taking a meal photo…");
       const photo = source === "photo" ? image || (await capture()) : null;
       check();
+      progress(source === "photo" ? "Looking at your meal photo…" : "Reading your meal description…");
       const analysis = await request(
         "/api/live/analyze",
         { profile: thread.p, plate: words, source, photo, stream: true },
@@ -113,6 +120,7 @@ export function mealSpecialist({
         /\bI (?:only |just )?(?:ate|had|drank|finished|consumed)\b/i.test(words) &&
         /\b(?:\d+|half|third|quarter|some|none|all|grams?|ounces?|cups?|percent)\b/i.test(words)
       ) {
+        progress("Checking your portions…");
         const portions = await request(
           "/api/live/meal",
           { profile: thread.p, words, foods: draft.foods.map((f) => f.name), extractIntake: true },
@@ -125,6 +133,7 @@ export function mealSpecialist({
       }
     }
     if (edits.length) {
+      progress("Updating your portions…");
       for (const edit of edits) {
         draft.foods[edit.index].consumed = {
           quantity: edit.quantity,
@@ -139,6 +148,7 @@ export function mealSpecialist({
     if (plan.action === "nutrition" || plan.nutrition) {
       const names = plan.query?.trim() ? [plan.query.trim()] : draft?.foods.map((f) => f.name) || [];
       if (!names.length) return { text: "Which food and amount would you like me to look up?" };
+      progress("Looking up nutrition…");
       const facts = await Promise.all(
         names
           .slice(0, 8)
@@ -174,6 +184,7 @@ export function mealSpecialist({
         .map((f) => f.name)
         .join(" and ")
         .slice(0, 160);
+      progress("Saving your meal…");
       await journal.save(draft.id, scope, draft.stamp, draft.photo, {
         title,
         reportedFoods: foods,
@@ -212,8 +223,8 @@ export function mealSpecialist({
     };
   }
   return {
-    run(words, image) {
-      const pending = queue.then(() => handle(words, image));
+    run(words, image, progress = () => {}) {
+      const pending = queue.then(() => handle(words, image, progress));
       queue = pending.catch(() => {});
       return pending;
     },

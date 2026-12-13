@@ -231,6 +231,11 @@ function newReply(thread, q = "", media) {
   if (page === "chat" && getThread() === thread) { render(); focusLast(); }
   return reply;
 }
+function replyStatus(reply) {
+  const {text, steps} = reply.turn;
+  if (steps.some(step => step.status === "Running")) return "";
+  return reply.progress || (text ? "" : "Preparing your reply…");
+}
 function paintReply(reply) {
   if (reply.frame || activeReply !== reply) return;
   reply.frame = requestAnimationFrame(() => {
@@ -256,7 +261,10 @@ function paintReply(reply) {
       if (hadFocus) slot.querySelector("summary")?.focus({preventScroll:true});
       reply.stepHTML = html;
     }
-    row.querySelector(".reply-wait").hidden = Boolean(text || steps.some(s=>s.status === "Running"));
+    const wait = row.querySelector(".reply-wait");
+    const status = replyStatus(reply);
+    if (wait.textContent !== status) wait.textContent = status;
+    wait.hidden = !status;
     if (follow) {
       const overflow = row.getBoundingClientRect().bottom - $("#app-tray").getBoundingClientRect().top + 12;
       if (overflow > 0) window.scrollBy(0,overflow);
@@ -325,6 +333,17 @@ async function showTool(reply, execute, call, valid, signal) {
   paintReply(reply);
   return result;
 }
+async function runMealWithStatus(reply, specialist, words, image) {
+  try {
+    return await specialist.run(words, image, label => {
+      reply.progress = label;
+      paintReply(reply);
+    });
+  } finally {
+    delete reply.progress;
+    paintReply(reply);
+  }
+}
 async function startGemini() {
   if (geminiLive) { geminiLive.stop(); return; }
   if (geminiRequest) return;
@@ -363,7 +382,7 @@ async function startGemini() {
   geminiLive = voiceSession({audio,unlocked,profile:thread.p,threadId:thread.id,notice:toast,hasDraft:()=>!!thread.mealLoggingDraft,
     runMeal:async(words,image)=>{
       const reply = current();
-      const result = await specialist.run(words,image);
+      const result = await runMealWithStatus(reply,specialist,words,image);
       if (result.id && !reply.turn.ids.includes(result.id)) reply.turn.ids.push(result.id);
       return result;
     },
@@ -440,7 +459,7 @@ async function typeGemini() {
       (thread.mealLoggingDraft ? " [There is an active meal draft; delegate portion and save requests.]" : ""),
       tool:async call=>{
         if(call.name !== "meal_specialist") return showTool(reply,tools.execute,call,()=>!controller.signal.aborted);
-        specialistResult ||= await specialist.run(question,image);
+        specialistResult ||= await runMealWithStatus(reply,specialist,question,image);
         return specialistResult;
       },onFinal:text=>{reply.turn.text=text;paintReply(reply);},signal:controller.signal,
       onText:delta=>{reply.turn.text+=delta;paintReply(reply);}});
@@ -1144,9 +1163,12 @@ function visual(r, i) {
 }
 function chatReply(r, i) {
   const author = `<span class="agent-mark">${chayoteMark}Chow Chow${r.answeredBy==="built-in" && !pendingTurns.has(r.turnId) ? " · Built-in reply" : ""}</span>`;
-  if (activeReply?.turn === r) return author + '<div class="tool-activity">' + stepsMarkup(r.steps,esc) +
-    '</div><div class="answer-markdown">' + answerMarkup(r.text) + '</div><small role="status" class="reply-wait"' +
-    (r.text || r.steps.some(s=>s.status==="Running") ? " hidden" : "") + '>Working…</small>';
+  if (activeReply?.turn === r) {
+    const status = replyStatus(activeReply);
+    return author + '<div class="tool-activity">' + stepsMarkup(r.steps,esc) +
+      '</div><div class="answer-markdown">' + answerMarkup(r.text) + '</div><small role="status" class="reply-wait"' +
+      (status ? "" : " hidden") + '>' + esc(status) + '</small>';
+  }
   if (pendingTurns.has(r.turnId)) return author+'<p role="status">' + (r.kind === "mealCapture" ? "Updating your log…" : "Thinking…") + "</p>";
   const draft = r.mealDraft;
   const mealCard = !draft ? "" : r.savedEntryId ? (profileEntry(r.savedEntryId)

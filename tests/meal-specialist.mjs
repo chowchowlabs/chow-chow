@@ -97,14 +97,17 @@ for (const spec of cases)
     }
     let specialist = connect();
     async function turn(t, i) {
-      const result = specialist.run(t.say);
+      const activity = [];
+      const result = specialist.run(t.say, undefined, label => activity.push(label));
       if (t.error) {
         await assert.rejects(result, /save status/);
         return;
       }
       const answer = await result;
       for (const part of t.receiptIncludes || []) assert.ok(answer.text?.includes(part), answer.text);
+      assert.equal(activity[0], "Reading your request…");
       if (t.action === "save" || t.save) {
+        assert.equal(activity.at(-1), "Saving your meal…");
         assert.ok(answer.id);
         for (const food of server.entries[0].reportedFoods) assert.ok(answer.text.includes(food.eaten));
       }
