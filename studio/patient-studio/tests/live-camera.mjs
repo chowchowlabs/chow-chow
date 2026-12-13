@@ -217,6 +217,19 @@ try {
         " preview, cancellation, one capture per delegated turn and shutdown passed.",
     );
   }
+  state = null;
+  const typedPage = await browser.newPage();
+  const clarification = "What was in the glass?";
+  await typedPage.route("**/api/assistant/personal-agent", (route) =>
+    route.fulfill({ json: { text: clarification, ids: [], needsMealDetails: true } }),
+  );
+  await typedPage.goto("http://127.0.0.1:" + server.address().port + "/patient/studio/");
+  await typedPage.locator("#question").fill("Log this drink.");
+  await typedPage.locator("#compose .send").click();
+  await typedPage.getByText(clarification, {exact:true}).waitFor();
+  assert.equal(state.entries.length, 0);
+  await typedPage.close();
+  console.log("Typed drink logging requests clarification before saving.");
 } finally {
   await browser.close();
   server.close();

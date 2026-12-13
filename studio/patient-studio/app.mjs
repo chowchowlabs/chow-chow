@@ -407,7 +407,12 @@ function useGeminiChat() {
   if (!hosted || composerProvider() || !["chat","home"].includes(page)) return false;
   if (geminiLive) return true;
   if (stagedQuestion || pendingMedia?.document) return false;
-  const last = page === "chat" && getThread()?.messages.at(-1);
+  const thread = page === "chat" ? getThread() : null;
+  const last = thread?.messages.at(-1);
+  // Keep Live follow-ups on their active draft. Typed meal logs use the journal's review card.
+  if (!thread?.mealLoggingDraft && composerTask($("#question").value, last, {
+    photo: attachedPhotos.has(pendingMedia),
+  }) === "mealCapture") return false;
   return !last || last.answeredBy === "gemini" || (!last.mealDraft && !last.needsMealDetails && !getThread()?.insights);
 }
 async function typeGemini() {
@@ -665,6 +670,7 @@ function composer() {
 }
 const waveformIcon = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4m4-8v12m4-15v18m4-15v12m4-8v4"/></svg>';
 function updateComposerAction(form) {
+  form.toggleAttribute("data-gemini", useGeminiChat());
   const send = form.querySelector(".send");
   const stopping = Boolean(geminiRequest && page === "chat" && activeReply?.thread === getThread());
   const voice = hosted && !composerProvider() && ["home","chat"].includes(page) &&
@@ -717,7 +723,6 @@ function renderComposer() {
   const form = slot.querySelector("form");
   const provider = composerProvider();
   const media = composerMedia();
-  form.toggleAttribute("data-gemini",useGeminiChat());
   paintLiveCamera();
   const draft = provider ? libraryComposerText(provider) : voiceText;
   const question = form.querySelector("textarea");
@@ -1888,7 +1893,13 @@ async function saveFoodLog(index) {
     const record={id,title:log.title,type:log.type,date:log.date,time:log.time,mealPeriod:log.mealPeriod,
       foodLog:{...log,foods},reportedFoods:foods.map(f=>({name:f.name,amount:f.amount,reference:f.reference})),
       nutritionSnapshot:nutrition,portion:1};
-    if (log.type==="Drink" && foods.length===1) Object.assign(record,{ml:foods[0].ml,sugar:complete(2000) ?? complete(269),calories:complete(1008)});
+    if (log.type === "Drink" && foods.length === 1) {
+      const reportedSugar = complete(2000) ?? complete(269);
+      // Sugars are part of total carbohydrate. Only a complete zero bounds missing sugar at zero.
+      const zeroCarbohydrate = reportedSugar == null && complete(1005) === 0;
+      Object.assign(record, {ml: foods[0].ml, sugar: zeroCarbohydrate ? 0 : reportedSugar, calories: complete(1008)});
+      if (zeroCarbohydrate) record.sugarBasis = "0 g total carbohydrate";
+    }
     const sourceRecipe=turn.recipeSnapshot;
     if (log.useSelectedRecipe && sourceRecipe && log.portion>0) {
       record.recipeSnapshot=sourceRecipe;
@@ -1910,7 +1921,7 @@ async function saveFoodLog(index) {
     turn.savedEntryId=id;turn.ids=[id];turn.choices=[];turn.visual="";
     if (prior) {
       if (record.type==="Meal" && prior.draftId && !record.recipeSnapshot) record.basedOnRecipeId=prior.draftId;
-      for (const k of ["ml","sugar","calories","rows","recipeSnapshot","draftId","unmatched"]) delete prior[k];
+      for (const k of ["ml","sugar","sugarBasis","calories","rows","recipeSnapshot","draftId","unmatched"]) delete prior[k];
       Object.assign(prior,record,{revised:true}); persist();render();toast("Changes saved to Journal");
     } else addRecord(record,"Saved to Journal");
   } catch {toast("Couldn’t verify the nutrition reference. Your draft is here to retry.");}
@@ -1964,7 +1975,7 @@ function entryView(e) {
     body += `<p><a href="${esc(e.labReport.src)}" download="${esc(e.labReport.name)}">Download lab report</a></p>`;
   if (e.drink) body += `<p><b>Beverage</b> · ${esc(e.drink)}</p>`;
   if (e.ml)
-    body += `<p><b>Amount</b> · ${e.ml} mL${Number.isFinite(e.sugar) ? " · "+e.sugar+" g sugar" : ""}${Number.isFinite(e.calories) ? " · " + Math.round(e.calories) + " kcal" : ""}</p>`;
+    body += `<p><b>Amount</b> · ${e.ml} mL${Number.isFinite(e.sugar) ? " · "+e.sugar+" g sugar"+(e.sugarBasis ? " (from "+esc(e.sugarBasis)+")" : "") : ""}${Number.isFinite(e.calories) ? " · " + Math.round(e.calories) + " kcal" : ""}</p>`;
   if (e.portion != null && !e.rows && !e.foodLog)
     body += `<p><b>Consumed</b> · ${e.portion} serving</p>`;
   if (e.before || e.after)
