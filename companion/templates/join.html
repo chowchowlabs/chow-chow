@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/patient/studio/chow-chow-mark.svg" type="image/svg+xml"><title>Sign in · Chow Chow</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/patient/studio/chow-chow-mark.svg" type="image/svg+xml"><title>Sign in · Chowchow Labs</title>
     <meta name="theme-color" content="#faf9f6"><script src="/patient/studio/appearance.js"></script>
     <link rel="stylesheet" href="/patient/studio/appearance.css"></head><body class="access-page"><main>
     <img src="/patient/studio/chow-chow-mark.svg" width="42" height="42" alt="">
-    <h1>Chow Chow</h1><p>Use your access code to open your journal.</p>
+    <h1>Chowchow Labs</h1><p>Use your access code to open your Chow Chow journal.</p>
     {% if error %}<p class="error" role="alert">Check your access code and try again.</p>{% endif %}
     <form method="post" action="{{ action }}"><label for="code">Access code</label><input id="code" name="code" type="password" autocomplete="current-password" required maxlength="100"><button>Open journal</button></form></main></body></html>
