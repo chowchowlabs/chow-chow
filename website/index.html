@@ -11,7 +11,7 @@
   <link rel="icon" href="assets/chow-chow-mark.svg?v=992ba35fd5" type="image/svg+xml">
   <link rel="preload" href="assets/barlow-semi-condensed-semibold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/theme-tokens.css">
-  <link rel="stylesheet" href="styles.css?v=fd8077f205">
+  <link rel="stylesheet" href="styles.css?v=bb8ff1967c">
   <script src="demo.js?v=d5e3365eaa" defer></script>
   <title>Chow Chow | A food journal you can talk to</title>
 </head>
@@ -22,196 +22,132 @@
     <symbol id="photo" viewBox="0 0 24 24"><path d="M8 6l1.5-2h5L16 6h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="3"/></symbol>
     <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-3 0h6"/></symbol>
     <symbol id="text" viewBox="0 0 24 24"><path d="M6 5h12M12 5v14m-3 0h6M6 5v3m12-3v3"/></symbol>
-    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
-    <symbol id="code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></symbol>
-    <symbol id="journal" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 7h4m-4 5h4m-4 5h4m4-9h5m-5 4h5"/></symbol>
-    <symbol id="glasses" viewBox="0 0 24 24"><circle cx="6" cy="14" r="4"/><circle cx="18" cy="14" r="4"/><path d="M10 14a2 2 0 0 1 4 0M2 13l2-7m18 7-2-7"/></symbol>
   </svg>
 
-  <div class="topbar">
-    <header class="shell header">
-      <a class="brand" href="./"><img src="assets/chow-chow-mark.svg?v=992ba35fd5" alt="" width="36" height="36"><span>Chow Chow</span></a>
-      <nav aria-label="Main navigation">
-        <a href="#how">How it works</a>
-        <a href="#meal-examples">Examples</a>
-        <a class="nav-video" href="#video-analysis">Video Analysis</a>
-        <a class="nav-source" href="#source">Open source</a>
-        <a class="nav-github" aria-label="GitHub" href="https://github.com/chowchowlabs/chow-chow"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a>
-      </nav>
-    </header>
-  </div>
-  <main id="main">
-    <div class="first">
-      <section class="shell hero" aria-labelledby="headline">
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> Open-source food journal</p>
-          <h1 id="headline">A food journal<br class="wide"> you can <em>talk to.</em></h1>
-          <p class="intro">Snap a photo or say what you ate. Chow Chow helps fill in the details, then lets you decide what goes in your journal.</p>
-          <div class="actions">
-            <a class="button solid" href="#how">Try an example</a>
-            <a class="button outline" href="https://github.com/chowchowlabs/chow-chow"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> View the code</a>
-          </div>
-        </div>
-        <figure class="hero-image">
-          <img src="assets/at-the-table.jpg" alt="Rice, chickpeas, roasted squash and greens on a plate beside a pair of glasses" width="896" height="1120" fetchpriority="high">
-          <figcaption><span class="photo-icon"><svg class="icon" aria-hidden="true"><use href="#photo"/></svg></span><span>“Log lunch. I only ate half the rice.”</span></figcaption>
-        </figure>
-      </section>
-      <div class="shell platforms" aria-label="Supported ways to use Chow Chow">
-        <span><svg class="icon" aria-hidden="true"><use href="#journal"/></svg> Web and iPhone</span>
-        <span><svg class="icon" aria-hidden="true"><use href="#glasses"/></svg> Optional Meta glasses</span>
-        <span><svg class="icon" aria-hidden="true"><use href="#check"/></svg> Review before saving</span>
-      </div>
-    </div>
+  <header class="shell header">
+    <a class="brand" href="./"><img src="assets/chow-chow-mark.svg?v=992ba35fd5" alt="" width="34" height="34">Chow Chow</a>
+    <nav aria-label="Main navigation">
+      <a href="#meal-examples">Examples</a>
+      <a class="source-link" href="https://github.com/chowchowlabs/chow-chow"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+    </nav>
+  </header>
 
-    <section class="workflow" id="how" aria-labelledby="workflow-title">
-      <div class="shell work-grid">
-        <div>
-          <p class="eyebrow">How it works</p>
-          <h2 id="workflow-title">From plate to journal.</h2>
-          <ol class="steps">
-            <li><h3>Start with what you have</h3><p>Take a photo, say what you ate, or type it in.</p></li>
-            <li><h3>Fill in the details</h3><p>Chow Chow can ask about an ingredient or portion when it’s unclear.</p></li>
-            <li><h3>Make it yours</h3><p>Review the food and portions, then confirm the entry.</p></li>
-          </ol>
-        </div>
-
-        <div class="demo">
-          <div class="demo-head">
-            <div class="demo-brand"><img src="assets/chow-chow-mark.svg?v=992ba35fd5" alt="" width="35" height="35"><strong>Lunch with Chow Chow</strong></div>
-            <span class="demo-label">Interactive example</span>
-          </div>
-          <fieldset>
-            <legend>How would you start?</legend>
-            <div class="modes">
-              <label><input type="radio" name="mode" value="photo" checked><span><svg class="icon" aria-hidden="true"><use href="#photo"/></svg> Photo</span></label>
-              <label><input type="radio" name="mode" value="voice"><span><svg class="icon" aria-hidden="true"><use href="#mic"/></svg> Voice</span></label>
-              <label><input type="radio" name="mode" value="text"><span><svg class="icon" aria-hidden="true"><use href="#text"/></svg> Text</span></label>
-            </div>
-          </fieldset>
-          <div class="conversation">
-            <div class="message" id="starter"><img src="assets/at-the-table.jpg" alt="Example lunch photo" width="48" height="48"><span>Can you log this lunch?</span></div>
-            <p class="reply" id="reply">I see chickpeas, squash, greens and rice. How much of the rice did you eat?</p>
-            <div class="portion" id="portion">
-              <button type="button" data-answer="Half">Half</button>
-              <button type="button" data-answer="All">All</button>
-            </div>
-            <div class="draft" id="draft" hidden>
-              <div><strong>Lunch</strong><p id="summary"></p></div>
-              <button type="button" class="save" id="confirm">Confirm example</button>
-            </div>
-            <p id="demo-status" class="demo-status" aria-live="polite"></p>
-            <button class="reset" id="reset" type="button" hidden>Start over</button>
-          </div>
-          <noscript><p class="noscript">Enable JavaScript to try the example.</p></noscript>
-        </div>
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <h1 id="headline">A food journal<br>you can <em>talk to.</em></h1>
+        <p class="intro">Take a photo or say what you ate. Review the foods and portions, then save the meal to your journal.</p>
+        <a class="primary" href="#how">Try a lunch entry <span aria-hidden="true">↓</span></a>
+        <p class="platforms">Web and iPhone · Optional Meta glasses</p>
       </div>
+      <figure class="hero-photo">
+        <img src="assets/at-the-table.jpg" alt="Rice, chickpeas, roasted squash and greens beside a pair of glasses" width="896" height="1120" fetchpriority="high">
+        <figcaption>“Log lunch. I only ate half the rice.”</figcaption>
+      </figure>
     </section>
 
-    <section class="meal-examples shell" id="meal-examples" aria-labelledby="meal-examples-title">
-      <h2 id="meal-examples-title">Two meal conversations</h2>
-      <p class="sample-intro">Excerpts from the live app using simulated plate photos and diner messages. Portion sizes are estimates.</p>
-
-      <div class="sample-grid">
-        <article class="sample-card" aria-labelledby="one-photo-title">
-          <figure class="sample-photo">
-            <img src="assets/meal-examples/one-photo.jpg" alt="A plate with broccoli, blueberries, salmon, sweet potato and chickpeas" width="720" height="358" loading="lazy">
-          </figure>
-          <div class="sample-copy">
-            <h3 id="one-photo-title">One photo, finished plate</h3>
-            <div class="sample-exchange">
+    <section class="examples" id="meal-examples" aria-labelledby="examples-title">
+      <h2 id="examples-title">Chow Chow in practice</h2>
+      <div class="examples-grid">
+        <article>
+          <img class="cover" src="assets/meal-examples/one-photo.jpg" alt="Salmon, sweet potato, chickpeas, broccoli and blueberries on a plate" width="720" height="358" loading="lazy">
+          <h3>Log a plate from one photo</h3>
+          <p>Tell Chow Chow the pink cubes are salmon and the orange ones are sweet potato. Confirm what you ate before saving the entry.</p>
+          <details>
+            <summary>Read the exchange</summary>
+            <div class="detail-body">
+              <p class="meta">From the app, using a simulated meal.</p>
               <blockquote><strong>Chow Chow</strong><p>What are the pink cubes, the orange cubes and the small round beige pieces on the plate?</p></blockquote>
-              <blockquote><strong>Diner</strong><p>The pink cubes are salmon, the orange ones are sweet potato, and the little round ones are chickpeas.</p></blockquote>
+              <blockquote class="message"><strong>Diner</strong><p>The pink cubes are salmon, the orange ones are sweet potato, and the little round ones are chickpeas.</p></blockquote>
+              <p>The diner confirmed finishing the plate and saved all five foods.</p>
             </div>
-            <p class="sample-result"><strong>Saved in Journal</strong> Salmon, sweet potato, chickpeas, broccoli and blueberries. The diner confirmed finishing the plate and reviewed the estimates before saving.</p>
-          </div>
+          </details>
         </article>
 
-        <article class="sample-card" aria-labelledby="leftovers-title">
-          <div class="sample-photo-pair">
-            <figure>
-              <img src="assets/meal-examples/before.jpg" alt="Rice, half an egg, banana, carrots and yogurt before the meal" width="720" height="358" loading="lazy">
-              <figcaption>Before</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/meal-examples/leftovers.jpg" alt="The same plate afterward, with less rice, banana and carrot and the egg and yogurt still on the plate" width="720" height="358" loading="lazy">
-              <figcaption>After</figcaption>
-            </figure>
+        <article>
+          <div class="photo-pair">
+            <figure><img src="assets/meal-examples/before.jpg" alt="Rice, egg, banana, carrots and yogurt before lunch" width="720" height="358" loading="lazy"><figcaption>Before</figcaption></figure>
+            <figure><img src="assets/meal-examples/leftovers.jpg" alt="The same plate with some rice, banana and carrots eaten" width="720" height="358" loading="lazy"><figcaption>After</figcaption></figure>
           </div>
-          <div class="sample-copy">
-            <h3 id="leftovers-title">Before and after eating</h3>
-            <div class="sample-exchange">
-              <blockquote><strong>Chow Chow</strong><p>Did you eat everything missing between the photos, or was any of it shared or discarded?</p></blockquote>
-              <blockquote><strong>Diner</strong><p>I ate everything that’s missing. Nothing was shared or thrown away.</p></blockquote>
-            </div>
-            <p class="sample-result"><strong>Updated the same Journal entry</strong> Rice was estimated at 120 g served, 60 g left and 60 g eaten. The half egg stayed at 0 g eaten.</p>
-            <details class="sample-recording">
-              <summary>Watch the 25-second Journal update</summary>
-              <p id="leftovers-recording-description">This silent recording, updated with the Chow Chow branding, shows the leftovers photo, the follow-up and the saved Journal entry.</p>
-              <video controls playsinline preload="none" width="480" height="872" poster="assets/meal-examples/leftovers-journal-poster.jpg" aria-label="Leftovers and the saved meal" aria-describedby="leftovers-recording-description">
+          <h3>Account for leftovers</h3>
+          <p>A second photo updates the same meal. Here, about half the rice was eaten and the egg stayed on the plate.</p>
+          <details>
+            <summary>Watch the journal update</summary>
+            <div class="detail-body">
+              <p class="meta" id="leftovers-result">25 seconds · Silent recording of a simulated meal. Of an estimated 120 g of rice served, 60 g was left and 60 g was logged.</p>
+              <video controls playsinline preload="none" width="480" height="872" poster="assets/meal-examples/leftovers-journal-poster.jpg" aria-label="Leftovers and the saved meal" aria-describedby="leftovers-result">
                 <source src="assets/meal-examples/leftovers-journal.mp4" type="video/mp4">
                 <a href="assets/meal-examples/leftovers-journal.mp4">Download the recording</a>
               </video>
-            </details>
-          </div>
+            </div>
+          </details>
         </article>
-      </div>
-    </section>
 
-    <section class="video-review" id="video-analysis" aria-labelledby="video-analysis-title">
-      <div class="shell">
-        <p class="eyebrow">Cooking video analysis</p>
-        <h2 id="video-analysis-title">Gluten cross-contact on video</h2>
-        <p class="sample-intro">A separate cooking-video review prototype that flags possible transfer routes and shows the moments to check.</p>
-        <div class="video-review-grid">
-          <figure class="cross-contact-clip">
+        <article id="video-analysis">
+          <figure class="clip">
             <video id="cross-contact-video" controls playsinline preload="none" width="800" height="450" poster="assets/cross-contact/shared-jelly-knife-poster.jpg" aria-label="A knife touches bread and returns to a jelly jar" aria-describedby="cross-contact-credit">
               <source src="assets/cross-contact/shared-jelly-knife.mp4" type="video/mp4">
               <a href="https://www.youtube.com/watch?v=8wCyLwqQnjM&amp;t=54s">Watch the original on YouTube</a>
             </video>
-            <figcaption id="cross-contact-credit">
-              <a href="https://www.youtube.com/watch?v=8wCyLwqQnjM&amp;t=54s">Grilled Peanut Butter and Jelly Sandwich Recipe | A Delicious Twist on a Classic Favorite</a>
-              by <a href="https://www.youtube.com/@easyrecipe120">Easy recipes</a>.
-              Source 0:54–1:04, excerpted, muted and re-encoded under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
-            </figcaption>
           </figure>
-
-          <div class="cross-contact-card">
-            <p class="eyebrow">Needs confirmation</p>
-            <h3>The same knife goes back into the jar</h3>
-            <ol class="video-cues" aria-label="Cross-contact evidence in the excerpt">
-              <li><a href="assets/cross-contact/shared-jelly-knife.mp4#t=2.10" data-video-time="2.10"><time datetime="PT2.10S">0:02.10</time><span>Knife touches the bread</span></a></li>
-              <li><a href="assets/cross-contact/shared-jelly-knife.mp4#t=3.67" data-video-time="3.67"><time datetime="PT3.67S">0:03.67</time><span>Same knife goes into the jelly jar</span></a></li>
-            </ol>
-            <p>If the bread contained gluten, the knife could transfer residue into the remaining jelly. The bread package is off camera, and the gluten content of the jelly is unverified.</p>
-            <p class="cross-contact-reference"><a href="https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition">About gluten cross-contact (NIDDK)</a></p>
-          </div>
-        </div>
+          <h3>Spot possible cross-contact</h3>
+          <p>A cooking-video prototype flags the moment a knife goes from bread back into a jelly jar.</p>
+          <details>
+            <summary>See flagged moments</summary>
+            <div class="detail-body">
+              <ol class="video-cues" aria-label="Cross-contact evidence in the excerpt">
+                <li><a href="assets/cross-contact/shared-jelly-knife.mp4#t=2.10" data-video-time="2.10"><time datetime="PT2.10S">0:02.10</time><span>Knife touches the bread</span></a></li>
+                <li><a href="assets/cross-contact/shared-jelly-knife.mp4#t=3.67" data-video-time="3.67"><time datetime="PT3.67S">0:03.67</time><span>Same knife goes into the jelly jar</span></a></li>
+              </ol>
+              <p>The bread package is off camera. Whether the knife carried gluten into the jar needs confirmation.</p>
+              <p class="meta"><a href="https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition">About gluten cross-contact</a></p>
+            </div>
+          </details>
+          <p class="credit" id="cross-contact-credit">Clip and still from <a href="https://www.youtube.com/watch?v=8wCyLwqQnjM&amp;t=54s">Easy recipes</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Excerpted, muted and re-encoded.</p>
+        </article>
       </div>
     </section>
 
-    <section class="source" id="source" aria-labelledby="source-title">
-      <div class="shell source-grid">
-        <div>
-          <p class="eyebrow">Open source</p>
-          <h2 id="source-title">Build on Chow Chow.</h2>
-          <p>Explore the journal, web app, and iPhone companion. Run your own instance or help make the next meal easier to log.</p>
-          <div class="actions">
-            <a class="button solid" href="https://github.com/chowchowlabs/chow-chow"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> Browse GitHub</a>
-            <a class="plain" href="https://github.com/chowchowlabs/chow-chow#run-locally">Self-hosting guide</a>
+    <section class="lunch" id="how" aria-labelledby="demo-title">
+      <div>
+        <h2 id="demo-title">Try a lunch entry</h2>
+        <p class="intro">Choose how to log lunch, then tell Chow Chow how much rice you ate.</p>
+      </div>
+      <div class="demo">
+        <fieldset>
+          <legend>Start your example with</legend>
+          <div class="modes">
+            <label><input type="radio" name="mode" value="photo" checked><span><svg class="icon" aria-hidden="true"><use href="#photo"/></svg> Photo</span></label>
+            <label><input type="radio" name="mode" value="voice"><span><svg class="icon" aria-hidden="true"><use href="#mic"/></svg> Voice</span></label>
+            <label><input type="radio" name="mode" value="text"><span><svg class="icon" aria-hidden="true"><use href="#text"/></svg> Text</span></label>
           </div>
+        </fieldset>
+        <div class="conversation">
+          <div class="message" id="starter"><img src="assets/at-the-table.jpg" alt="Example lunch photo" width="48" height="48"><span>Can you log this lunch?</span></div>
+          <p class="reply" id="reply">I see chickpeas, squash, greens and rice. How much of the rice did you eat?</p>
+          <div class="portion" id="portion">
+            <button type="button" data-answer="Half">Half</button>
+            <button type="button" data-answer="All">All</button>
+          </div>
+          <div class="draft" id="draft" hidden>
+            <div><strong>Lunch</strong><p id="summary"></p></div>
+            <button type="button" class="save" id="confirm">Confirm example</button>
+          </div>
+          <p id="demo-status" class="demo-status" aria-live="polite"></p>
+          <button class="reset" id="reset" type="button" hidden>Start over</button>
         </div>
-        <div class="logo-card">
-          <img src="assets/chow-chow-logo.svg?v=cef4a93d5b" alt="Chow Chow smiling chayote squash and wordmark" width="420" height="80" loading="lazy">
-          <a class="plain" href="assets/chow-chow-logo.svg?v=cef4a93d5b" download>Download logo SVG</a>
-        </div>
+        <noscript><p class="noscript">Enable JavaScript to try the example.</p></noscript>
       </div>
     </section>
   </main>
-  <footer class="shell footer">
-    <a class="brand" href="./"><img src="assets/chow-chow-mark.svg?v=992ba35fd5" alt="" width="29" height="29"><span>Chow Chow</span></a>
-    <p class="footer-note">Experimental software. Use at your own risk.</p>
-    <a href="https://github.com/chowchowlabs/chow-chow/blob/main/LICENSE">Apache 2.0 license</a>
+
+  <footer class="shell footer" id="source">
+    <div><p>Chow Chow · Open-source food journal</p><p>Experimental software. Use at your own risk.</p></div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/chowchowlabs/chow-chow#run-locally">Self-hosting guide</a>
+      <a href="assets/chow-chow-logo.svg?v=cef4a93d5b" download>Download logo</a>
+      <a href="https://github.com/chowchowlabs/chow-chow/blob/main/LICENSE">Apache 2.0</a>
+    </nav>
   </footer>
 </body>
 </html>
