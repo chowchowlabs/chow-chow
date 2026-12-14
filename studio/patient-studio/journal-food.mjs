@@ -3,6 +3,7 @@ import {factors} from "../web/inflammation/catalog.mjs";
 import {ingredientAmount, findIngredient} from "../web/inflammation/recipe-model.mjs";
 import {nutrientComponent, nutrientPer100g} from "../web/inflammation/recipe-nutrients.mjs";
 import {catalogRequest} from "./library/database-client.mjs";
+import {productServing, servingsEaten} from "./product-serving.mjs";
 import {hosted} from "./persistence.mjs";
 
 const finite = Number.isFinite;
@@ -75,36 +76,52 @@ export async function searchJournalFoods(query,entry) {
   return results;
 }
 export async function journalFoodFacts(f,entry,{preview=false}={}) {
-  const ref=f.reference, local=ref?.kind==="ref" && localReference(ref.id);
+  const ref=f.reference, label=productServing(ref), local=ref?.kind==="ref" && localReference(ref.id);
+  const reported=f.amount || f.reportedAmount;
+  const servings=label ? servingsEaten(reported,label) : null;
   let record=local || {}, grams=portionWeight(f,local?.code), saved=preview ? null : f.itemNutrition;
   if (!saved && !preview && journalFoods(entry).length===1) saved=entry.nutritionSnapshot;
   const labels=Object.fromEntries(Object.entries(saved?.labels || {}).map(([id,[name,unit]])=>[id,{name,unit}]));
   if (ref && hosted && !local) {
     if (ref.kind==="usda" && entry.intakeProfileId) {
       const row=await jsonRequest("/api/profiles/"+encodeURIComponent(entry.intakeProfileId)+"/usda/foods/"+encodeURIComponent(ref.id)+
-        (preview ? "?amount="+encodeURIComponent(f.amount || "") : ""));
-      if (preview) grams=row.portion_grams==null ? null : Number(row.portion_grams);
+        ((preview || !finite(grams)) && reported ? "?amount="+encodeURIComponent(reported) : ""));
+      if (preview || !finite(grams)) grams=row.portion_grams==null ? null : Number(row.portion_grams);
       const measurements=row.nutrients.map(n=>({id:n.id,amount:n.amount==null?null:Number(n.amount),unit:n.unit_name,name:n.name}));
       const score=await catalogRequest("food/fdc/"+encodeURIComponent(ref.id)).catch(()=>null);
       record={name:row.description,measurements,nutrients:Object.fromEntries(measurements.map(n=>[n.id,n.amount])),
         raw:score?.raw,percentile:score?.percentile};
     } else {
-      record=await catalogRequest("food/"+encodeURIComponent(ref.kind)+"/"+encodeURIComponent(ref.id));
+      try {
+        record=await catalogRequest("food/"+encodeURIComponent(ref.kind)+"/"+encodeURIComponent(ref.id));
+      } catch (error) {
+        if (!label) throw error;
+      }
     }
   }
-  if (ref && hosted && !finite(grams) && ref.kind!=="usda" && f.amount) {
+  if (ref && hosted && !finite(grams) && servings==null && ref.kind!=="usda" && f.amount && record.name) {
     const result=await catalogRequest("confirmed-log",{foods:[{reference:ref,amount:f.amount}]});
     grams=result.items[0].grams;
   }
   const per100=record.nutrients || {}, units={...labels,...saved?.units};
   for (const n of record.measurements || []) units[n.id]={name:n.name,unit:n.unit};
   const values={};
-  if (finite(grams)) for (const [k,v] of Object.entries(per100)) if (finite(v)) values[k]=v*grams/100;
+  for (const [id,v] of Object.entries(per100)) {
+    if (!finite(v)) continue;
+    if (finite(grams)) values[id]=v*grams/100;
+    else if (v===0 && /^\d/.test(reported || "")) values[id]=0;
+  }
+  if (finite(servings)) {
+    for (const [id,v] of Object.entries(label.nutrients)) values[id]=v*servings;
+  }
   Object.assign(values,saved?.nutrients);
   if (!preview && !ref && f.foodDbNutrition?.portion && f.foodDbNutrition.portion===f.reportedAmount) {
     for (const n of f.foodDbNutrition.nutrients || []) if (finite(n.amount)) {values[n.id]=n.amount;units[n.id]={name:n.name,unit:n.unit};}
   }
-  return {record,values,per100,units,grams,index:record.percentile ?? saved?.index ?? null,raw:record.raw};
+  const exactIndex=record.percentile ?? saved?.index;
+  const estimate=label && !finite(exactIndex) ? localReference(label.compositionCode) : null;
+  return {record,values,per100,units,grams,index:exactIndex ?? estimate?.percentile ?? null,
+    raw:record.raw,estimate,servingLabel:finite(servings) ? label : null};
 }
 export async function replacementRecord(entry,index,ref) {
   const items=journalFoods(entry).map((f,i)=>i===index ? {...f,reference:ref,itemNutrition:undefined,foodDbNutrition:undefined,options:[ref],known:true,declinedReference:false} : {...f});

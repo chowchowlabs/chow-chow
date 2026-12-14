@@ -9,7 +9,7 @@ const value=(n,u)=>finite(n)?fmt(n)+" "+u:"—";
 function metrics(facts) {
   return '<span class="jf-metrics">'+macros.map(([id,name,unit])=>'<span><b>'+value(facts?.values[id],unit)+'</b><small>'+name+'</small></span>').join("")+'</span>';
 }
-const score=facts=>finite(facts?.index)?fmt(facts.index,1)+" / 100":"Pending";
+const score=facts=>finite(facts?.index)?(facts.estimate?"Est. ":"")+fmt(facts.index,1)+" / 100":"Pending";
 export function journalCards(entry,{esc,btn,icon}) {
   return '<div class="jf-cards">'+journalFoods(entry).map((f,i)=>{
     const data={id:entry.id,i};
@@ -34,10 +34,15 @@ function explorer(f,facts,button,esc,view) {
   dialog.className="nutrient-map";
   dialog.setAttribute("aria-labelledby","nutrient-map-heading");
   button.closest("dialog").append(dialog);
+  // Open the reference chart on its stated basis, independent of the logged can.
+  const model=view==="methods" ? facts.estimate : null;
+  const referenceBasis=!finite(facts.grams) && Object.values(facts.per100).some(finite);
+  if (!model && referenceBasis) facts={...facts,grams:100,values:facts.per100};
+  if (model) facts={...facts,grams:100,record:model,values:model.nutrients,units:{},raw:model.raw};
   const ids=new Set([...factors.map(([id])=>id),1092,...Object.keys(facts.values).map(Number)]);
   const components=[...ids].map(id=>({id,...nutrientName(id),...facts.units[id]}));
-  const title=f.name+" · "+amount(f);
-  const ingredient={name:f.reference?.name || f.name};
+  const title=model ? model.name+" · reference estimate per 100 g" : f.name+" · "+(referenceBasis?"per 100 g":amount(f));
+  const ingredient={name:model?.name || f.reference?.name || f.name};
   const grams=facts.grams;
   const raw=finite(facts.raw) && finite(grams) ? facts.raw*grams/100 : null;
   const part={food:{...facts.record,name:ingredient.name},low:grams,high:grams,range:[raw,raw]};
@@ -85,13 +90,16 @@ export async function bindFoodFacts(root,kind,f,entry,{load,esc,chat}) {
     if (!target.isConnected) return;
     const chart='<button class="link-btn" data-jf-chart>'+ (kind==="food-index"?"Explore charts and methods":"Explore nutrient chart")+'</button>';
     const source='<p class="sub">'+esc(f.reference ? f.reference.name+" · "+f.reference.id : "No confirmed match")+'</p>';
+    const label=facts.servingLabel;
+    const servingSource=label ? '<p class="sub">Serving label · <a href="'+esc(label.url)+'" target="_blank" rel="noopener">'+esc(label.label)+'</a></p>' : "";
+    const indexSource=facts.estimate ? '<p class="sub">Estimated from '+esc(facts.estimate.name)+' · FNDDS '+esc(facts.estimate.code)+'</p>' : "";
     if (kind==="food-index") {
       target.innerHTML='<section class="jf-card"><strong class="stat">'+score(facts)+'</strong><p>Composition percentile per 100 g</p>'+
         (finite(facts.index)?'<meter min="0" max="100" value="'+facts.index+'" aria-label="Composition percentile"></meter>':'<p class="sub">A scored composition reference is needed.</p>')+
-        chart+'</section><details class="jf-card"><summary>Calculation and source</summary>'+source+
-        (finite(facts.raw)?'<p>'+fmt(facts.raw,4)+' raw points per 100 g</p>':'')+'</details>';
+        indexSource+chart+'</section><details class="jf-card"><summary>Calculation and source</summary>'+source+
+        (finite(facts.raw ?? facts.estimate?.raw)?'<p>'+fmt(facts.raw ?? facts.estimate.raw,4)+' raw points per 100 g</p>':'')+'</details>';
     } else {
-      target.innerHTML='<section class="jf-card">'+metrics(facts)+source+chart+'</section><details class="jf-card"><summary>All available nutrients</summary><label class="field">Show amounts<select data-jf-basis><option value="values">For the amount eaten</option><option value="per100">Per 100 g</option></select></label><dl class="jf-nutrients"></dl></details>';
+      target.innerHTML='<section class="jf-card">'+metrics(facts)+servingSource+source+chart+'</section><details class="jf-card"><summary>All available nutrients</summary><label class="field">Show amounts<select data-jf-basis><option value="values">For the amount eaten</option><option value="per100">Per 100 g</option></select></label><dl class="jf-nutrients"></dl></details>';
       const select=target.querySelector("select");
       function draw() {
         const rows=Object.entries(facts[select.value]).filter(([,n])=>finite(n)).map(([id,n])=>{
@@ -134,7 +142,7 @@ export function bindFoodSearch(root,f,entry,{esc,save}) {
           try {
             const facts=await journalFoodFacts({...f,reference:choice,itemNutrition:undefined,foodDbNutrition:undefined},entry,{preview:true});
             if (!preview.isConnected)return;
-            preview.innerHTML=(!finite(facts.grams)?'<p class="sub">Portion weight unavailable for this match.</p>':'')+metrics(facts)+'<p>Inflammation index · '+score(facts)+'</p>';
+            preview.innerHTML=(!finite(facts.grams)&&!facts.servingLabel?'<p class="sub">Portion weight unavailable for this match.</p>':'')+metrics(facts)+'<p>Inflammation index · '+score(facts)+'</p>';
             apply.disabled=false;
           } catch {preview.textContent="Preview unavailable. Search again to retry.";return;}
           apply.onclick=async()=>{
