@@ -83,6 +83,22 @@ for (const engine of [webkit, chromium]) {
     assert.equal(await sheet.locator(".jf-card[data-jf-card]").count(),2);
     assert.equal(await sheet.locator(".jf-logs").getAttribute("open"),null);
     const soda=sheet.locator('[data-jf-card="1"]');
+    const title=sheet.locator("#modal-title");
+    await title.focus();
+    assert.equal(await title.evaluate(el=>getComputedStyle(el).outlineStyle),"none");
+    const foodNames=sheet.locator(".jf-head strong");
+    await soda.locator(".jf-head").hover();
+    assert.ok(await soda.locator(".jf-head").evaluate(el=>el.matches(":hover")));
+    for (const appearance of ["light","dark"]) {
+      await page.emulateMedia({colorScheme:appearance,reducedMotion:"reduce"});
+      await sheet.evaluate(el=>Promise.all(el.getAnimations({subtree:true}).map(a=>a.finished.catch(()=>{}))));
+      const colors=await foodNames.evaluateAll(names=>names.map(el=>getComputedStyle(el).color));
+      assert.equal(colors[1],colors[0]);
+    }
+    await title.focus();
+    await page.keyboard.press("Tab");
+    assert.ok(await sheet.locator("button:focus-visible,summary:focus-visible").evaluateAll(controls=>
+      controls.some(el=>getComputedStyle(el).outlineStyle!=="none")));
     await soda.getByRole("button",{name:/Inflammation index/}).click();
     await sheet.getByRole("button",{name:"Explore charts and methods"}).click();
     assert.equal(await sheet.locator("[data-recipe-method] option").count(),10);

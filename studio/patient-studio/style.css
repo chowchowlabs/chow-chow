@@ -2783,12 +2783,18 @@ html:has(#journal-drawer[open]) { overflow: hidden; }
 #chow-chow-recipe-workspace .ap-turn .reply-toolbar button,
 .composer-note .reply-toolbar button { margin-inline: 0; }
 
+/* The sheet focuses its heading for announcements when opening or navigating back. */
+#sheet #modal-title:focus { outline:none }
 .jf-cards { display:grid;gap:.7rem }
 .jf-card { display:block;border:0;border-radius:1.3rem;background:var(--panel);padding:1rem;margin:.5rem 0 }
 .jf-cards .jf-card { margin:0 }
 .jf-card h3,.jf-card p { margin:.35rem 0 }
 .jf-head,.jf-index,.jf-row { border:0;color:var(--ink);background:transparent;text-align:start;width:100%;min-height:44px;padding:.35rem 0;font:inherit }
 .jf-head,.jf-index,.jf-line { display:flex;align-items:center;justify-content:space-between;gap:.6rem }
+.jf-card :is(.jf-head,.jf-row,.jf-index):hover { color:var(--ink) }
+@media (hover:hover) and (pointer:fine) {
+  .jf-card :is(.jf-head,.jf-row,.jf-index):hover { background:var(--wash);border-radius:.7rem }
+}
 .jf-name strong,.jf-name small,.jf-option small { display:block }
 .jf-name strong { overflow-wrap:anywhere;font-size:1.1rem }
 .jf-name small,.jf-metrics small,.jf-option small { color:var(--dim) }
