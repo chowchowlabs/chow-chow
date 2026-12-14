@@ -266,6 +266,8 @@ export function nextStep(f, report, entries = [], drafts = []) {
           draft: { recipe: name, rows, kitchen, insightKey: option.key },
         };
   }
+  if (["symptom-pattern", "comfortable-meal"].includes(f.kind))
+    return {action:"check-in-trend", key:f.key, label:"View check-in trend"};
   if (f.kind === "goal" && v?.average < v?.target) {
     const goal = entries.find(
       (e) => e.type === "Goal" && e.id === f.evidenceIds[0],

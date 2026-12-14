@@ -18,6 +18,13 @@
   --danger: light-dark(#942c30, #ffb2af);
   --control-radius: 3px;
   --surface-radius: 6px;
+  /* Reading hierarchy, in rem so the user's default text size is respected. */
+  --text-title: 1.75rem;
+  --text-section: 1.25rem;
+  --text-entry: 1.0625rem;
+  --text-body: 1rem;
+  --text-control: .9375rem;
+  --text-meta: .875rem;
   --heading: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
   --sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
 }

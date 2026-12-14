@@ -14,3 +14,9 @@ The [Home and daily Journal reference](docs/design/mobile-meal-journal.png) show
 The [mobile journal reference](docs/design/mobile-journal.png) shows the drawer, meal review and meal tiles with sample data.
 
 The [reply-in-progress reference](docs/design/mobile-composer.png) shows the floating composer, stop control and bottom tabs. The [reply actions reference](docs/design/reply-actions.png) shows the two rating buttons and the open reporting menu.
+
+## Journal and Insights typography
+
+Use the shared type roles in `studio/patient-studio/theme.css` for both appearances. At the default 16 px root size, page titles use 28 px Barlow Semi Condensed at weight 600. Section and finding headings use the same family at 20 px, weight 600. Use Atkinson Hyperlegible Next for entry names (17 px, 550), body copy (16 px), controls (15 px), and dates, group labels, and metadata (14 px). Use the rem tokens in CSS so the hierarchy follows the reader’s text size. Home and Journal share the entry-name role. Apply the same page title and section hierarchy to both Insights views.
+
+The [Journal and Insights reference](docs/design/mobile-journal-insights.png) shows the implemented mobile screens with sample entries. Journal opens on the selected day. Keep dates and filters behind labeled controls and put secondary destinations in the mobile drawer. Insights has two views, For you and Trends. Link supported findings to their evidence period, and let the reader open the original journal day from a trend.

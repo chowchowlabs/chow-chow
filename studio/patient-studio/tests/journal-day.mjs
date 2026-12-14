@@ -6,6 +6,7 @@ import {localDay} from "../home-context.mjs";
 
 const today = localDay();
 const record = (id, time, title, extra = {}) => ({id, time, title, p:"mira", date:today, type:"Meal", ...extra});
+const yesterday = new Date(Date.parse(today) - 86400000).toISOString().slice(0,10);
 const journal = {
   profile:"mira", profiles:{mira:"Alex"}, notes:[], drafts:[], threads:[],
   entries:[
@@ -17,6 +18,8 @@ const journal = {
       {name:"Diet Coke",amount:"12 fl oz",reference:{kind:"usda",id:"346428",name:"Diet Coke Can, 12 fl oz"},
         itemNutrition:{nutrients:{},units:{}}}]}}),
     record("coffee", "08:10", "Coffee", {type:"Drink"}),
+    record("check", "15:40", "Mild bloating", {type:"Symptom"}),
+    record("prior-check", "09:10", "No bloating", {type:"Symptom", date:yesterday}),
     record("other", "23:59", "Other profile’s dinner", {p:"leo"})
   ]
 };
@@ -49,6 +52,10 @@ for (const engine of [webkit, chromium]) {
         return route.fulfill({body:await readFile(new URL("../../web/patient/studio/" + file, import.meta.url)),
           contentType:file.endsWith(".js") ? "text/javascript" : file.endsWith(".css") ? "text/css" : file.endsWith(".svg") ? "image/svg+xml" : "text/html"});
       }
+      if (path === "/api/insights") return route.fulfill({json:{report:{since:yesterday,through:today,findings:[{
+        key:"test-finding",kind:"comfortable-meal",title:"Test finding",summary:"Linked check-ins",
+        visual:{meal:"Soup",comfortable:1,rated:2,missing:0},evidenceIds:["prior-check","check"]
+      }],highlights:["test-finding"]}}});
       if (path === "/api/journal" && route.request().method() === "PUT") {
         state = route.request().postDataJSON().state;
         revision++;
@@ -81,7 +88,8 @@ for (const engine of [webkit, chromium]) {
     assert.equal(await list.last().locator("h3").textContent(), "Time not recorded");
     const soup = day.locator('[data-id="soup"]');
     assert.match(await soup.innerText(), /Lunch · 12:15 pm/);
-    assert.match(await soup.innerText(), /Lentil soup & Sourdough toast/);
+    assert.deepEqual(await soup.locator("strong").allTextContents(), ["Lentil soup","Sourdough toast"]);
+    assert.equal(await soup.locator("strong").first().evaluate(el=>getComputedStyle(el).font), fonts[0]);
     assert.doesNotMatch(await day.locator('[data-id="cake"]').innerText(), /lunch|snack/i);
     assert.equal(await day.locator('[data-id="other"]').count(),0);
     assert.match(await day.locator('[data-id="untimed"]').innerText(), /Berries/);
@@ -148,9 +156,45 @@ for (const engine of [webkit, chromium]) {
     await page.getByRole("button",{name:"Close dialog"}).click();
     await soup.click();
     await page.getByRole("button", {name:"Close dialog"}).click();
-    await day.getByText("Journal views", {exact:true}).click();
-    await day.getByRole("button", {name:"Trends"}).click();
+    const titleFont = await day.locator("h1").evaluate(el=>getComputedStyle(el).font);
+    assert.equal(await day.locator("h1").evaluate(el=>getComputedStyle(el).fontSize),"28px");
+    await day.getByRole("button",{name:"Filter entries"}).click();
+    await sheet.getByRole("button",{name:"Notes",exact:true}).click();
+    await day.getByText("No entries match this filter.").waitFor();
+    await day.getByRole("button",{name:"Show all entries"}).click();
+    await day.locator(".journal-date-link").click();
+    assert.equal(await sheet.locator(".date-week button").count(),7);
+    await sheet.locator(".date-week button").first().click();
+    const first = day.getByRole("button",{name:/Log first entry/});
+    const chosenDay = new URL(page.url()).hash.split("/").at(-1);
+    await first.click();
+    await sheet.getByRole("button",{name:"Symptom",exact:true}).click();
+    assert.equal(await sheet.locator('input[name="date"]').inputValue(),chosenDay);
+    await sheet.getByRole("button",{name:"Close dialog"}).click();
+    await nav.getByRole("button",{name:"Journal"}).click();
+    await day.locator('[data-id="check"]').click();
+    await sheet.getByRole("button",{name:"See bloating over time"}).click();
+    const trend = page.locator(".checkin-chart");
+    await trend.getByText("1 of 2 rated days included bloating.").waitFor();
+    assert.equal(await trend.locator(".trend-date").count(),7);
+    await page.locator('[data-a="trend-dates"]').click();
+    await sheet.getByRole("button",{name:"Month",exact:true}).click();
+    assert.ok(await trend.locator(".trend-date").count()>=28);
+    await nav.getByRole("button", {name:"Insights"}).click();
+    await page.getByRole("button", {name:"View check-in trend"}).waitFor();
+    assert.equal(await page.locator(".rv-period").evaluate(el=>getComputedStyle(el).fontSize),"14px");
+    await page.getByRole("button", {name:"View check-in trend"}).click();
+    await trend.waitFor();
+    assert.equal(await trend.locator(".trend-date").count(),2);
+    assert.equal(await nav.getByRole("button",{name:"Insights"}).getAttribute("aria-current"), "page");
+    assert.equal(await page.locator("#main h1").evaluate(el=>getComputedStyle(el).font),titleFont);
+    await trend.locator('[data-date="'+yesterday+'"]').click();
+    await page.getByRole("button",{name:"View day in Journal"}).click();
+    await day.locator('[data-id="prior-check"]').waitFor();
+    await nav.getByRole("button", {name:"Insights"}).click();
+    await page.getByRole("button", {name:"Trends",exact:true}).click();
     assert.match(page.url(), /#trends$/);
+    await page.getByRole("button",{name:"Bloating check-ins"}).waitFor();
     await page.goto(base + "?open=journal#journal");
     await day.waitFor();
     for (const width of [320,390,430]) {
