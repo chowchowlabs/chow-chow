@@ -93,10 +93,10 @@ export function mealSpecialist({
       thread.mealCaptureFailed = true;
       await remember();
       const source = image || plan.action === "inspect" ? "photo" : "description";
-      if (source === "photo" && !image) progress("Taking a meal photo…");
+      if (source === "photo" && !image) progress("Taking a meal photo…", "meal_detail");
       const photo = source === "photo" ? image || (await capture()) : null;
       check();
-      progress(source === "photo" ? "Looking at your meal photo…" : "Reading your meal description…");
+      progress(source === "photo" ? "Looking at your meal photo…" : "Reading your meal description…", "meal_detail");
       const analysis = await request(
         "/api/live/analyze",
         { profile: thread.p, plate: words, source, photo, stream: true },
@@ -120,7 +120,7 @@ export function mealSpecialist({
         /\bI (?:only |just )?(?:ate|had|drank|finished|consumed)\b/i.test(words) &&
         /\b(?:\d+|half|third|quarter|some|none|all|grams?|ounces?|cups?|percent)\b/i.test(words)
       ) {
-        progress("Checking your portions…");
+        progress("Checking your portions…", "meal_detail");
         const portions = await request(
           "/api/live/meal",
           { profile: thread.p, words, foods: draft.foods.map((f) => f.name), extractIntake: true },
@@ -133,7 +133,7 @@ export function mealSpecialist({
       }
     }
     if (edits.length) {
-      progress("Updating your portions…");
+      progress("Updating your portions…", "meal_detail");
       for (const edit of edits) {
         draft.foods[edit.index].consumed = {
           quantity: edit.quantity,
@@ -184,7 +184,7 @@ export function mealSpecialist({
         .map((f) => f.name)
         .join(" and ")
         .slice(0, 160);
-      progress("Saving your meal…");
+      progress("Saving your meal…", "save_meal");
       await journal.save(draft.id, scope, draft.stamp, draft.photo, {
         title,
         reportedFoods: foods,

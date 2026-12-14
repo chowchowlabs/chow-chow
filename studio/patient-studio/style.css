@@ -2500,11 +2500,20 @@ h1, h2, .logotype, .home-heading h1, .home-copy h2,
 .answer-markdown blockquote { border-inline-start:2px solid var(--line); margin-inline:0; padding-inline-start:1em; }
 .question-text { white-space:pre-wrap; }
 .tool-activity:empty, .answer-markdown:empty, .reply-wait[hidden] { display:none; }
-.tool-steps { max-width:62ch; color:var(--dim); font-size:.9rem; }
-.tool-steps summary { width:fit-content; padding:.25rem 0; cursor:pointer; }
-.tool-steps ol { list-style:none; padding:0 0 0 .85rem; margin:.5rem 0 .2rem .25rem; border-inline-start:2px solid var(--line); }
-.tool-steps li + li { margin-top:.7rem; }
-.tool-steps li > div { display:flex; align-items:baseline; gap:.65rem; }
-.tool-steps li strong { color:var(--ink); }
-.tool-steps li p { margin:.15rem 0 0; overflow-wrap:anywhere; }
+.tool-steps { max-width:62ch; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:12px; font-size:.9rem; }
+.tool-steps summary, .tool-steps li { display:flex; align-items:baseline; gap:.65rem; }
+.tool-steps summary { align-items:center; padding:.7rem .9rem; min-height:44px; cursor:pointer; list-style:none; }
+.tool-steps summary::-webkit-details-marker { display:none; }
+.tool-steps summary::after { content:""; margin-inline-start:auto; width:.45rem; height:.45rem; border:solid var(--dim); border-width:0 1.5px 1.5px 0; transform:rotate(-45deg); }
+.tool-steps[open] summary::after { transform:rotate(45deg); }
+.tool-steps ol { list-style:none; margin:0; padding:0 .9rem .8rem; }
+.tool-steps li { position:relative; }
+.tool-steps li + li { padding-top:.6rem; }
+.tool-steps li:not(:last-child)::before { content:""; position:absolute; inset-inline-start:.5rem; top:.8rem; bottom:-.8rem; border-inline-start:1px solid var(--line); }
+.tool-steps small, .tool-steps p { color:var(--dim); }
+.tool-steps p { margin:.12rem 0 0; overflow-wrap:anywhere; }
+.step-marker { position:relative; flex:0 0 1rem; height:1rem; display:inline-grid; place-items:center; background:var(--wash); border-radius:50%; font-size:.7rem; }
+.step-marker.running { box-sizing:border-box; background:var(--panel); border:2px solid var(--action); border-right-color:transparent; animation:activity-spin 1s linear infinite; }
+@keyframes activity-spin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .step-marker.running { animation:none; } }
 .reply-wait { color:var(--dim); }

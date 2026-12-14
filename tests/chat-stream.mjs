@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {answerMarkup} from "../studio/patient-studio/chat-output.mjs";
+import {answerMarkup, toolStep, finishStep, stepsMarkup} from "../studio/patient-studio/chat-output.mjs";
 import {flashTurn,historyFor} from "../studio/patient-studio/gemini-session.mjs";
 
 test("saved chat text renders emphasis and a list, with raw HTML escaped", () => {
@@ -69,4 +69,15 @@ test("stopping a specialist prevents the next tool and the next Flash request",a
     }}),{name:"AbortError"});
   assert.deepEqual(calls,["analyze_meal"]);
   assert.equal(requests,1);
+});
+
+test("search results stay in the disclosure after the reply collapses", () => {
+  const step = toolStep({name:"search_journal", args:{query:"cake"}});
+  const escape = value => String(value).replaceAll("<","&lt;");
+  assert.match(stepsMarkup([step], escape, true), /<details[^>]* open>/);
+  finishStep(step, {entries:[{title:"<Cake>"}]});
+  const completed = stepsMarkup([step], escape);
+  assert.match(completed, /1 entry found · &lt;Cake>/);
+  assert.doesNotMatch(completed, /<details[^>]* open>|<Cake>/);
+  assert.equal(stepsMarkup([], escape, true), "");
 });

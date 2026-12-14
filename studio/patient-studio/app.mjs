@@ -233,7 +233,7 @@ function newReply(thread, q = "", media) {
 }
 function replyStatus(reply) {
   const {text, steps} = reply.turn;
-  if (steps.some(step => step.status === "Running")) return "";
+  if (steps.length) return "";
   return reply.progress || (text ? "" : "Preparing your reply…");
 }
 function paintReply(reply) {
@@ -252,12 +252,12 @@ function paintReply(reply) {
       body.dataset.length = String(text.length);
     }
     const slot = row.querySelector(".tool-activity");
-    const html = stepsMarkup(steps,esc);
+    const html = stepsMarkup(steps,esc,true);
     if (reply.stepHTML !== html) {
       const wasOpen = slot.firstElementChild?.open;
       const hadFocus = slot.contains(document.activeElement);
       slot.innerHTML = html;
-      if (wasOpen && slot.firstElementChild) slot.firstElementChild.open = true;
+      if (wasOpen !== undefined && slot.firstElementChild) slot.firstElementChild.open = wasOpen;
       if (hadFocus) slot.querySelector("summary")?.focus({preventScroll:true});
       reply.stepHTML = html;
     }
@@ -289,10 +289,7 @@ function completeReply(reply, ids, notice = "") {
   persist();
   if (reply.live) void saveConflictedTranscripts();
   if (getThread() === thread && page === "chat") {
-    const open = $("#pending-reply details")?.open;
     render();
-    const details = $(".turn:last-child .tool-steps");
-    if (details && open) details.open = true;
   }
 }
 function confirmMealRemoval(entry, signal) {
@@ -334,11 +331,20 @@ async function showTool(reply, execute, call, valid, signal) {
   return result;
 }
 async function runMealWithStatus(reply, specialist, words, image) {
+  let step;
   try {
-    return await specialist.run(words, image, label => {
+    const result = await specialist.run(words, image, (label, tool) => {
+      if (step) step.status = "Done";
+      step = tool ? {tool, label:label.replace(/…$/, ""), status:"Running"} : null;
+      if (step) reply.turn.steps.push(step);
       reply.progress = label;
       paintReply(reply);
     });
+    if (step) step.status = "Done";
+    return result;
+  } catch (error) {
+    if (step) step.status = error.name === "AbortError" ? "Interrupted" : "Failed";
+    throw error;
   } finally {
     delete reply.progress;
     paintReply(reply);
@@ -356,7 +362,7 @@ async function startGemini() {
   const tools = journalTools({db,thread,confirmRemoval:confirmMealRemoval,journal:window.chowChowMealShortcut,storage:storageClient,
     writer:render,signal:controller.signal});
   const specialist = mealSpecialist({db,thread,journal:window.chowChowMealShortcut,storage:storageClient,
-    signal:controller.signal,capture:()=>geminiLive.capture(),otherTool:tools.execute,
+    signal:controller.signal,capture:()=>geminiLive.capture(),otherTool:call=>showTool(current(),tools.execute,call,()=>!controller.signal.aborted),
     async manageJournal(words) {
       let text="";
       await flashTurn({profile:thread.p,history:historyFor(thread),question:words,signal:controller.signal,
@@ -364,7 +370,7 @@ async function startGemini() {
           if (call.name==="search_journal" ||
               (call.name==="delete_meal" && /\b(remov\w*|delet\w*|erase)\b/i.test(words)) ||
               (call.name==="update_meal" && /\b(updat\w*|renam\w*|add|change|note|title|call)\b/i.test(words)))
-            return tools.execute(call);
+            return showTool(current(),tools.execute,call,()=>!controller.signal.aborted);
           return {error:"Ask the user which change they want."};
         },onText:delta=>{text+=delta;}});
       current().turn.ids.push(...tools.takeIds());
@@ -449,7 +455,7 @@ async function typeGemini() {
   const tools = journalTools({db,thread,confirmRemoval:confirmMealRemoval,journal:window.chowChowMealShortcut,storage:storageClient,writer:render,
     signal:controller.signal});
   const specialist = mealSpecialist({db,thread,journal:window.chowChowMealShortcut,storage:storageClient,
-    signal:controller.signal,capture:()=>{throw Error("Attach a meal photo or use Talk to Chow Chow.");},otherTool:tools.execute});
+    signal:controller.signal,capture:()=>{throw Error("Attach a meal photo or use Talk to Chow Chow.");},otherTool:call=>showTool(reply,tools.execute,call,()=>!controller.signal.aborted)});
   let specialistResult;
   const attachment = pendingMedia;
   pendingMedia=null;voiceText="";
@@ -1165,7 +1171,7 @@ function chatReply(r, i) {
   const author = `<span class="agent-mark">${chayoteMark}Chow Chow${r.answeredBy==="built-in" && !pendingTurns.has(r.turnId) ? " · Built-in reply" : ""}</span>`;
   if (activeReply?.turn === r) {
     const status = replyStatus(activeReply);
-    return author + '<div class="tool-activity">' + stepsMarkup(r.steps,esc) +
+    return author + '<div class="tool-activity">' + stepsMarkup(r.steps,esc,true) +
       '</div><div class="answer-markdown">' + answerMarkup(r.text) + '</div><small role="status" class="reply-wait"' +
       (status ? "" : " hidden") + '>' + esc(status) + '</small>';
   }
@@ -1199,7 +1205,7 @@ function chatReply(r, i) {
     const href = recipeHash(item.route) + "?section=chart" + (r.inflammationSearch.method && r.inflammationSearch.method !== "fii" ? "&method=" + encodeURIComponent(r.inflammationSearch.method) : "");
     return `<a class="soft" href="${esc(href)}" data-inflammation-link>Chart for ${esc(item.title)}</a>`;
   }).join("")}<a class="soft" href="${esc(inflammationHash(r.inflammationSearch))}" data-inflammation-link>View ${esc(r.inflammationSearch.type)} in Library</a></div>` : "";
-  return `${author}${stepsMarkup(r.steps,esc)}${passages || `<div class="answer-markdown">${answerMarkup(r.text)}</div>${citations || journal ? `<div>${citations} ${journal}</div>` : ""}`}${r.notice ? `<small role="status">${esc(r.notice)}</small>` : ""}${why || report ? `<div class="reply-actions">${why}${report}</div>` : ""}${r.catalogRecipe && /^[a-z0-9-]{1,180}$/.test(r.catalogRecipe.slug) ? `<a class="soft" href="/library/recipe/${encodeURIComponent(r.catalogRecipe.slug)}" data-catalog-recipe="${esc(r.catalogRecipe.slug)}">Open ${esc(r.catalogRecipe.title)}</a>` : ""}${inflammation}${mealCard}${retry}${visual(r, i)}${r.householdMemory ? `<details class="memory-used"><summary>Household memory shared</summary><p>${esc(r.householdMemory)}</p></details>` : ""}${r.sourceVersions?.some((v, j) => v !== JSON.stringify(getEntry(r.ids[j]))) ? btn("Source edited · Check again", "recheck", { i }, "soft") : ""}${actions ? `<div class="choices">${actions}</div>` : ""}`;
+  return `${author}${passages || `<div class="answer-markdown">${answerMarkup(r.text)}</div>${citations || journal ? `<div>${citations} ${journal}</div>` : ""}`}${stepsMarkup(r.steps,esc,false,r.ids.length > 0)}${r.notice ? `<small role="status">${esc(r.notice)}</small>` : ""}${why || report ? `<div class="reply-actions">${why}${report}</div>` : ""}${r.catalogRecipe && /^[a-z0-9-]{1,180}$/.test(r.catalogRecipe.slug) ? `<a class="soft" href="/library/recipe/${encodeURIComponent(r.catalogRecipe.slug)}" data-catalog-recipe="${esc(r.catalogRecipe.slug)}">Open ${esc(r.catalogRecipe.title)}</a>` : ""}${inflammation}${mealCard}${retry}${visual(r, i)}${r.householdMemory ? `<details class="memory-used"><summary>Household memory shared</summary><p>${esc(r.householdMemory)}</p></details>` : ""}${r.sourceVersions?.some((v, j) => v !== JSON.stringify(getEntry(r.ids[j]))) ? btn("Source edited · Check again", "recheck", { i }, "soft") : ""}${actions ? `<div class="choices">${actions}</div>` : ""}`;
 }
 function sentAttachment(media, index, extra) {
   if (!media) return "";
