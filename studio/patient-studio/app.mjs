@@ -2650,7 +2650,8 @@ function drawSheet() {
         const context=food.name+" · "+topic;
         const reference=food.reference?.name || "Unmatched";
         const info={item:Number(data.i),food:food.name,portion:food.amount,reference,grams:facts.grams,
-          index:facts.index,rawPer100g:facts.raw,nutrients:facts.values,units:facts.units};
+          index:facts.index,indexReference:facts.estimate?.name,estimatedIndex:!!facts.estimate,
+          servingLabel:facts.servingLabel?.label,rawPer100g:facts.raw ?? facts.estimate?.raw,nutrients:facts.values,units:facts.units};
         stageQuestion("Explain the "+topic.toLowerCase()+" for "+food.name+".","recipeQuestion",
           {entryId:foodEntry.id,date:foodEntry.date,foodDetail:info},context);
       }});

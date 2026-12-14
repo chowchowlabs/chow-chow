@@ -13,6 +13,9 @@ const journal = {
     record("soup", "12:15", "Soup with toast", {mealPeriod:"Lunch", reportedFoods:[{name:"Lentil soup"}, {name:"Sourdough toast"}]}),
     record("cake", "15:38", "Birthday cake with cream topping and Diet Coke", {foodLog:{foods:[
       {name:"Birthday cake with cream topping", amount:"100 g"}, {name:"Diet Coke", amount:"12 fl oz", grams:360, reference:{kind:"ref",id:92410320,name:"Soft drink, cola, diet"}}]}}),
+    record("branded-cola","09:15","Diet Coke", {intakeProfileId:"test-profile",foodLog:{foods:[
+      {name:"Diet Coke",amount:"12 fl oz",reference:{kind:"usda",id:"346428",name:"Diet Coke Can, 12 fl oz"},
+        itemNutrition:{nutrients:{},units:{}}}]}}),
     record("coffee", "08:10", "Coffee", {type:"Drink"}),
     record("other", "23:59", "Other profile’s dinner", {p:"leo"})
   ]
@@ -28,6 +31,12 @@ for (const engine of [webkit, chromium]) {
     let state = structuredClone(journal), revision = 1;
     await page.route("http://studio.test/**", async route => {
       const path = new URL(route.request().url()).pathname;
+      if (path==="/api/profiles/test-profile/usda/foods/346428") {
+        assert.equal(new URL(route.request().url()).searchParams.get("amount"),"12 fl oz");
+        return route.fulfill({json:{description:"Diet Coke Can, 12 fl oz",portion_grams:null,
+          nutrients:[{id:1003,name:"Protein",amount:"0.0",unit_name:"G"}]}});
+      }
+      if (path==="/api/library/food/fdc/346428") return route.fulfill({status:404,json:{error:"Food match no longer available."}});
       if (path==="/api/library/foods") return route.fulfill({json:{foods:[{code:92410350,name:"Soft drink, cola, decaffeinated, diet"}]}});
       if (path==="/api/library/confirmed-log") {
         const {foods}=route.request().postDataJSON();
@@ -122,6 +131,20 @@ for (const engine of [webkit, chromium]) {
     await day.locator('[data-id="cake"]').click();
     await soda.getByRole("button",{name:/Diet Coke/}).click();
     await sheet.getByText("Soft drink, cola, decaffeinated, diet",{exact:true}).waitFor();
+    await page.getByRole("button",{name:"Close dialog"}).click();
+    await day.locator('[data-id="branded-cola"]').click();
+    await sheet.getByText("Est. 77.7 / 100",{exact:true}).waitFor();
+    assert.deepEqual(await sheet.locator("[data-jf-macros] b").allTextContents(),["0 kcal","0 g","0 g","0 g"]);
+    await sheet.getByRole("button",{name:/Nutrition/}).click();
+    await sheet.getByRole("link",{name:/Coca-Cola/}).waitFor();
+    await sheet.getByText("All available nutrients").click();
+    assert.match(await sheet.locator(".jf-nutrients").innerText(),/Sodium\s+40 mg/i);
+    await sheet.getByRole("button",{name:"Back",exact:true}).click();
+    await sheet.getByRole("button",{name:/Inflammation index/}).click();
+    await sheet.getByText(/Estimated from Soft drink, cola, diet/).waitFor();
+    await sheet.getByRole("button",{name:"Explore charts and methods"}).click();
+    await sheet.locator("[data-graph-recipe]").filter({hasText:/reference estimate per 100 g/}).waitFor();
+    await sheet.getByRole("button",{name:"Close graph"}).click();
     await page.getByRole("button",{name:"Close dialog"}).click();
     await soup.click();
     await page.getByRole("button", {name:"Close dialog"}).click();
