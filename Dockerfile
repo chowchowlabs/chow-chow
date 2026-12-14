@@ -1,6 +1,6 @@
 FROM node:22-bookworm-slim AS studio
 WORKDIR /build/studio
-COPY website/assets/chow-chow-mark.svg /build/website/assets/chow-chow-mark.svg
+COPY website/assets/chow-chow-mark.svg website/assets/theme-tokens.css /build/website/assets/
 COPY studio/patient-studio/package*.json patient-studio/
 RUN npm ci --prefix patient-studio
 COPY studio .

@@ -952,7 +952,7 @@ input[type="file"] {
   --mobile-width: 480px;
 
   body {
-    font-size: 14px;
+    font-size: var(--text-body);
     max-width: var(--mobile-width);
     margin-inline: auto;
   }
@@ -1867,7 +1867,7 @@ h2 em {
 
 /* Timeline and metric drill-down */
 .health-page { max-width: 820px; margin: 0 auto; }
-.health-controls, .health-metric-options {
+.health-metric-options {
   display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem;
   padding: .65rem 0; border-bottom: 1px solid var(--line);
 }
@@ -1896,7 +1896,6 @@ h2 em {
 .metric-walking { --series: light-dark(#456747, #a0d79b); }
 .metric-nutrient { --series: light-dark(#865236, #f0b888); }
 .metric-sleep { --series: light-dark(#6653a2, #c7b6fb); }
-.health-controls #health-add { width: 7.5rem; min-height: 38px; padding: .35rem .55rem; color: var(--interactive); background: var(--panel); border: 1px solid var(--line); border-radius: var(--surface-radius); font: inherit; cursor: pointer; }
 .health-card[data-health-card] { position: relative; user-select: none; cursor: pointer; }
 .health-card[data-health-card] .health-card-head { padding-right: 2.25rem; touch-action: none; cursor: grab; }
 .health-card-tools summary { position: absolute; top: .3rem; right: .2rem; display: grid; place-items: center; width: 42px; height: 42px; list-style: none; cursor: grab; color: var(--dim); font-size: 1.35rem; touch-action: none; border-radius: var(--surface-radius); }
@@ -1914,7 +1913,7 @@ h2 em {
 .health-cards[data-hover] .health-drawing::after { content: ""; position: absolute; pointer-events: none; top: 0; height: 112px; left: var(--hover-time); border-left: 1px dashed var(--dim); }
 
 @media (pointer: coarse) {
-  .health-card-tools summary, .health-card-tools button, .health-controls button, .health-controls #health-add, .health-component select { min-height: 44px; }
+  .health-card-tools summary, .health-card-tools button, .health-component select { min-height: 44px; }
   .health-card-tools summary { width: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .health-cards.sorting .health-card { transition: none; } }
@@ -1960,7 +1959,6 @@ h2 em {
   background: var(--wash); color: var(--ink); font-size: .92rem;
 }
 :root[data-layout="mobile"] {
-  .health-controls button { padding-inline: .55rem; }
   .health-card-head { gap: .3rem; }
   .health-card-title { font-size: 1rem; }
 }
@@ -2688,7 +2686,7 @@ html:has(#journal-drawer[open]) { overflow: hidden; }
 
 .picker-meal-icon { display: none; }
 :root[data-layout="mobile"] {
-  --meal-card-radius: 1.35rem;
+  --meal-card-radius: var(--surface-radius);
   .entry-list:has(.meal-tile) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2787,7 +2785,6 @@ html:has(#journal-drawer[open]) { overflow: hidden; }
 
 #sheet .nutrient-map { --field:var(--field-edge);--muted:var(--dim);--accent:var(--action);--card:var(--panel);--soft:var(--wash);
   --nutrient-lower:light-dark(#397567,#88c4ae);--nutrient-higher:light-dark(#a35338,#f6ac8c);color:var(--ink);background:var(--paper) }
-#sheet .nutrient-map-head { display:flex;align-items:center;justify-content:space-between;gap:.5rem }
 
 /* Shared reading roles for the daily record and both Insights views. */
 :root[data-layout] .journal-surface h1 {
@@ -2816,12 +2813,9 @@ html:has(#journal-drawer[open]) { overflow: hidden; }
 .journal-empty { text-align:center; padding:2rem 1rem; }
 .journal-empty > .ico { color:var(--action); margin-bottom:.8rem; width:32px; height:32px; }
 .journal-empty p { max-width:27ch; margin:.5rem auto 1.1rem; color:var(--dim); }
-.insights-tabs { display:flex; background:var(--wash); border-radius:2rem; padding:3px; margin:1rem 0; }
-.insights-tabs button { flex:1; min-height:44px; text-align:center; border-radius:inherit; font:600 var(--text-control)/1.3 var(--sans); color:var(--dim); }
-.insights-tabs button[aria-pressed=true] { background:var(--panel); color:var(--ink); }
 .journal-surface .rv-card { border:0; border-radius:1.25rem; }
 .journal-surface :is(.rv-period,.rv-kind,.rv-updated,.rv-caption,.rv-legend > span,.health-ticks,.health-axis,.health-card-head p,.health-value small) { font-size:var(--text-meta); }
-.journal-surface :is(.rv-action,.rv-evidence,.health-controls button) { font-size:var(--text-control); }
+.journal-surface :is(.rv-action,.rv-evidence) { font-size:var(--text-control); }
 .checkin-link,.journal-destination { display:flex; align-items:center; gap:.65rem; min-height:44px; }
 .checkin-link { border-radius:1rem; background:var(--panel); width:100%; padding:.8rem 1rem; margin:.75rem 0; font:550 var(--text-entry)/1.35 var(--sans); }
 .checkin-link .ico:last-child { margin-left:auto; }

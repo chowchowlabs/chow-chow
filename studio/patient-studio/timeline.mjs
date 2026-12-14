@@ -282,14 +282,14 @@ function metricRows(metric, records, view, ui) {
 const pressed = (btn, label, act, data, state) =>
   btn(label, act, data, state ? "soft" : "outline").replace("<button ", `<button aria-pressed="${state}" `);
 
-export function journalPeriodControls(view, { btn, icon, esc }, action, customRange) {
+export function journalPeriodControls(view, { btn, icon, esc }, customRange) {
   const [start, end] = healthBounds(view);
   const shift = (count, text, label) => btn(text, "health-shift", { count }, "outline")
     .replace("<button ", `<button aria-label="${label}" aria-describedby="journal-period-label" `);
-  return `<div class="health-controls"><div class="compact" role="group" aria-label="Time period">
+  return `<div class="view-switch" role="group" aria-label="Time period">
     ${["day", "week", "month"].map(period => pressed(btn, period[0].toUpperCase() + period.slice(1),
       "health-period", { period }, !customRange && view.period === period)).join("")}
-    </div>${action}</div>
+    </div>
     <div class="health-date">${customRange ? "" : shift(-1, "‹", "Previous period")}
     <strong id="journal-period-label">${customRange ? shortDate(customRange.start) + " – " + shortDate(customRange.end) : dateLabel(view, start, end)}</strong>
     ${customRange ? "" : shift(1, "›", "Next period")}

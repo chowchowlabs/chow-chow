@@ -17,6 +17,7 @@ import {
   findIngredient,
   recipeInflammation,
 } from "../../web/inflammation/recipe-model.mjs";
+import { potassiumByCode } from "../../web/inflammation/potassium-data.mjs";
 import { factors } from "../../web/inflammation/catalog.mjs";
 import { foodsByCode, catalog, registerReferenceFood } from "../../web/inflammation/model.mjs";
 import {
@@ -551,7 +552,7 @@ export function mountLibrary(root, host) {
       ["favorites", "Favorites", "bookmark"],
       ["new", "Create recipe", "plus"],
     ];
-    return `<header class="av-library-nav"><h1>Library</h1><nav aria-label="Library sections">${tabs.map(([action, name, glyph]) => `<button type="button" data-act="${action}"${action === active ? ' aria-current="page"' : ""}>${icon(glyph)}${name}</button>`).join("")}</nav></header>`;
+    return `<header class="av-library-nav"><h1>Library</h1><nav class="view-switch" aria-label="Library sections">${tabs.map(([action, name, glyph]) => `<button type="button" data-act="${action}"${action === active ? ' aria-current="page"' : ""}>${icon(glyph)}${name}</button>`).join("")}</nav></header>`;
   }
   let favoriteQuery = "", favoritePending = false, favoriteNote;
   const favoriteDetails = new Map();
@@ -1223,7 +1224,7 @@ export function mountLibrary(root, host) {
         .map((k) => {
           const comp = nutrientComponent(k);
           const val =
-            k === 1092 ? __AV_POTASSIUM__.get(f.code) : f.amounts[comp.index];
+            k === 1092 ? potassiumByCode.get(f.code) : f.amounts[comp.index];
           return `<div class="av-line"><span>${esc(comp.name)}</span><span>${val == null ? "Unknown" : fmt(val, 2) + " " + esc(comp.unit)}</span></div>`;
         })
         .join(

@@ -95,11 +95,11 @@ export function mountNutrientGraph(
   const option = (value, label) =>
     `<option value="${value}">${escape(label)}</option>`;
   dialog.innerHTML = `<header class="nutrient-map-head">
-      <div><p data-graph-recipe></p><h2 id="nutrient-map-heading">Ingredient connections</h2></div>
-      <button type="button" class="pill" data-graph-action="close" autofocus>Close graph</button>
+      <div><p data-graph-recipe></p><h2 id="nutrient-map-heading" tabindex="-1" autofocus>Ingredient connections</h2></div>
+      <button type="button" class="map-close" data-graph-action="close" aria-label="Close graph"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </header>
     <div class="nutrient-map-toolbar">
-      <div class="nutrient-map-views" role="group" aria-label="View">
+      <div class="nutrient-map-views view-switch" role="group" aria-label="View">
         <button type="button" data-graph-view="graph" aria-pressed="true">Graph</button>
         <button type="button" data-graph-view="hierarchy" aria-pressed="false">Hierarchy</button>
         <button type="button" data-graph-view="methods" aria-pressed="false">Methods</button>

@@ -28,8 +28,9 @@ const faces = await Promise.all(typefaces.map(async ([family, asset, license, we
   ]);
   return `/* ${notice} */\n@font-face{font-family:"${family}";font-weight:${weight};font-style:normal;font-display:swap;src:url(data:font/woff2;base64,${bytes.toString("base64")}) format("woff2")}`;
 }));
-const theme = faces.join("\n") + "\n" + await readFile(resolve(base, "theme.css"), "utf8");
-const css = (await Promise.all(["style.css", "library/library.css", "library/discovery.css"].map(file => readFile(resolve(base,file), "utf8")))).join("\n");
+const theme = [...faces, await readFile(resolve(base, "../../website/assets/theme-tokens.css"), "utf8"),
+  await readFile(resolve(base, "theme.css"), "utf8")].join("\n");
+const css = (await Promise.all(["style.css", "library/library.css", "library/discovery.css", "components.css"].map(file => readFile(resolve(base,file), "utf8")))).join("\n");
 const mark = await readFile(resolve(base, "../../website/assets/chow-chow-mark.svg"));
 const template = (await readFile(resolve(base, "index.template.html"), "utf8"))
   .replace("CHOW_CHOW_ICON", hosted ? "chow-chow-mark.svg" : "data:image/svg+xml;base64," + mark.toString("base64"));

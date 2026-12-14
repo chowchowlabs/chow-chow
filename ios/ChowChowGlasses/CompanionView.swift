@@ -39,7 +39,7 @@ struct CompanionView: View {
                         Button("Try Again", action: browser.retry)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(.background)
+                    .background(Color("ChowPaper"))
                 } else if browser.loading {
                     ProgressView()
                         .progressViewStyle(.linear)
@@ -54,7 +54,6 @@ struct CompanionView: View {
         }
         .onReceive(browser.web.publisher(for: \.underPageBackgroundColor)) { pageBackground = $0 }
         .preferredColorScheme(browser.appearanceOverride)
-        .tint(.accentColor)
         .onChange(of: [glassesActive, chatActive], initial: true) { _, _ in
             // Meta AI may open briefly to authorize the first still.
             if scenePhase == .background, camera.phase == .authorizing, camera.capturingPhoto { return }
@@ -79,7 +78,7 @@ struct CompanionView: View {
                 .navigationTitle("Meta glasses")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { browser.glassesSettingsOpen = false } } }
-            }.preferredColorScheme(.dark)
+            }.preferredColorScheme(browser.appearanceOverride)
         }
         .sheet(item: $browser.download) { item in
             ShareDownload(url: item.url)

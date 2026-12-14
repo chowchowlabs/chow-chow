@@ -30,6 +30,7 @@
 		A4C0AD000000000000000075 /* LocalWhisper.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000074; };
 		A4C0AD000000000000000077 /* Whisper-Licenses.txt in Resources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000076; };
 		A4C0AD000000000000000081 /* TalkToChowChowShortcut.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000080; };
+		A4C0AD000000000000000083 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A4C0AD000000000000000044 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -55,6 +56,7 @@
 		A4C0AD000000000000000080 /* TalkToChowChowShortcut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TalkToChowChowShortcut.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+		A4C0AD000000000000000082 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A4C0AD000000000000000083 /* Assets.xcassets in Resources */,); runOnlyForDeploymentPostprocessing = 0; };
 		A4C0AD000000000000000060 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A4C0AD000000000000000077, A4C0AD000000000000000053, A4C0AD000000000000000054 /* Assets.xcassets in Resources */,); runOnlyForDeploymentPostprocessing = 0; };
 
 		A4C0AD000000000000000073 = {
@@ -164,6 +166,7 @@
 			buildConfigurationList = A4C0AD000000000000000027 /* Build configuration list for PBXNativeTarget "Glasses Check" */;
 			buildPhases = (
 				A4C0AD000000000000000013 /* Sources */,
+				A4C0AD000000000000000082 /* Resources */,
 				A4C0AD000000000000000014 /* Frameworks */,
 			);
 			buildRules = (
