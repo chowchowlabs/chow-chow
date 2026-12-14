@@ -1,6 +1,27 @@
-# Chow Chow mobile design
+# Chow Chow design system
 
-Follow the ChatGPT mobile interaction style for the Studio and its iPhone web view. Use the Chow Chow colors and typefaces defined in `studio/patient-studio/theme.css` in both appearances.
+Apply these rules to every new or revised user-facing screen and component, including Studio on desktop and mobile, the iPhone web view, native app surfaces, sign-in, dialogs, and empty states. Start with the existing component that does the same job. Carry its reading order, control behavior, and spacing into the new screen. Use the mobile references below for navigation and interaction.
+
+## Shared styles and typography
+
+[The shared theme](studio/patient-studio/theme.css) defines the web color palette, font families, and type sizes. Use its semantic tokens for text, backgrounds, surfaces, actions, and focus indicators in both appearances. Use the shared type role for each element.
+
+| Role | Size token | Default size | Typeface |
+| --- | --- | --- | --- |
+| Page title | `--text-title` | 28 px | Barlow Semi Condensed, 600 |
+| Section or finding heading | `--text-section` | 20 px | Barlow Semi Condensed, 600 |
+| Entry or food name | `--text-entry` | 17 px | Atkinson Hyperlegible Next, 550 |
+| Body copy | `--text-body` | 16 px | Atkinson Hyperlegible Next |
+| Control label | `--text-control` | 15 px | Atkinson Hyperlegible Next |
+| Date, group label, or metadata | `--text-meta` | 14 px | Atkinson Hyperlegible Next |
+
+The sizes above assume a 16 px root. Use the rem tokens in web styles and scalable text styles with Dynamic Type for native iPhone UI. Give the same information the same role across screens. A food name, for example, uses the entry role on both Home and Journal.
+
+When a design needs a new reusable role, add it to the shared theme and document its purpose here in the same change. Before completing a UI change, check the rendered screen alongside an existing screen in light and dark appearances, at a narrow phone width and with enlarged text. Verify text wraps, controls stay reachable, and keyboard focus is visible. Refresh the relevant reference under `docs/design/` when an established layout changes.
+
+## Mobile interaction and layout
+
+Follow the ChatGPT mobile interaction style for Studio and its iPhone web view.
 
 - Let the conversation use the full screen with small safe-area-aware margins. Show replies directly on the canvas and place user messages in rounded bubbles.
 - Keep the menu at the upper left and live conversation at the upper right. Put navigation, profile switching, settings, chat history and search in the hidden left drawer. Separate groups with space. Keep rows free of divider lines.
@@ -15,8 +36,6 @@ The [mobile journal reference](docs/design/mobile-journal.png) shows the drawer,
 
 The [reply-in-progress reference](docs/design/mobile-composer.png) shows the floating composer, stop control and bottom tabs. The [reply actions reference](docs/design/reply-actions.png) shows the two rating buttons and the open reporting menu.
 
-## Journal and Insights typography
-
-Use the shared type roles in `studio/patient-studio/theme.css` for both appearances. At the default 16 px root size, page titles use 28 px Barlow Semi Condensed at weight 600. Section and finding headings use the same family at 20 px, weight 600. Use Atkinson Hyperlegible Next for entry names (17 px, 550), body copy (16 px), controls (15 px), and dates, group labels, and metadata (14 px). Use the rem tokens in CSS so the hierarchy follows the reader’s text size. Home and Journal share the entry-name role. Apply the same page title and section hierarchy to both Insights views.
+## Journal and Insights
 
 The [Journal and Insights reference](docs/design/mobile-journal-insights.png) shows the implemented mobile screens with sample entries. Journal opens on the selected day. Keep dates and filters behind labeled controls and put secondary destinations in the mobile drawer. Insights has two views, For you and Trends. Link supported findings to their evidence period, and let the reader open the original journal day from a trend.
