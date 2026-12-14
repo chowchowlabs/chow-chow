@@ -107,3 +107,10 @@ test("an occasion comes from the diner and survives subsequent portion edits", a
   assert.equal(named.mealDraft.mealPeriod, "Afternoon snack");
   assert.equal((await read("I ate half.", "Lunch", named)).mealDraft.mealPeriod, "Afternoon snack");
 });
+
+test("a meal captured from an earlier journal day uses the selected date", async()=>{
+  const turn={q:"Log yogurt",turnId:"past-meal",journalDate:"2026-12-05",localTime:"2026-12-08T12:00"};
+  const inferred={foods:[item],type:"Meal",title:"Yogurt",date:"",question:""};
+  const result=await readFoodLog({entries:[],drafts:[]},turn,null,null,undefined,async()=>inferred);
+  assert.equal(result.mealDraft.date,"2026-12-05");
+});
