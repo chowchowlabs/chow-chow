@@ -70,7 +70,7 @@ const timeout = 100000;
 
 async function openLibrary() {
   if (mobile) await page.getByRole("button", {name:"Open menu"}).click();
-  await page.locator("#app-nav [data-page=library]").click();
+  await page.locator(mobile ? "#drawer-nav [data-page=library]" : "#app-nav [data-page=library]").click();
 }
 
 async function login() {

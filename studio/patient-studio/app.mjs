@@ -439,18 +439,23 @@ function useGeminiChat() {
   const last = page === "chat" && getThread()?.messages.at(-1);
   return !last || last.answeredBy === "gemini" || (!last.mealDraft && !last.needsMealDetails && !getThread()?.insights);
 }
+function dismissMobileKeyboard() {
+  if (root.dataset.layout === "mobile") $("#question").blur();
+}
 async function typeGemini() {
   const q = $("#question").value.trim();
   if (!q && !pendingMedia) return;
   if (geminiRequest) {toast("Chow Chow is finishing your previous message.");return;}
   if (geminiLive) {
     if (pendingMedia) {toast("End Live to send an attachment in text chat.");return;}
+    dismissMobileKeyboard();
     try {voiceText="";renderComposer();await geminiLive.type(q);} catch(e) {toast(e.message);}
     return;
   }
   if (pendingMedia && !pendingMedia.src?.startsWith("data:image/jpeg;base64,")) {
     toast("Choose a meal photo to send in chat.");return;
   }
+  dismissMobileKeyboard();
   const image = pendingMedia?.src;
   const question = q || "Identify the attached meal.";
   const thread = geminiThread();
@@ -656,23 +661,22 @@ function header() {
   } else {
     bar.innerHTML = `<div class="top"><div class="identity">${historyButton}${brand()}</div><div class="top-end">${settingsButton}</div>${profileControl}</div>`;
   }
-  const nav = $("#app-nav");
   $("#drawer-actions").innerHTML = mobile ?
     btn(icon("edit") + "New chat", "new-chat", {}, "drawer-new") +
     iconControl("search", "Search chats", "archive", {}, "utility") +
     iconControl("settings", "Settings and household memory", "settings", {}, "utility") : "";
   $("#drawer-profile").innerHTML = mobile ? profileControl : "";
-  const navHost = $(mobile ? "#drawer-nav" : "#app-tray");
-  if (nav.parentNode !== navHost) navHost.append(nav);
-  if (!nav.firstElementChild) {
-    nav.innerHTML = navItems.map(([id, glyph, label]) =>
-      `<button type="button" data-a="nav" data-page="${id}">${icon(glyph)}${label}</button>`).join("");
-  }
   const screen = page === "chat" ? chatOrigin(getThread()) : page;
-  for (const tab of nav.children) {
-    const active = tab.dataset.page === (journalView(screen) ? "timeline" : screen);
-    if (active) tab.setAttribute("aria-current", "page");
-    else tab.removeAttribute("aria-current");
+  const active = journalView(screen) ? "timeline" : screen;
+  for (const nav of [$("#app-nav"), $("#drawer-nav")]) {
+    if (!nav.firstElementChild) {
+      nav.innerHTML = navItems.map(([id, glyph, label]) =>
+        `<button type="button" data-a="nav" data-page="${id}" aria-label="${label}">${icon(glyph)}<span>${label}</span></button>`).join("");
+    }
+    for (const tab of nav.children) {
+      if (tab.dataset.page === active) tab.setAttribute("aria-current", "page");
+      else tab.removeAttribute("aria-current");
+    }
   }
 }
 const pageHead = (title, right = "") =>
@@ -1330,6 +1334,11 @@ const draftWidthObserver = CSS.supports("field-sizing", "content") ? null : new 
     draftWidth = entry.contentRect.width;
     sizeMobileDraft(entry.target);
   }
+});
+// Keep the composer under the pointer until its button receives the tap.
+tray.addEventListener("mousedown", event => {
+  if (root.dataset.layout === "mobile" && document.activeElement?.id === "question" &&
+      event.target.closest("#compose button")) event.preventDefault();
 });
 document.addEventListener("focusin", event => {
   if (event.target.id === "question") event.target.form.setAttribute("data-editing", "");
@@ -3423,6 +3432,7 @@ async function sendDiscoveryQuestion(form) {
   const draft = form.querySelector("textarea").value.trim();
   if (active.textOnly) {
     if (!draft) return;
+    dismissMobileKeyboard();
     setLibraryComposerText("", active);
     renderComposer();
     void active.send(draft);
@@ -3447,6 +3457,7 @@ async function sendDiscoveryQuestion(form) {
     $("#compose[data-discovery] textarea")?.focus();
     return;
   }
+  dismissMobileKeyboard();
   const question = draft || "What could I cook with these ingredients?";
   discoveryText = "";
   discoveryMedia = null;
@@ -4002,6 +4013,7 @@ document.addEventListener("submit", async (ev) => {
         toast("Enter a question of up to 2,000 characters.");
         return;
       }
+      dismissMobileKeyboard();
       if (stagedQuestion) {
         const { kind, data, context, recipeInfo } = stagedQuestion;
         makeThread(kind, q + recipeInfo, { ...data, subject: context });

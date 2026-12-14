@@ -143,6 +143,8 @@ try {
       await page.getByRole("button", {name:"Search chats"}).click();
       await page.getByRole("dialog").getByRole("button", {name:"Close dialog"}).click();
       const field = page.locator("#question");
+      const tabs = page.locator("#app-nav");
+      assert.equal(await tabs.isVisible(), true);
       await field.fill("Lunch");
       const short = await field.boundingBox();
       await field.fill(draft);
@@ -153,7 +155,12 @@ try {
         return el.scrollTop > 0 && el.scrollHeight > el.clientHeight;
       });
       assert.ok(scrolls);
-      assert.equal(await page.locator("#app-nav").isVisible(), false);
+      assert.equal(await tabs.isVisible(), false);
+      await field.blur();
+      assert.equal(await tabs.isVisible(), true);
+      assert.equal(await field.inputValue(), draft);
+      await field.focus();
+      assert.equal(await tabs.isVisible(), false);
       assert.equal(await page.getByRole("button", {name:"Send question"}).isVisible(), true);
       await field.fill("Lunch");
       assert.equal((await field.boundingBox()).height, short.height);
