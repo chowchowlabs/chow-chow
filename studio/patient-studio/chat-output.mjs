@@ -21,25 +21,52 @@ const toolLabels = {
 export function toolStep(call) {
   const args = call.args || {};
   const detail = args.food || args.query || args.title || args.plate || args.amount || "";
-  return {label:toolLabels[call.name] || "Chow Chow tool", detail:String(detail).slice(0,200), status:"Running"};
+  return {tool:call.name, label:toolLabels[call.name] || "Chow Chow tool", detail:String(detail).slice(0,200), status:"Running"};
 }
 
 export function finishStep(step, result) {
   step.status = result.cancelled ? "Kept" : result.error ? "Failed" : "Done";
   if (result.error) step.result = result.error;
-  else if (result.foods) step.result = result.foods.map(f=>f.name).filter(Boolean).slice(0,8).join(", ");
+  else if (result.foods) step.result = result.foods.length
+    ? result.foods.length + (result.foods.length === 1 ? " match" : " matches") + (result.foods[0].name ? " · " + result.foods[0].name : "")
+    : "No matches found";
   else if (result.reference) step.result = [result.reference.name, result.portion].filter(Boolean).join(" · ");
   else if (result.status === "ambiguous") step.result = "Several possible matches";
   else if (result.status === "no_match") step.result = "No matching food";
   else if (result.saved || result.removed) step.result = result.title;
-  else if (result.recipes || result.entries) step.result = (result.recipes || result.entries).length + " results";
+  else if (result.entries) step.result = result.entries.length
+    ? result.entries.length + (result.entries.length === 1 ? " entry found" : " entries found") + (result.entries[0].title ? " · " + result.entries[0].title : "")
+    : "No matches found";
+  else if (result.recipes) step.result = result.recipes.length + " results";
+  if (step.result?.length > 110) step.result = step.result.slice(0,109) + "…";
 }
 
-export function stepsMarkup(steps, esc) {
+const finishedLabels = {
+  search_journal: "Checked your journal", resolve_ingredients: "Searched the food database",
+  search_foods: "Searched foods", search_recipes: "Searched recipes", search_web: "Searched recipe references",
+  ask_food_database: "Checked the food database", search_knowledge: "Searched food references",
+  identify_meal_photo: "Checked the meal photo", read_source: "Read the source",
+  preview_nutrition: "Calculated nutrition", calculate_nutrition: "Calculated nutrition",
+  save_meal: "Saved your meal", record_meal: "Saved meal details", update_meal: "Updated your meal",
+  apply_meal_changes: "Processed your meal review", delete_meal: "Removed your meal",
+};
+
+export function stepsMarkup(steps, esc, active = false, saved = false) {
   if (!steps?.length) return "";
-  const running = steps.find(s=>s.status === "Running");
-  const label = running ? running.label + " · Running" : steps.length + (steps.length === 1 ? " tool step" : " tool steps");
-  return '<details class="tool-steps"><summary>' + esc(label) + '</summary><ol>' +
-    steps.map(s=>'<li><div><strong>' + esc(s.label) + '</strong><small>' + esc(s.status) +
-      '</small></div>' + [s.detail,s.result].filter(Boolean).map(v=>'<p>'+esc(v)+'</p>').join("") + '</li>').join("") + '</ol></details>';
+  const running = steps.filter(s => s.status === "Running").at(-1);
+  const incomplete = steps.some(s => ["Failed","Interrupted","Running"].includes(s.status));
+  const summary = active ? running?.label || "Preparing your reply"
+    : incomplete ? "Activity details" : saved ? "Meal updated" : "Activity";
+  const count = steps.length + (steps.length === 1 ? " step" : " steps");
+  const marker = status => {
+    const glyph = {Done:"✓", Running:"", Failed:"!", Interrupted:"–", Kept:"–"}[status] ?? "·";
+    return '<span aria-hidden="true" class="step-marker' + (status === "Running" ? " running" : "") + '">' + glyph + '</span>';
+  };
+  return '<details class="tool-steps"' + (active ? " open" : "") + '><summary>' +
+    marker(active ? "Running" : incomplete ? "Interrupted" : "Done") + '<span>' + esc(summary) +
+    ' <small>· ' + count + '</small></span></summary><ol>' + steps.map(s => {
+      const label = s.status === "Done" ? finishedLabels[s.tool] || s.label : s.label;
+      return '<li>' + marker(s.status) + '<div><strong>' + esc(label) + '</strong> <small>' +
+        esc(s.status) + '</small>' + (s.result ? '<p>' + esc(s.result) + '</p>' : '') + '</div></li>';
+    }).join("") + '</ol></details>';
 }
