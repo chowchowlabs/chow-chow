@@ -1,3 +1,5 @@
+import {journalFoods, journalFoodFacts, replacementRecord, jsonRequest} from "./journal-food.mjs";
+import {journalCards, bindJournalCards, foodSheet, bindFoodFacts, bindFoodSearch} from "./journal-food-view.mjs";
 import chayoteIcon from "../../website/assets/chow-chow-mark.svg";
 import {answerMarkup, replyToolbar, toolStep, finishStep, stepsMarkup} from "./chat-output.mjs";
 import {voiceSession} from "./live-voice.mjs";
@@ -577,6 +579,7 @@ function makeThread(kind, question, data = {}) {
     date: data.date || getEntry(data.entryId)?.date || selectedDay,
     origin,
     ...(data.subject ? { subject: data.subject } : {}),
+    ...(data.foodDetail ? {foodDetail:data.foodDetail} : {}),
     ...(origin === "entries" ? { journal: prior?.journal || {
       view: journalEntryView, range: journalCustomRange, period: health.period, date: health.date, filter, trackerFilter,
     } } : {}),
@@ -893,13 +896,7 @@ function homeHero(context) {
     <h2>${esc(item.title)}</h2><p>${esc(item.text)}</p><div class="home-actions">${action}${camera}${second}</div>${explain}</div>${art}</section>`;
 }
 // A meal may predate structured food logging. Keep its original title in that case.
-function mealFoods(entry) {
-  for (const items of [entry.foodLog?.foods, entry.reportedFoods]) {
-    const foods = items?.filter(food => food?.name?.trim());
-    if (foods?.length) return foods;
-  }
-  return [{name: entry.title || entry.type}];
-}
+function mealFoods(entry) { return journalFoods(entry); }
 const isMealEntry = entry => ["Meal", "Drink"].includes(entry.type) && !entry.formula;
 function mealStamp(entry) {
   const occasion = entry.mealPeriod ?? entry.foodLog?.mealPeriod;
@@ -923,9 +920,9 @@ function latestMealCard(today) {
   return heading + `<section class="latest-meal-card" aria-label="Latest logged meal">
     <div class="meal-meta"><small>${meta}</small><details class="meal-menu"><summary aria-label="Meal options">⋯</summary>
     <div><p>Your latest saved meal.</p>${btn("Skip today", "hide-forecast", {id}, "link-btn")}</div></details></div>
-    ${mealFoods(meal).map(food => btn(icon(meal.type === "Drink" ? "cup" : "utensils") +
+    ${mealFoods(meal).map((food,i) => btn(icon(meal.type === "Drink" ? "cup" : "utensils") +
       `<span><strong>${esc(food.name)}</strong>${food.amount ? `<small>${esc(food.amount)}</small>` : ""}</span>` + icon("chevron"),
-      "entry", {id:meal.id}, "meal-food")).join("")}
+      "food-detail", {id:meal.id,i}, "meal-food")).join("")}
     ${check}</section>`;
 }
 const homeName = () => journalLabel(db.profiles[db.profile] || storageClient.displayName);
@@ -2131,8 +2128,50 @@ async function saveFoodLog(index) {
   finally {savingFoodLogs.delete(log.logId);if(button?.isConnected){button.disabled=false;button.textContent=log.editingEntryId?"Confirm changes":"Confirm & save";}}
 }
 
+const foodFactsCache=new WeakMap();
+function loadItemFacts(food,entry) {
+  let cache=foodFactsCache.get(entry);
+  if (!cache) foodFactsCache.set(entry,cache=new Map());
+  const key=JSON.stringify([food.name,food.reference,food.amount,food.eatenGrams,food.grams,food.itemNutrition,food.foodDbNutrition]);
+  if (!cache.has(key)) cache.set(key,journalFoodFacts(food,entry).catch(error=>{cache.delete(key);throw error;}));
+  return cache.get(key);
+}
+function journalFoodLogs(entry,body) {
+  const updates=(entry.matchUpdates || []).map(u=>'<li>'+esc(u.food)+' · '+esc(u.from || "Unmatched")+' → '+esc(u.to)+'</li>').join("");
+  return '<details class="jf-logs"><summary>Logs</summary>'+body+(updates?'<ul>'+updates+'</ul>':'')+'</details>';
+}
+async function saveFoodMatch(entry,data,choice) {
+  const unchanged=()=>profileEntry(data.id)===entry && JSON.stringify(entry)===data.original && sheetState?.data===data;
+  if (!unchanged()) throw Error("This entry changed. Reopen it before replacing the match.");
+  if (entry.intakeProfileId) {
+    await storageClient.flush();
+    if (!storageClient.synced || !unchanged()) throw Error("Refresh the journal before replacing the match.");
+    const edits={title:entry.title,date:entry.date,time:entry.time || "",notes:entry.notes || "",version:entry.intakeVersion};
+    edits.items=journalFoods(entry).map((f,i)=>({id:f.intakeItemId,name:f.name,amount:f.amount || "",
+      reference:i===Number(data.i)?choice.id:f.reference?.id ?? null}));
+    await jsonRequest("/api/profiles/"+encodeURIComponent(entry.intakeProfileId)+"/entries/"+encodeURIComponent(entry.id)+"/edit-meal",
+      {method:"PATCH",headers:{"Content-Type":"application/json","X-Companion-Request":"1"},body:JSON.stringify(edits)});
+    const profile=db.profile;
+    const fresh=await storageClient.read(state=>state.profile===profile);
+    if (!fresh || db.profile!==profile) throw Error("Match saved. Refresh to see the updated journal.");
+    Object.assign(db,fresh);
+  } else {
+    const next=await replacementRecord(entry,Number(data.i),choice);
+    if (!unchanged()) throw Error("This entry changed. Reopen it before replacing the match.");
+    db.entries[db.entries.indexOf(entry)]=next;
+    if (db.homeCards) delete db.homeCards[db.profile];
+    if (!persist()) throw Error("Could not store the updated match on this device.");
+    await storageClient.flush();
+    if (hosted && !storageClient.synced) throw Error("Match changed locally. Check journal sync before continuing.");
+  }
+  if (sheetState?.data===data) sheetBack();
+  render();toast("Food match updated");
+}
 function entryView(e) {
   let body = `<p class="detail-meta">${[esc(profileName(e.p)), shortDate(e.date), e.time && clockTime(e.time), esc(e.trackerName || e.type)].filter(Boolean).join(" · ")}</p>`;
+  const foodEntry=isMealEntry(e);
+  if (foodEntry) body+=journalCards(e,{esc,btn,icon});
+  const logStart=body.length;
   if (e.id === "lunch-11-29")
     body += `<img class="recipe-image" src="${hero}" alt="Illustrative chickpea bowl">`;
   body += `<p>${esc(e.notes || "")}</p>`;
@@ -2149,6 +2188,7 @@ function entryView(e) {
     }
   } else if (e.reportedFoods?.length)
     body += "<ul>" + e.reportedFoods.map(f => "<li>" + esc([f.amount,f.name].filter(Boolean).join(" ")) + "</li>").join("") + "</ul>";
+  if (foodEntry) body=body.slice(0,logStart)+journalFoodLogs(e,body.slice(logStart));
   if (e.recipeSnapshot?.ingredients.length) {
     const recipe = e.recipeSnapshot;
     body += `<details class="history-card"><summary>Recipe used for this meal</summary>
@@ -2445,9 +2485,18 @@ function drawSheet() {
       body = `<form id="range-form" class="stack"><div class="fields">${field("From", input("start", dates.start, "date", "required"))}${field("Through", input("end", dates.end, "date", "required"))}</div><button class="solid">Apply dates</button></form>`;
       break;
     }
+    case "food-detail":
+    case "food-nutrition":
+    case "food-index":
+    case "food-match": {
+      const entry=profileEntry(data.id);
+      if (!entry) {title="Entry unavailable";break;}
+      ({title,body}=foodSheet(kind,data,entry,{esc,btn,icon,threads}));
+      break;
+    }
     case "entry": {
       const e = getEntry(data.id);
-      title = e.title;
+      title = isMealEntry(e) ? (e.type==="Drink"?"Drink details":"Meal details") : e.title;
       body = entryView(e);
       break;
     }
@@ -2588,6 +2637,25 @@ function drawSheet() {
   }
   $("#sheet-body").innerHTML =
     `<div class="sheet-head"><div>${sheetStack.length ? btn(icon("back") + " Back", "sheet-back", {}, "back") : ""}<h2 id="modal-title" tabindex="-1">${esc(title)}</h2></div><button class="icon-btn" aria-label="Close dialog" data-a="dismiss">${icon("close")}</button></div>${body}`;
+  const sheetBody=$("#sheet-body"), foodEntry=data.id && profileEntry(data.id);
+  if (kind==="entry" && foodEntry && isMealEntry(foodEntry)) bindJournalCards(sheetBody,foodEntry,loadItemFacts);
+  if (foodEntry && ["food-nutrition","food-index","food-match"].includes(kind)) {
+    const food=journalFoods(foodEntry)[Number(data.i)];
+    if (food && kind==="food-match") {
+      data.original=JSON.stringify(foodEntry);
+      bindFoodSearch(sheetBody,food,foodEntry,{esc,save:choice=>saveFoodMatch(foodEntry,data,choice)});
+    } else if (food) {
+      bindFoodFacts(sheetBody,kind,food,foodEntry,{esc,load:loadItemFacts,chat:facts=>{
+        const topic=kind==="food-index"?"Inflammation index":"Nutrition";
+        const context=food.name+" · "+topic;
+        const reference=food.reference?.name || "Unmatched";
+        const info={item:Number(data.i),food:food.name,portion:food.amount,reference,grams:facts.grams,
+          index:facts.index,rawPer100g:facts.raw,nutrients:facts.values,units:facts.units};
+        stageQuestion("Explain the "+topic.toLowerCase()+" for "+food.name+".","recipeQuestion",
+          {entryId:foodEntry.id,date:foodEntry.date,foodDetail:info},context);
+      }});
+    }
+  }
   $("#sheet").setAttribute("aria-labelledby", "modal-title");
   if (kind === "match" || kind === "match-label") matches("");
   if (kind === "archive") archiveResults("");
@@ -3111,6 +3179,14 @@ function chooseAction(a, d = {}) {
       redrawReview();
       if (sheetState?.kind === "review-detail") drawSheet();
       if (saved) toast("Saved to your recipes");
+      break;
+    }
+    case "food-detail":
+    case "food-nutrition":
+    case "food-index":
+    case "food-match": {
+      const entry=profileEntry(d.id);
+      if (entry && isMealEntry(entry) && journalFoods(entry)[Number(d.i)]) showSheet(a,d,$("#sheet").open);
       break;
     }
     case "review-question":

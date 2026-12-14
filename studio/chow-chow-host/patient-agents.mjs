@@ -227,6 +227,7 @@ export async function answerTurn(state, input, signal, infer = complete) {
       ...(origin === "timeline" ? {metric:clip(thread.trend?.metric,60) || undefined} : {}),
       ...(insights.length ? {insights:insights.map(f => ({title:clip(f?.title,160), summary:clip(f?.summary,900), calculation:clip(f?.calculation,2400) || undefined,
         sources:sources.flatMap((entry,i) => f?.evidenceIds?.includes(entry.id) ? [i+1] : [])}))} : {})},
+    ...(thread.foodDetail && byId.has(thread.entryId) ? {selectedFood:clip(JSON.stringify(thread.foodDetail),8000)} : {}),
     question:clip(normalizeConditionNames(clip(turn.q, 4000)),4000), prior:thread.messages.slice(Math.max(0,index-6),index).map(m => ({
       user:clip(m.q,700), assistant:clip(m.text,900) + (m.mealDraft ? " Meal " + (m.savedEntryId ? "saved" : "awaiting confirmation") + ": " + JSON.stringify(m.mealDraft).slice(0,1000) : "")})),
     earlierConversations:(index || ["mealCapture","foodPhoto","foodQuestion","ingredientSwap","insight"].includes(turn.kind)) && !/earlier chat|other conversation|previous conversation/i.test(turn.q) ? undefined : state.threads.filter(t => t.p === thread.p && t.id !== thread.id)

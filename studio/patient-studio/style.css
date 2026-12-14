@@ -2782,3 +2782,27 @@ html:has(#journal-drawer[open]) { overflow: hidden; }
 .reply-toolbar [aria-pressed="true"] .ico { fill: currentColor; color: var(--ink); }
 #chow-chow-recipe-workspace .ap-turn .reply-toolbar button,
 .composer-note .reply-toolbar button { margin-inline: 0; }
+
+.jf-cards { display:grid;gap:.7rem }
+.jf-card { display:block;border:0;border-radius:1.3rem;background:var(--panel);padding:1rem;margin:.5rem 0 }
+.jf-cards .jf-card { margin:0 }
+.jf-card h3,.jf-card p { margin:.35rem 0 }
+.jf-head,.jf-index,.jf-row { border:0;color:var(--ink);background:transparent;text-align:start;width:100%;min-height:44px;padding:.35rem 0;font:inherit }
+.jf-head,.jf-index,.jf-line { display:flex;align-items:center;justify-content:space-between;gap:.6rem }
+.jf-name strong,.jf-name small,.jf-option small { display:block }
+.jf-name strong { overflow-wrap:anywhere;font-size:1.1rem }
+.jf-name small,.jf-metrics small,.jf-option small { color:var(--dim) }
+.jf-head .ico,.jf-index .ico,.jf-line .ico { width:16px;height:16px;vertical-align:middle;flex:none }
+.jf-metrics { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;padding:.6rem 0 }
+.jf-metrics b,.jf-metrics small { display:block }
+.jf-index { background:var(--paper);border-radius:.7rem;padding:.55rem .7rem }
+.jf-option { display:block;width:100%;border:0;border-radius:1rem;background:var(--panel);color:var(--ink);padding:.8rem 1rem;margin:.4rem 0;text-align:start;font:inherit }
+.jf-nutrients div { display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;margin:.35rem 0 }
+.jf-nutrients dd { white-space:nowrap;margin:0 }
+.jf-card meter { width:100%;accent-color:var(--action) }
+.jf-card summary,.jf-logs summary { cursor:pointer;min-height:44px;align-content:center }
+.jf-logs { color:var(--dim);margin:.65rem 0 }
+
+#sheet .nutrient-map { --field:var(--field-edge);--muted:var(--dim);--accent:var(--action);--card:var(--panel);--soft:var(--wash);
+  --nutrient-lower:light-dark(#397567,#88c4ae);--nutrient-higher:light-dark(#a35338,#f6ac8c);color:var(--ink);background:var(--paper) }
+#sheet .nutrient-map-head { display:flex;align-items:center;justify-content:space-between;gap:.5rem }
