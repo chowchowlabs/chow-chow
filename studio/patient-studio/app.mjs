@@ -217,7 +217,9 @@ function geminiThread() {
   const existing = page === "chat" && getThread();
   if (existing?.p === db.profile) return existing;
   const date = localDay();
-  const thread = {id:uid(),p:db.profile,topic:"chat",title:"Talk to Chow Chow",origin:"home",start:date,end:date,date,messages:[]};
+  const journal = mobileJournalDay() ? {day:health.date, view:journalEntryView, filter, trackerFilter} : null;
+  const thread = {id:uid(),p:db.profile,topic:"chat",title:"Talk to Chow Chow",origin:journal ? "entries" : "home",
+    start:journal?.day || date,end:journal?.day || date,date,messages:[], ...(journal && {journal})};
   db.threads.unshift(thread);
   activeThread = thread.id;
   go("chat");
@@ -641,6 +643,8 @@ const chatOrigin = thread => journalView(thread?.origin) ||
   navItems.some(([id]) => id === thread?.origin) ? thread.origin : "home";
 const chatOriginLabel = origin => origin === "timeline" ? "Trends" : origin === "chart" ? "Meal composition" :
   origin === "entries" ? "Journal" : navItems.find(([id]) => id === origin)[2];
+const mobileJournalDay = () => root.dataset.layout === "mobile" && page === "entries" &&
+  journalEntryView === "records" && health.period === "day" && !journalCustomRange;
 const mobileChat = () => root.dataset.layout === "mobile" && ["home", "chat"].includes(page);
 function header() {
   const name = esc(profileName(db.profile));
@@ -656,7 +660,7 @@ function header() {
     const title = thread
       ? `<button type="button" class="thread-back" data-a="chat-back" aria-label="Back to ${esc(chatOriginLabel(chatOrigin(thread)))}">${icon("back")}<span>${esc(thread.title)}</span></button>`
       : "";
-    const live = hosted && mobileChat() ? `<button class="utility" id="header-live" type="button" data-a="chow-chow-live">${waveformIcon}</button>` : "";
+    const live = hosted && (mobileChat() || mobileJournalDay()) ? `<button class="utility" id="header-live" type="button" data-a="chow-chow-live">${waveformIcon}</button>` : "";
     bar.innerHTML = `<div class="top"><button type="button" class="utility" data-a="open-drawer" aria-haspopup="dialog" aria-controls="journal-drawer" aria-label="Open menu">${icon("menu")}</button>${title}<div class="top-end">${live}</div></div>`;
   } else {
     bar.innerHTML = `<div class="top"><div class="identity">${historyButton}${brand()}</div><div class="top-end">${settingsButton}</div>${profileControl}</div>`;
@@ -888,6 +892,42 @@ function homeHero(context) {
     <span class="home-eyebrow">${icon(item.glyph)}${esc(item.section)}</span>
     <h2>${esc(item.title)}</h2><p>${esc(item.text)}</p><div class="home-actions">${action}${camera}${second}</div>${explain}</div>${art}</section>`;
 }
+// A meal may predate structured food logging. Keep its original title in that case.
+function mealFoods(entry) {
+  for (const items of [entry.foodLog?.foods, entry.reportedFoods]) {
+    const foods = items?.filter(food => food?.name?.trim());
+    if (foods?.length) return foods;
+  }
+  return [{name: entry.title || entry.type}];
+}
+const isMealEntry = entry => ["Meal", "Drink"].includes(entry.type) && !entry.formula;
+function mealStamp(entry) {
+  const occasion = entry.mealPeriod ?? entry.foodLog?.mealPeriod;
+  return [occasion, entry.time && clockTime(entry.time)].filter(Boolean).map(esc).join(" · ");
+}
+function latestMealCard(today) {
+  const entries = myEntries();
+  const meal = entries.filter(e => isMealEntry(e) && e.date && e.date <= today).sort(recentEntryFirst)[0];
+  const log = btn("+ Log entry", "capture", {}, "journal-log");
+  const heading = '<div class="meal-section-heading"><h2>Latest meal</h2>' + log + '</div>';
+  if (!meal) return heading + '<p class="sub">Your first logged meal will appear here.</p>';
+  const id = "meal-" + meal.id;
+  if (db.dismissed?.[db.profile]?.[today]?.includes(id)) {
+    return heading + btn("Show latest meal", "restore-meal", {id}, "link-btn");
+  }
+  const symptom = entries.filter(e => e.type === "Symptom" && e.meal === meal.id).sort(recentEntryFirst)[0];
+  const check = symptom ? btn("View check-in", "entry", {id:symptom.id}, "meal-check") :
+    btn("Add a check-in", "home-symptom", {id:meal.id}, "meal-check");
+  const date = meal.date === today ? "" : shortDate(meal.date);
+  const meta = [date, mealStamp(meal)].filter(Boolean).join(" · ") || "Today";
+  return heading + `<section class="latest-meal-card" aria-label="Latest logged meal">
+    <div class="meal-meta"><small>${meta}</small><details class="meal-menu"><summary aria-label="Meal options">⋯</summary>
+    <div><p>Your latest saved meal.</p>${btn("Skip today", "hide-forecast", {id}, "link-btn")}</div></details></div>
+    ${mealFoods(meal).map(food => btn(icon(meal.type === "Drink" ? "cup" : "utensils") +
+      `<span><strong>${esc(food.name)}</strong>${food.amount ? `<small>${esc(food.amount)}</small>` : ""}</span>` + icon("chevron"),
+      "entry", {id:meal.id}, "meal-food")).join("")}
+    ${check}</section>`;
+}
 const homeName = () => journalLabel(db.profiles[db.profile] || storageClient.displayName);
 function visibleHome(now = new Date()) {
   const context = homeContext(db, now);
@@ -895,15 +935,17 @@ function visibleHome(now = new Date()) {
   return {...context, suggestion};
 }
 function home() {
-  const now = new Date(), context = visibleHome(now);
-  const log = btn("+ Log an entry", "capture", {}, "solid home-log");
-  const brief = `<div id="home-brief" data-item="${esc(context.suggestion?.id || "")}">${homeHero(context)}</div>`;
+  const now = new Date();
   const heading = `<h1>${esc(greeting(homeName(), now))}</h1>`;
   if (mobileChat()) {
+    const today = localDay(now);
     return `<div class="assistant-home mobile-welcome"><header class="home-heading">${heading}
       <p>What’s on your mind?</p></header>
-      <details class="today-shortcuts"><summary>Today’s journal</summary>${log}${brief}</details></div>`;
+      <div id="latest-meal" data-day="${today}">${latestMealCard(today)}</div></div>`;
   }
+  const context = visibleHome(now);
+  const log = btn("+ Log an entry", "capture", {}, "solid home-log");
+  const brief = `<div id="home-brief" data-item="${esc(context.suggestion?.id || "")}">${homeHero(context)}</div>`;
   return `<div class="assistant-home"><header class="home-heading">
     <div><p class="home-date">${esc(now.toLocaleDateString("en-US", {weekday:"long",month:"long",day:"numeric"}))}</p>${heading}</div>
     ${log}</header>${brief}</div>`;
@@ -926,6 +968,7 @@ function journalPage() {
   const records = entries && journalEntryView === "records";
   const browsing = entries && journalEntryView === "browse";
   const entryMetric = entries && !records && !browsing ? journalEntryView : null;
+  if (mobileJournalDay()) return journalDayPage();
   const view = entries ? { ...health, metric: entryMetric } : health;
   const ui = { btn, icon, esc };
   const model = records ? null : timelineModel(myEntries(), view, currentLayout());
@@ -980,7 +1023,10 @@ function updateJournalPeriod(change, control) {
   journalCustomRange = null;
   if (page === "entries") history.replaceState(null, "", entriesHash());
   render();
-  $(control)?.focus({ preventScroll: true });
+  const target = $(control);
+  const options = target?.closest(".day-options");
+  if (options) options.open = true;
+  target?.focus({ preventScroll: true });
 }
 
 function openJournalDay(date) {
@@ -998,7 +1044,37 @@ function openJournalRecords() {
   $("#journal-day-heading")?.focus({ preventScroll: true });
 }
 
-function journalEntries() {
+function dayAtAGlance(list) {
+  const sections = new Map();
+  for (const entry of list) {
+    const hour = entry.time ? Number(entry.time.split(":")[0]) : NaN;
+    const label = !Number.isFinite(hour) ? "Time not recorded" : hour < 12 ? "Morning" : hour < 18 ? "Afternoon" : "Evening";
+    if (!sections.has(label)) sections.set(label, []);
+    const food = isMealEntry(entry);
+    const name = food ? mealFoods(entry).map(f => esc(f.name)).join(" &amp; ") : esc(entry.title);
+    const stamp = food ? mealStamp(entry) : [entry.type, entry.time && clockTime(entry.time)].filter(Boolean).map(esc).join(" · ");
+    const summary = !food && entrySummary(entry);
+    const glyph = food ? (entry.type === "Drink" ? "cup" : "utensils") : "timeline";
+    sections.get(label).push(btn(icon(glyph) +
+      `<span>${stamp ? `<small>${stamp}</small>` : ""}<strong>${name}</strong>${summary && summary !== entry.type ? `<small>${esc(summary)}</small>` : ""}</span>` + icon("chevron"),
+      "entry", {id:entry.id}, "day-entry"));
+  }
+  return Array.from(sections, ([label, cards]) =>
+    `<section class="day-section"><h3>${esc(label)}</h3>${cards.join("")}</section>`).join("");
+}
+function journalDayPage() {
+  const today = health.date === localDay();
+  return `<div class="health-page day-journal">
+    <header><p class="sub">${esc(greeting(homeName(), new Date()))}</p><div class="meal-section-heading">
+      <h1 id="journal-day-heading" tabindex="-1">${today ? "Today’s journal" : esc(shortDate(health.date))}</h1>
+      ${btn("+ Log entry", "capture", {}, "journal-log")}</div></header>
+    ${journalEntries(true)}
+    <details class="day-options"><summary>Journal views</summary>
+      <div>${btn("Trends", "journal-tab", {page:"timeline"}, "soft")}${btn("Browse categories", "journal-categories", {}, "soft")}
+      ${btn("Connections", "connections", {}, "soft")}${btn("Trackers", "tracker-settings", {}, "soft")}${btn("Recipe library", "drafts", {}, "soft")}</div>
+    </details></div>`;
+}
+function journalEntries(dayView = false) {
   const trackers = journalTrackers(db);
   const dated = entriesInScope();
   const oneDay = !journalCustomRange && health.period === "day";
@@ -1015,13 +1091,22 @@ function journalEntries() {
     ${btn(icon("back") + " Categories", "journal-categories", {}, "back")}
     ${btn("Custom dates", "range", {}, "outline")}</div>
     <h2 id="journal-day-heading" tabindex="-1">${oneDay ? fullHealthDay(health.date) : "All entries"}</h2>`;
-  return `${tools}
-    <section class="journal-records">
-      <div class="compact" aria-label="Entry categories">${Object.entries(groups).map(([value, label]) =>
+  const categories = `<div class="compact" aria-label="Entry categories">${Object.entries(groups).map(([value, label]) =>
         btn(label, "filter", { value }, value === filter ? "soft" : "chip").replace("<button ", `<button aria-pressed="${value === filter}" `)).join("")}</div>
-      ${trackerFilter ? `<div class="compact journal-tools">Showing ${esc(trackers.find(t => t.id === trackerFilter)?.name || "tracker history")} ${btn("Show all entries", "filter", { value: "All" }, "link-btn")}</div>` : ""}
-      ${days.map(d => `${oneDay ? "" : `<h3 class="entry-date">${btn(shortDate(d) + icon("chevron"), "journal-day", { date: d }, "journal-date-link")}</h3>`}${rows(list.filter(e => e.date === d), { showDate: !oneDay })}`).join("") || (glucose.length ? "" : '<p class="empty">No records match this view.</p>')}
+      ${trackerFilter ? `<div class="compact journal-tools">Showing ${esc(trackers.find(t => t.id === trackerFilter)?.name || "tracker history")} ${btn("Show all entries", "filter", { value: "All" }, "link-btn")}</div>` : ""}`;
+  const filters = dayView ? `<details class="day-options"${filter !== "All" || trackerFilter ? " open" : ""}><summary>Dates and filters</summary>
+    ${journalPeriodControls(health, {btn, icon, esc}, btn("Custom dates", "range", {}, "outline"))}${categories}</details>` : categories;
+  const showFiltersFirst = !dayView || filter !== "All" || trackerFilter;
+  const cards = dayView ? dayAtAGlance(list) : days.map(d =>
+    (oneDay ? "" : `<h3 class="entry-date">${btn(shortDate(d) + icon("chevron"), "journal-day", {date:d}, "journal-date-link")}</h3>`) +
+    rows(list.filter(e => e.date === d), {showDate:!oneDay})).join("");
+  const empty = filter === "All" && !trackerFilter ? "No entries for this period." : "No records match this view.";
+  return `${dayView ? "" : tools}
+    <section class="journal-records">
+      ${showFiltersFirst ? filters : ""}
+      ${cards || (glucose.length ? "" : `<p class="empty">${empty}</p>`)}
       ${glucose.length ? `<details class="journal-readings"><summary>Glucose readings (${glucose.length})</summary>${rows(glucose, { showDate: false })}</details>` : ""}
+      ${showFiltersFirst ? "" : filters}
     </section>`;
 }
 function currentLayout() {
@@ -1302,7 +1387,7 @@ function applyView() {
     : viewPreference;
   if (previousLayout !== root.dataset.layout && db) {
     if ($("#journal-drawer").open) $("#journal-drawer").close();
-    if (["home", "chat"].includes(page)) render();
+    if (["home", "chat", "entries"].includes(page)) render();
     else header();
   }
   const viewSelect = $("#journal-view");
@@ -1417,6 +1502,7 @@ function displayRecipeLocation() {
   const origin = recipeOrigin;
   if (!origin) {
     const journalRoute = location.hash.match(journalEntriesRoute);
+    if (location.hash === "#journal" && root.dataset.layout === "mobile") { openJournalDay(localDay()); return; }
     const destination = journalTrendsRoutes.includes(location.hash) ? "timeline" :
       journalRoute ? "entries" :
       location.hash === "#insights" ? "insights" : null;
@@ -1977,6 +2063,7 @@ function startFoodLog(type, entry=null, editing=false) {
       foods:entry.reportedFoods?.length ? entry.reportedFoods.map(f=>({...f,known:true})) :
         [{name:entry.title,amount:entry.ml ? entry.ml+" mL" : "",known:true}]});
     if (!editing) {
+      delete log.mealPeriod;
       delete log.servingPhotoId;
       delete log.quantityCheck;
       delete log.awaitingLeftoverConfirmation;
@@ -1984,6 +2071,7 @@ function startFoodLog(type, entry=null, editing=false) {
       log.foods=log.foods.map(({photoWeight,servingEstimateGrams,scaleGrams,eatenGrams,eatenSource,leftGrams,remainingPercent,...food})=>food);
     }
     Object.assign(log,{logId:uid(),asked:0,date:editing ? entry.date : localDay(),time:editing ? entry.time : "",
+      mealPeriod:editing ? (entry.mealPeriod ?? log.mealPeriod ?? "") : "",
       repeatName:editing ? "" : entry.title,repeatId:editing ? "" : entry.id,
       editingEntryId:editing ? entry.id : null,keepRecipe:false});
   }
@@ -2743,6 +2831,11 @@ function chooseAction(a, d = {}) {
       render();
       break;
     }
+    case "restore-meal": {
+      const dismissed = db.dismissed?.[db.profile], today = localDay();
+      if (dismissed?.[today]) dismissed[today] = dismissed[today].filter(id => id !== d.id);
+      persist(); render(); break;
+    }
     case "restore-forecast":
       if (db.dismissed?.[db.profile]) delete db.dismissed[db.profile][localDay()];
       persist(); render(); break;
@@ -2822,6 +2915,7 @@ function chooseAction(a, d = {}) {
       if (trackerFilter) journalCustomRange = null;
       filter = "All";
       trackerFilter = "";
+      if (d.page === "timeline" && root.dataset.layout === "mobile") { openJournalDay(localDay()); break; }
       go(d.page);
       if (d.page === "timeline") $("[data-a=journal-tab][aria-pressed=true]")?.focus({ preventScroll: true });
       break;
@@ -3781,7 +3875,7 @@ document.addEventListener("submit", async (ev) => {
         return {...f,...(editedPortion ? {eatenGrams:undefined,eatenSource:undefined} : {}),amount,amountEvidence,scaleGrams,declinedReference:choice==="" && Boolean(f.options?.length),
           reference:choice==="" ? null : f.options?.[Number(choice)] || null};
       });
-      turn.mealDraft={...prev,useSelectedRecipe:false,foods,title:d.title.trim(),type:d.type,date:d.date,time:d.time,
+      turn.mealDraft={...prev,useSelectedRecipe:false,foods,mealPeriod:d.mealPeriod.trim(),title:d.title.trim(),type:d.type,date:d.date,time:d.time,
         keepRecipe:prev.keepRecipe,declinedDish:prev.declinedDish || Boolean(prev.dishReference && !d.useDish),
         dishReference:d.useDish ? prev.dishReference : null};
       closeSheet();persist();render();
@@ -4248,7 +4342,7 @@ async function roleRequest(role, input, signal) {
   throw Error("Assistant unavailable");
 }
 async function considerHome() {
-  if (!hosted || !homeGate || !db || page !== "home") return;
+  if (!hosted || !homeGate || !db || page !== "home" || mobileChat()) return;
   const signal = homeGate.arrive(canUpdateHome());
   if (!signal) return;
   const profile = db.profile, now = new Date(), day = localDay(now);
@@ -4256,7 +4350,7 @@ async function considerHome() {
   const localTime = day + "T" + now.toTimeString().slice(0,5);
   try {
     const result = await roleRequest("home-card", {profile, localTime, current}, signal);
-    if (signal.aborted || !canUpdateHome() || profile !== db.profile || day !== localDay() ||
+    if (signal.aborted || mobileChat() || !canUpdateHome() || profile !== db.profile || day !== localDay() ||
         (visibleHome().suggestion?.id || null) !== current || result.decision === "keep") return;
     const id = result.decision === "clear" ? null : result.id;
     if (id !== null && !homeContext(db).candidates.some(c => c.id === id)) return;
@@ -4325,6 +4419,15 @@ function requestAnswer(thread, turn) {
 }
 function refreshToday() {
   if (!db || !canUpdateHome()) return;
+  if (mobileChat()) {
+    const now = new Date(), latest = $("#latest-meal");
+    $(".home-heading h1").textContent = greeting(homeName(), now);
+    if (latest && latest.dataset.day !== localDay(now)) {
+      latest.dataset.day = localDay(now);
+      latest.innerHTML = latestMealCard(latest.dataset.day);
+    }
+    return;
+  }
   const brief = $("#home-brief");
   if (!brief) return;
   const now = new Date(), context = visibleHome(now);
@@ -4400,7 +4503,10 @@ async function startJournal() {
     page = "entries";
     restoreEntriesRoute(journalRoute[1]);
   }
-  if (journalTrendsRoutes.includes(url.hash)) page = "timeline";
+  if (url.hash === "#journal" && root.dataset.layout === "mobile") {
+    page = "entries";
+    restoreEntriesRoute(localDay());
+  } else if (journalTrendsRoutes.includes(url.hash)) page = "timeline";
   const requestedEntry = getEntry(url.searchParams.get("evidence"));
   if (requestedEntry?.rows) {
     if (db.profile !== requestedEntry.p) selectProfile(requestedEntry.p);

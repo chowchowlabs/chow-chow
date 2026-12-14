@@ -52,9 +52,7 @@ try{
       await page.getByRole("button", {name:"Open menu"}).click();
       await page.getByRole("button", {name:"Home", exact:true}).click();
       if(c.homeButton){
-        const shortcuts = page.locator(".today-shortcuts:not([open]) summary");
-        if (await shortcuts.isVisible()) await shortcuts.click();
-        if (!await page.getByRole("button",{name:"Log a meal",exact:true}).count()) await page.getByRole("button",{name:"+ Log an entry",exact:true}).click();
+        await page.getByRole("button",{name:"+ Log entry",exact:true}).click();
         await page.getByRole("button",{name:"Log a meal",exact:true}).click();
       }
       const before=new Set((await journal()).entries.map(e=>e.id));

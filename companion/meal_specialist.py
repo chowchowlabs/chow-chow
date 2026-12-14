@@ -14,9 +14,11 @@ ACTIONS = ["inspect", "describe", "correct", "save", "clarify", "nutrition", "jo
 EDIT = ai.obj({"index": {"type": "integer"}, "quantity": {"type": "number"},
                "unit": {"type": "string", "enum": ["fraction", "grams"]}, "evidence": {"type": "string"}})
 SCHEMA = ai.obj({"action": {"type": "string", "enum": ACTIONS}, "edits": ai.array(EDIT),
-                 "save": {"type": "boolean"}, "reply": {"type": "string"},
+                 "mealPeriod": {"type": "string"}, "save": {"type": "boolean"}, "reply": {"type": "string"},
                  "query": {"type": "string"}, "nutrition": {"type": "boolean"}})
 PROMPT = """You are Chow Chow's food logging specialist. Route the user's actual latest words.
+Set mealPeriod only to the occasion the diner explicitly assigns to this meal in this utterance,
+using their exact words. Otherwise return an empty string. Never infer it from time or food names.
 The app can take a still photo now. An empty draft and no attached photo are normal before the first capture.
 Never infer an empty plate from an empty draft. "What foods are on my plate?" means inspect.
 inspect = one fresh photo for a visual question or retry after a failed capture. Reuse an available
@@ -67,7 +69,8 @@ def plan(data):
     text = re.sub(r"[.,!?]+$", "", words.strip().lower()).strip()
     plate_question = r"(?:what(?:'s| is| foods? (?:is|are)) (?:on|in) (?:my|this|the) (?:plate|bowl)|(?:please )?(?:look at|take a look at) (?:my|this) (?:lunch|dinner|breakfast|meal|plate))"
     if re.fullmatch(plate_question, text.replace("’", "'")):
-        return {"action": "inspect"}
+        occasion = re.search(r"\b(lunch|dinner|breakfast)$", text)
+        return {"action": "inspect", **({"mealPeriod": occasion[0]} if occasion else {})}
     if data.get("retry") is True and re.fullmatch(r"(?:okay,? )?(?:can you |please )?(?:try (?:it )?(?:again|now)|retry)(?: now)?", text):
         return {"action": "inspect"}
     if re.fullmatch(r"(?:yes[, ]+)?(?:please )?(?:log|save|record) (?:it|this|that|this meal|my meal)(?: please)?", text):

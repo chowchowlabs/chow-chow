@@ -1,3 +1,4 @@
+import { statedOccasion } from "./meal-occasion.mjs";
 import { api } from "./gemini-session.mjs";
 
 const rounded = (value) => Math.round(value * 10) / 10;
@@ -85,6 +86,7 @@ export function mealSpecialist({
       });
       return { facts: result };
     }
+    const occasion = statedOccasion(plan.mealPeriod, words);
     let edits = plan.action === "correct" ? plan.edits : [];
     const inspecting = ["inspect", "describe"].includes(plan.action);
     if (inspecting) {
@@ -109,6 +111,7 @@ export function mealSpecialist({
         id: crypto.randomUUID(),
         stamp: Date.now(),
         photo,
+        ...(occasion && {mealPeriod:occasion}),
         foods: analysis.foods.map((f) => ({ ...f, consumed: null })),
         lastFood: null,
       };
@@ -131,6 +134,10 @@ export function mealSpecialist({
           return { text: portions.reply || "How much of each food did you eat?" };
         edits = portions.edits;
       }
+    }
+    if (!inspecting && draft && occasion && draft.mealPeriod !== occasion) {
+      draft.mealPeriod = occasion;
+      await remember();
     }
     if (edits.length) {
       progress("Updating your portions…", "meal_detail");
@@ -188,6 +195,7 @@ export function mealSpecialist({
       await journal.save(draft.id, scope, draft.stamp, draft.photo, {
         title,
         reportedFoods: foods,
+        ...(draft.mealPeriod && {mealPeriod:draft.mealPeriod}),
         revisePortions: true,
       });
       check();

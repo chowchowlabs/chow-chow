@@ -1,3 +1,4 @@
+import {statedOccasion} from "../patient-studio/meal-occasion.mjs";
 import {describesLeftovers} from "../patient-studio/meal-portions.mjs";
 import {foodService} from "./food-service.mjs";
 import {validDate} from "../web/records.mjs";
@@ -141,6 +142,7 @@ export async function readFoodLog(state, turn, previous, savedRecipe, signal, in
   if (hasPhoto) parts.push(imagePart(turn.media.src));
   const foodFields={...item.properties,scaleGrams:gram,scaleEvidence:string};
   const instructions=[instruction,
+    "For mealPeriod, quote the occasion the person explicitly calls this meal in the current message (for example lunch or snack). Return an empty string if unstated. A food name, time, photograph, earlier meal or negated suggestion is not an occasion.",
     "If the person explicitly reports a kitchen-scale measurement of a served portion in grams, put its numeric weight in scaleGrams and quote the exact supporting phrase from the current message in scaleEvidence. Otherwise use zero and an empty string. A weighed serving alone does not establish how much was eaten. Only fill amount for consumption with separate supporting evidence. Never copy a scale reading into photoWeight."];
 
   if (hasPhoto) {
@@ -258,10 +260,11 @@ export async function readFoodLog(state, turn, previous, savedRecipe, signal, in
   } catch {lookupFailed=true;}
   const date=r.date || prior?.date || turn.localTime.slice(0,10), time=r.time || "";
   if (!validDate(date) || (time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time))) throw Error("Invalid log time");
+  const mealPeriod = statedOccasion(r.mealPeriod, turn.q) || prior?.mealPeriod || "";
   const draft={version:2,beforeEating:r.beforeEating===true,servingPhotoId:prior?.servingPhotoId || (hasPhoto ? turn.turnId : undefined),
       awaitingLeftoverConfirmation:foods.some(f=>f.leftGrams!=null && f.eatenGrams==null),
       logId:prior?.logId || turn.turnId,type:r.type,title,date,time,foods,
-      useSelectedRecipe,mealPeriod:r.mealPeriod,dishReference,declinedDish:prior?.declinedDish || false,recipe:r.recipe,asked:asked+Number(Boolean(question)),lookupFailed,
+      useSelectedRecipe,mealPeriod,dishReference,declinedDish:prior?.declinedDish || false,recipe:r.recipe,asked:asked+Number(Boolean(question)),lookupFailed,
       ...(r.servings>0 ? {portion:r.servings} : {}),...(repeat ? {repeatId:repeat.id,repeatName:repeat.name,repeatDate:repeat.date} : {}),
       ...(prior?.editingEntryId ? {editingEntryId:prior.editingEntryId} : {})};
   if (revised) return checkEstimatedPortions(draft,check.kind,check.nextQuestion);

@@ -2557,15 +2557,45 @@ h1, h2, .logotype, .home-heading h1, .home-copy h2,
   .mobile-welcome {
     min-height: max(8rem, calc(var(--library-visible-height, 100dvh) - var(--app-tray-height) - env(safe-area-inset-top) - 90px));
     display: grid;
-    align-content: center;
-    gap: .5rem;
+    align-content: start;
+    gap: 1.8rem;
+    padding-top: clamp(1.75rem, 7vh, 3.75rem);
   }
   .mobile-welcome .home-heading { text-align: center; margin: 0; gap: .25rem; }
   .home-heading h1 { font: 600 1.25rem/1.35 var(--sans); }
-  .home-heading p, .today-shortcuts summary { color: var(--dim); }
-  .today-shortcuts { text-align: center; }
-  .today-shortcuts summary { width: fit-content; margin: auto; padding: .65rem .4rem; cursor: pointer; font-size: .9rem; }
-  .today-shortcuts .home-log { margin-bottom: .75rem; }
+  .home-heading p { color: var(--dim); }
+  .meal-section-heading, .meal-meta { display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
+  .meal-section-heading :is(h1,h2), .day-section h3 { margin:0; font-family:var(--sans); }
+  .meal-section-heading h2 { font-size:1.125rem; }
+  .meal-section-heading h1 { font-size:1.4rem; }
+  .journal-log, .meal-menu summary, .day-options summary { min-height:44px; display:flex; align-items:center; }
+  .journal-log { padding:0 .25rem; color:var(--action); font-weight:500; }
+  .latest-meal-card, .day-entry { background:var(--panel); border:0; border-radius:1.3rem; }
+  .latest-meal-card { padding:.25rem 1rem 1rem; }
+  .meal-meta, .day-entry small, .meal-food small, .day-section h3, .day-options summary { color:var(--dim); }
+  .meal-food, .day-entry { display:flex; align-items:center; width:100%; gap:.8rem; text-align:start; color:var(--ink); }
+  .meal-food { padding:.4rem 0; min-height:50px; }
+  .meal-food > span, .day-entry > span { flex:1; min-width:0; overflow-wrap:anywhere; }
+  .meal-food strong, .day-entry strong { display:block; font:550 1.0625rem/1.35 var(--sans); }
+  .meal-food > .ico:first-child, .day-entry > .ico:first-child {
+    box-sizing:border-box; width:38px; height:38px; padding:10px; border-radius:12px; background:var(--wash); color:var(--dim); flex:none;
+  }
+  .meal-food > .ico:last-child, .day-entry > .ico:last-child { flex:none; width:16px; color:var(--dim); }
+  .meal-food small, .day-entry small { display:block; font-size:.825rem; }
+  .meal-check { margin-top:.6rem; padding:.55rem .95rem; min-height:44px; border-radius:2rem; background:var(--wash); }
+  .meal-menu { position:relative; }
+  .meal-menu summary { justify-content:center; min-width:44px; font-size:1.25rem; cursor:pointer; }
+  .meal-menu summary::-webkit-details-marker { display:none; }
+  .meal-menu > div { position:absolute; z-index:2; right:0; min-width:11rem; padding:.75rem; border-radius:1rem; background:var(--wash); }
+  .meal-menu p { margin:0; }
+  .day-journal > header { margin:1rem 0 .8rem; }
+  .day-journal > header p { margin:0; font-size:.9rem; }
+  .day-section { margin-bottom:1.1rem; }
+  .day-section h3 { margin-bottom:.4rem; font-size:.9rem; font-weight:500; }
+  .day-entry { margin:.2rem 0; min-height:4.5rem; padding:.7rem .9rem; }
+  .day-options summary { width:fit-content; cursor:pointer; font-size:.9rem; }
+  .day-options > div { display:flex; flex-wrap:wrap; gap:.45rem; }
+  .day-options button { min-height:44px; }
   #home-brief { text-align: start; }
   .chat-view > .back { display: none; }
   .chat-head h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -2632,7 +2662,6 @@ h1, h2, .logotype, .home-heading h1, .home-copy h2,
   }
   &:has(#question:focus) {
     #app-tray { padding-inline: max(.75rem, env(safe-area-inset-left)) max(.75rem, env(safe-area-inset-right)); }
-    .today-shortcuts:not([open]) { display: none; }
     #app-composer { padding-bottom: max(.5rem, env(safe-area-inset-bottom)); }
   }
 }

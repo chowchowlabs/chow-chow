@@ -18,6 +18,7 @@ export function mealShortcutJournal(getState, storage, render) {
     if (entry && (entry.before?.src ?? null) !== photo) throw Error("This capture already has a different photo.");
     if (entry && details.revisePortions && Array.isArray(details.reportedFoods)) {
       entry.reportedFoods = details.reportedFoods;
+      if (details.mealPeriod) entry.mealPeriod = details.mealPeriod;
       if (db.homeCards) delete db.homeCards[db.profile];
       render();
     }
@@ -25,6 +26,7 @@ export function mealShortcutJournal(getState, storage, render) {
       const date = new Date(stamp - recorded.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
       db.entries.push({id, p: db.profile, date, time: recorded.toTimeString().slice(0, 5), recordedAt: stamp,
         title: details.title || "Meal photo", type: "Meal", notes: details.notes || "",
+        ...(details.mealPeriod && {mealPeriod:details.mealPeriod}),
         ...(details.reportedFoods && {reportedFoods:details.reportedFoods}), ...(photo && {before: {name: details.reportedFoods ? "Meal photo" : "Glasses photo", src: photo}})});
       if (db.homeCards) delete db.homeCards[db.profile];
       render();
