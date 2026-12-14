@@ -102,7 +102,7 @@ try {
   await page.goto(base + "/join");
   await page.locator("input[name=code]").fill((await readFile(codeFile, "utf8")).trim());
   await page.locator("form button").click();
-  await page.locator("#app-nav").waitFor();
+  await page.locator("#compose").waitFor();
   if (await page.locator("#account-name").isVisible()) {
     await page.locator("#account-name input").fill("Eval user");
     await page.getByRole("button", { name: "Save name" }).click();

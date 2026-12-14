@@ -62,7 +62,10 @@ try {
   for (const native of [false, true]) {
     state = null;
     captures = 0;
-    const ctx = await browser.newContext({ permissions: ["microphone", "camera"] });
+    const ctx = await browser.newContext({
+      permissions: ["microphone", "camera"],
+      ...(native && { isMobile: true, hasTouch: true, viewport: { width: 390, height: 844 } }),
+    });
     const page = await ctx.newPage();
     await page.addInitScript((native) => {
       window.cameraOpens = 0;
@@ -131,7 +134,43 @@ try {
     }, native);
     await page.goto("http://127.0.0.1:" + server.address().port + "/patient/studio/");
     const click = (label) => page.getByRole("button", { name: label, exact: true }).click();
+    const draft = "Lunch with a side salad. ".repeat(140);
+    if (native) {
+      const menu = page.getByRole("button", {name:"Open menu"});
+      const live = page.getByRole("button", {name:"Talk to Chow Chow"});
+      assert.ok((await live.boundingBox()).x > 195 && (await live.boundingBox()).y < 60);
+      await menu.click();
+      await page.getByRole("button", {name:"Search chats"}).click();
+      await page.getByRole("dialog").getByRole("button", {name:"Close dialog"}).click();
+      const field = page.locator("#question");
+      const tabs = page.locator("#app-nav");
+      assert.equal(await tabs.isVisible(), true);
+      await field.fill("Lunch");
+      const short = await field.boundingBox();
+      await field.fill(draft);
+      const tall = await field.boundingBox();
+      assert.ok(tall.height > short.height && tall.height <= 128);
+      const scrolls = await field.evaluate(el => {
+        el.scrollTop = el.scrollHeight;
+        return el.scrollTop > 0 && el.scrollHeight > el.clientHeight;
+      });
+      assert.ok(scrolls);
+      assert.equal(await tabs.isVisible(), false);
+      await field.blur();
+      assert.equal(await tabs.isVisible(), true);
+      assert.equal(await field.inputValue(), draft);
+      await field.focus();
+      assert.equal(await tabs.isVisible(), false);
+      assert.equal(await page.getByRole("button", {name:"Send question"}).isVisible(), true);
+      await field.fill("Lunch");
+      assert.equal((await field.boundingBox()).height, short.height);
+      await field.fill(draft);
+    }
     await click("Talk to Chow Chow");
+    if (native) {
+      assert.equal(await page.locator("#question").inputValue(), draft);
+      await page.locator("#question").fill("");
+    }
     await page.getByText(/Camera off ·/).waitFor();
     assert.equal(await page.evaluate(() => cameraOpens), 0);
     await click("Show Chow Chow");
@@ -211,6 +250,24 @@ try {
     assert.equal(await page.evaluate(() => cameraOpens), previews);
     await click("End Live");
     assert.equal(await page.evaluate(() => audioTrack.readyState), "ended");
+    if (native) {
+      const toolbar = page.locator(".reply-toolbar[data-reply-id]").first();
+      const turnId = decodeURIComponent(await toolbar.getAttribute("data-reply-id"));
+      const up = toolbar.getByRole("button", {name:"Thumbs up"});
+      const down = toolbar.getByRole("button", {name:"Thumbs down"});
+      for (const [button, rating] of [[up, "up"], [down, "down"], [down, undefined]]) {
+        const saved = page.waitForResponse(response => {
+          const request = response.request();
+          if (!response.url().endsWith("/api/journal") || request.method() !== "PUT") return false;
+          const messages = request.postDataJSON().state.threads.flatMap(t => t.messages);
+          return messages.some(m => m.turnId === turnId && m.rating === rating);
+        });
+        await button.click();
+        await saved;
+        assert.equal(await up.getAttribute("aria-pressed"), String(rating === "up"));
+        assert.equal(await down.getAttribute("aria-pressed"), String(rating === "down"));
+      }
+    }
     await ctx.close();
     console.log(
       (native ? "Glasses" : "Phone") +

@@ -15,9 +15,8 @@ try {
   await page.addInitScript(() => { window.webkit = {messageHandlers:{glasses:{postMessage:message => (window.messages ||= []).push(message)}}}; });
   await page.goto(pageURL);
   await page.locator("#compose").waitFor();
-  const brand = page.getByRole("button", {name: "Chow Chow Home"});
-  assert.equal(await brand.innerText(), "Chow Chow");
-  await brand.locator("img").evaluate(img => img.decode());
+  const menu = page.getByRole("button", {name:"Open menu"});
+  assert.equal(await page.locator("#journal-drawer").isVisible(), false);
   await page.evaluate(() => {
     window.messages = [];
     window.submissions = [];
@@ -27,7 +26,8 @@ try {
     window.webkit = {messageHandlers: {glasses: {postMessage: message => window.messages.push(message)}}};
   });
   if (!await page.evaluate(() => Boolean(window.glassesChat))) await page.addScriptTag({content: bridge});
-  await page.locator('#header [data-a=settings]').click();
+  await menu.click();
+  await page.getByRole("button", {name:"Settings and household memory"}).click();
   const micSetting = page.getByLabel("Microphone", {exact:true});
   assert.equal(await micSetting.inputValue(), "automatic");
   await micSetting.selectOption("glasses");
@@ -65,7 +65,7 @@ try {
       };
     });
     assert.ok(Math.max(...layout.centers) - Math.min(...layout.centers) <= 1, JSON.stringify(layout));
-    assert.ok(layout.fits && layout.height >= 52 && layout.alignment === "left", JSON.stringify(layout));
+    assert.ok(layout.fits && layout.height >= 44 && layout.height <= 48 && layout.alignment === "left", JSON.stringify(layout));
   }
   await page.setViewportSize({width:390, height:844});
   const mic = page.locator('#compose [data-a="voice"]');
@@ -146,7 +146,8 @@ try {
   const old = await page.evaluate(() => window.messages.at(-1));
   await page.evaluate(id => window.glassesChat.progress(id,"listening","Listening…"), old.id);
   await sendRecording.click();
-  await page.locator("#app-nav [data-page=library]").click();
+  await menu.click();
+  await page.locator("#drawer-nav [data-page=library]").click();
   assert.equal(await page.evaluate(id => window.glassesChat.complete(id, "voice", "Stale capture"), old.id), false);
   assert.equal(await page.evaluate(() => window.submissions.length), 2);
   const beforeLibrary = await page.evaluate(() => window.messages.filter(m => m.action === "reply").length);
@@ -163,8 +164,10 @@ try {
   await page.waitForFunction(count => window.messages.filter(m => m.action === "reply").length > count, beforeLibrary);
   assert.equal(await page.evaluate(() => window.messages.at(-1).text), "Sample Library answer.");
   await page.evaluate(() => window.glassesChat.configure(false));
-  await page.locator("#app-nav [data-page=home]").click();
-  await page.locator('#header [data-a=settings]').click();
+  await menu.click();
+  await page.locator("#drawer-nav [data-page=home]").click();
+  await menu.click();
+  await page.getByRole("button", {name:"Settings and household memory"}).click();
   assert.equal(await micSetting.inputValue(), "glasses");
   await micSetting.selectOption("automatic");
   await page.locator("#sheet").evaluate(dialog => dialog.close());

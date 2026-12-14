@@ -16,8 +16,9 @@ export function recordDiscoverTurn(state, profile, id, turn, search, now = new D
     state.threads.unshift(thread);
   }
   const index = thread.messages.findIndex(message => message.turnId === turn.turnId);
-  if (index === -1) thread.messages.push({...turn});
-  else thread.messages[index] = {...turn};
+  const saved = {...turn};
+  if (index === -1) thread.messages.push(saved);
+  else thread.messages[index] = saved;
   if (thread.messages.at(-1)?.turnId === turn.turnId) thread.discover = search;
-  return true;
+  return saved;
 }

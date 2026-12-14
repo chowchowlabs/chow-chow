@@ -1737,10 +1737,10 @@ export function mountLibrary(root, host) {
       actions.innerHTML = assistantOutput();
       const description = actions.querySelector("p, strong");
       const answer = description?.textContent || "";
-      discovery.beginRecipeQuestion(question, recipe.title)(answer);
+      const reply = discovery.beginRecipeQuestion(question, recipe.title)(answer);
       description?.remove();
       main.querySelector('.ap-turn[data-who="agent"]:last-child')?.append(actions);
-      questions.push({question, answer});
+      questions.push({question, text: answer, reply});
       icons();
     } else {
       draw(false);
@@ -1952,7 +1952,7 @@ export function mountLibrary(root, host) {
       } else {
         if (similar) throw Error("No catalog identity");
         const turns = questions.slice(-2).flatMap(turn => [
-          { who: "user", text: turn.question }, { who: "agent", text: turn.answer },
+          { who: "user", text: turn.question }, { who: "agent", text: turn.text },
         ]);
         if (!host.onlineRecipes) throw Error("Recipe discussion unavailable");
         const response = await catalogRequest("discuss", {
@@ -1977,12 +1977,12 @@ export function mountLibrary(root, host) {
       answer ||= "Recipe chat is unavailable right now.";
     }
     if (recipeRoute !== origin || !root.isConnected || discovery?.conversationId !== chat) return;
-    finishTurn?.(answer, sources);
+    const reply = finishTurn?.(answer, sources);
     if (specialistResult) {
       foodSession = specialistResult.session || null;
       rememberFoodChat(session?.key, foodSession);
     }
-    questions.push({ question, answer });
+    questions.push({ question, text: answer, reply });
     assistantQuestion = "";
     assistantReply = null;
     questionPending = false;
@@ -1997,7 +1997,7 @@ export function mountLibrary(root, host) {
       prompt: screen === "detail" && host.onlineRecipes && !questionPending && (get().foodId || recipeRoute?.type === "starter") ?
         (foodSession?.followUp === "match_nutrition" ? "Match nutrition" : "Find similar foods") : null,
       recipe: get(), note: discovery && screen === "detail" ? null :
-        questionPending ? {text: "Checking this recipe…"} : questions.at(-1) && {text: questions.at(-1).answer},
+        questionPending ? {text: "Checking this recipe…"} : questions.at(-1),
     });
   }
 
