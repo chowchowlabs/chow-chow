@@ -138,7 +138,7 @@ export function createDiscovery(documents, profile, {compose, focusComposer, cle
     const history = (thread?.messages || []).flatMap(message => [
       ...(message.q ? [{who: "user", text: message.q, media: message.media, recipeTitle: message.recipeTitle}] : []),
       ...(message.text ? [{
-        who: "agent", text: message.text, sources: message.catalogSources ?? [],
+        who: "agent", reply: message, text: message.text, sources: message.catalogSources ?? [],
         recipe: savedRecipe(message.catalogRecipe), foodSources: message.foodSources, change: message.discoverChange,
         knowledge: message.knowledge, householdReason: message.householdReason, inflammationItems: message.inflammationItems,
         reportable: message.reportable, question: message.q,
@@ -222,21 +222,22 @@ export function createDiscovery(documents, profile, {compose, focusComposer, cle
     });
     el.innerHTML = '<small>' + esc([label, turn.recipeTitle].filter(Boolean).join(" · ")) + '</small><p>' + body + '</p>' +
       (turn.media?.name ? '<small>' + esc(turn.media.name) + '</small>' : "") + citations +
-      (turn.who === "agent" && turn.text ? replyToolbar('data-turn-action="copy"',
+      (turn.who === "agent" && turn.text ? replyToolbar('data-turn-action="rate"', turn.reply || turn,
         (turn.knowledge?.length || turn.householdReason ? action("guidance", "Why this?") : "") +
         (turn.reportable ? action("report", "Report this answer") : "")) : "");
     el.onclick = event => {
       const button = event.target.closest("[data-turn-action]");
-      if (button) turnAction(button.dataset.turnAction, turn);
+      if (button) turnAction(button.dataset.turnAction, turn, button);
     };
     return el;
   }
   function append(who, text, change = "", sources = [], recipeId = "", media = null, chat = state, evidence = {}, replyTo = chat.message) {
     const recipe = byId.get(recipeId);
-    chat.turns.push({
+    const turn = {
       who, text, change, sources, recipe, media, ...evidence,
       question: who === "agent" ? replyTo?.q || "" : "",
-    });
+    };
+    chat.turns.push(turn);
     const newMessage = () => ({turnId: conversations.id(), stamp: Date.now(), q: "", text: "", ids: [], choices: []});
     let message;
     if (who === "user") {
@@ -255,7 +256,7 @@ export function createDiscovery(documents, profile, {compose, focusComposer, cle
     }
     if (chat.id) {
       const {query, soup, ingredient, time, strict, previousQuestion, previousRecipe, previousInflammation} = chat;
-      conversations.record(chat.id, message, {
+      const saved = conversations.record(chat.id, message, {
         query, soup, ingredient, time, strict, previousQuestion, previousRecipe, previousInflammation,
         exclude: chat.exclude,
         ...(remote && chat.ranking ? {
@@ -264,9 +265,10 @@ export function createDiscovery(documents, profile, {compose, focusComposer, cle
             more: chat.page.more || chat.ranking.length > 20},
         } : {}),
       });
+      if (who === "agent") turn.reply = saved || message;
     }
     if (chat === state) split.showTurns(chat.turns, renderTurn);
-    return message;
+    return turn.reply || message;
   }
   function beginRecipeQuestion(question, recipeTitle) {
     const chat = state;

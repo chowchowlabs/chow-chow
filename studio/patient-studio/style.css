@@ -2521,7 +2521,7 @@ h1, h2, .logotype, .home-heading h1, .home-copy h2,
 /* The mobile conversation shares a single edge-to-edge canvas. */
 :root[data-layout="mobile"] {
   --mobile-width: 100%;
-  --chat-gutter: .75rem;
+  --chat-gutter: clamp(12px, 5.2vw, 20px);
   --chat-left: max(var(--chat-gutter), env(safe-area-inset-left));
   --chat-right: max(var(--chat-gutter), env(safe-area-inset-right));
   scroll-padding-bottom: calc(var(--app-tray-height) + var(--keyboard-inset, 0px) + 12px);
@@ -2571,7 +2571,13 @@ h1, h2, .logotype, .home-heading h1, .home-copy h2,
   .chat-head h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .chat-head:has(h1:only-child) { margin: 0; }
   .thread { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .turn { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .turn { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .reply { --reply-part-gap: 10px; gap: var(--reply-part-gap); }
+  /* The rating controls provide their own vertical padding. */
+  .reply > .reply-toolbar { margin-block-start: calc(0px - var(--reply-part-gap)); }
+  .reply > .intake-card { margin-block: 0; }
+  .reply-toolbar > button, .reply-more > summary { height: 32px; }
+  .reply > .chat-author { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .question { border-radius: 1.35rem; padding: .55rem .9rem; max-width: 88%; }
   .tool-steps:not([open]) { width: fit-content; border-color: transparent; background: transparent; color: var(--dim); }
   .tool-steps:not([open]) summary { padding-inline: 0; }
@@ -2597,13 +2603,15 @@ h1, h2, .logotype, .home-heading h1, .home-copy h2,
     overflow-y: auto;
     overscroll-behavior-y: contain;
   }
-  #compose:is([data-editing], :has(#question:not(:placeholder-shown))).chow-chow-compose {
+  #app-tray #compose:is([data-editing], :has(#question:not(:placeholder-shown))).chow-chow-compose {
+    padding-top: .5rem;
     border-radius: 1.35rem;
     #question { grid-column: 1 / -1; order: 1; padding-inline: .65rem; }
     .chow-chow-add, .compose-tools { order: 2; }
     .compose-tools { min-height: 44px; justify-self: end; }
   }
   &:has(#compose[data-editing]) {
+    #app-tray { padding-inline: max(.75rem, env(safe-area-inset-left)) max(.75rem, env(safe-area-inset-right)); }
     .today-shortcuts:not([open]) { display: none; }
     #app-composer { padding-bottom: max(.5rem, env(safe-area-inset-bottom)); }
   }
@@ -2656,7 +2664,7 @@ html:has(#journal-drawer[open]) { overflow: hidden; }
   .entry-list:has(.meal-tile) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .65rem;
+    gap: clamp(10px, 3.5vw, 14px);
     border: 0;
   }
   .entry-list:has(.meal-tile) > :not(.meal-tile) { grid-column: 1 / -1; }
@@ -2702,15 +2710,15 @@ html:has(#journal-drawer[open]) { overflow: hidden; }
   }
 }
 
-.reply-toolbar { display: flex; align-items: flex-start; gap: .1rem; color: var(--dim); }
+.reply-toolbar { display: flex; align-items: flex-start; gap: 0; margin-inline-start: -4px; color: var(--dim); }
 .reply-toolbar > button, .reply-more > summary {
-  display: grid; place-items: center; width: 44px; height: 44px;
+  display: grid; place-items: center; width: 24px; height: 40px;
   padding: 0; border: 0; border-radius: 50%; color: inherit; background: transparent; cursor: pointer;
 }
-.reply-toolbar .ico { width: 18px; height: 18px; }
+.reply-toolbar .ico { width: 16px; height: 16px; }
 .reply-more { position: relative; }
 .reply-more summary::-webkit-details-marker { display: none; }
-.reply-toolbar > button:hover, .reply-more[open] > summary { background: var(--wash); }
+.reply-toolbar > button:hover, .reply-more[open] > summary { background: radial-gradient(circle closest-side, var(--wash) 98%, transparent); }
 .reply-menu {
   position: absolute; z-index: 3; bottom: 100%; left: 0; width: max-content;
   max-width: 14rem; padding: .35rem; border-radius: 1rem; background: var(--panel);
@@ -2718,3 +2726,8 @@ html:has(#journal-drawer[open]) { overflow: hidden; }
 }
 .reply-menu button { display: block; min-height: 44px; padding: .5rem .75rem; }
 .composer-note .reply-menu, .ap-turn .reply-menu { position: static; }
+
+.reply-toolbar [data-rating="down"] .ico { transform: rotate(180deg); }
+.reply-toolbar [aria-pressed="true"] .ico { fill: currentColor; color: var(--ink); }
+#chow-chow-recipe-workspace .ap-turn .reply-toolbar button,
+.composer-note .reply-toolbar button { margin-inline: 0; }

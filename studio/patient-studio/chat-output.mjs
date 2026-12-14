@@ -7,10 +7,12 @@ export function answerMarkup(text) {
 }
 
 // Callers provide the action attributes for their own chat surface.
-export function replyToolbar(copyAction, moreActions = "") {
-  const copy = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="12" height="13" rx="2"/><path d="M8 8V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></svg>';
+export function replyToolbar(action, reply, moreActions = "") {
+  const thumb = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3Zm0 0 5-7c.5-.7 2-.4 2.4.6.6 1.6.1 3.6-.4 5.4h5a2 2 0 0 1 2 2.4l-1.6 7.8A2.2 2.2 0 0 1 17.2 21H11l-4-1.5"/></svg>';
+  const vote = (value, label) => `<button type="button" ${action} data-rating="${value}" aria-label="${label}" title="${label}" aria-pressed="${reply.rating === value}">${thumb}</button>`;
   const more = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="3"/></svg>';
-  return `<div class="reply-toolbar"><button type="button" ${copyAction} aria-label="Copy answer" title="Copy answer">${copy}</button>` +
+  const identity = reply.turnId ? ` data-reply-id="${encodeURIComponent(reply.turnId)}"` : "";
+  return `<div class="reply-toolbar"${identity}>` + vote("up", "Thumbs up") + vote("down", "Thumbs down") +
     (moreActions ? `<details class="reply-more"><summary aria-label="More answer actions" title="More answer actions">${more}</summary><div class="reply-menu">${moreActions}</div></details>` : "") + "</div>";
 }
 

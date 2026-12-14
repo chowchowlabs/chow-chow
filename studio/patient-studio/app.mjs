@@ -804,7 +804,7 @@ function renderComposer() {
       const citations = chatCitations(note.sources, esc, label => btn(label, "library-sources", {}, "citation"));
       const moreActions = (note.knowledge?.length || note.householdReason ? btn("Why this?", "library-guidance", {}, "link-btn") : "") +
         (note.reportable ? btn("Report this answer", "library-report", {}, "link-btn") : "");
-      const actions = replyToolbar('data-a="copy-library-answer"', moreActions);
+      const actions = provider.pending ? "" : replyToolbar('data-a="rate-note"', note.reply || note, moreActions);
       const text = esc(note.text);
       region.innerHTML = note.text.length > 200
         ? `<details><summary>${esc(note.text.slice(0, 145).replace(/\s+\S*$/, ""))}…</summary><p>${text}${citations}</p>${actions}</details>`
@@ -1208,7 +1208,8 @@ function visual(r, i) {
   }
 }
 function chatReply(r, i) {
-  const author = `<span class="agent-mark">${chayoteMark}Chow Chow${r.answeredBy==="built-in" && !pendingTurns.has(r.turnId) ? " · Built-in reply" : ""}</span>`;
+  const builtIn = r.answeredBy === "built-in" && !pendingTurns.has(r.turnId);
+  const author = `<span class="agent-mark${builtIn ? "" : " chat-author"}">${chayoteMark}Chow Chow${builtIn ? " · Built-in reply" : ""}</span>`;
   if (activeReply?.turn === r) {
     const status = replyStatus(activeReply);
     return author + '<div class="tool-activity">' + stepsMarkup(r.steps,esc,true) +
@@ -1245,7 +1246,7 @@ function chatReply(r, i) {
     const href = recipeHash(item.route) + "?section=chart" + (r.inflammationSearch.method && r.inflammationSearch.method !== "fii" ? "&method=" + encodeURIComponent(r.inflammationSearch.method) : "");
     return `<a class="soft" href="${esc(href)}" data-inflammation-link>Chart for ${esc(item.title)}</a>`;
   }).join("")}<a class="soft" href="${esc(inflammationHash(r.inflammationSearch))}" data-inflammation-link>View ${esc(r.inflammationSearch.type)} in Library</a></div>` : "";
-  return `${author}${passages || `<div class="answer-markdown">${answerMarkup(r.text)}</div>${citations || journal ? `<div>${citations} ${journal}</div>` : ""}`}${stepsMarkup(r.steps,esc,false,r.ids.length > 0)}${r.notice ? `<small role="status">${esc(r.notice)}</small>` : ""}${r.catalogRecipe && /^[a-z0-9-]{1,180}$/.test(r.catalogRecipe.slug) ? `<a class="soft" href="/library/recipe/${encodeURIComponent(r.catalogRecipe.slug)}" data-catalog-recipe="${esc(r.catalogRecipe.slug)}">Open ${esc(r.catalogRecipe.title)}</a>` : ""}${inflammation}${mealCard}${retry}${visual(r, i)}${r.householdMemory ? `<details class="memory-used"><summary>Household memory shared</summary><p>${esc(r.householdMemory)}</p></details>` : ""}${r.sourceVersions?.some((v, j) => v !== JSON.stringify(getEntry(r.ids[j]))) ? btn("Source edited · Check again", "recheck", { i }, "soft") : ""}${actions ? `<div class="choices">${actions}</div>` : ""}${r.text || passages ? replyToolbar(`data-a="copy-answer" data-i="${i}"`, why + report) : ""}`;
+  return `${author}${passages || `<div class="answer-markdown">${answerMarkup(r.text)}</div>${citations || journal ? `<div>${citations} ${journal}</div>` : ""}`}${stepsMarkup(r.steps,esc,false,r.ids.length > 0)}${r.notice ? `<small role="status">${esc(r.notice)}</small>` : ""}${r.catalogRecipe && /^[a-z0-9-]{1,180}$/.test(r.catalogRecipe.slug) ? `<a class="soft" href="/library/recipe/${encodeURIComponent(r.catalogRecipe.slug)}" data-catalog-recipe="${esc(r.catalogRecipe.slug)}">Open ${esc(r.catalogRecipe.title)}</a>` : ""}${inflammation}${mealCard}${retry}${visual(r, i)}${r.householdMemory ? `<details class="memory-used"><summary>Household memory shared</summary><p>${esc(r.householdMemory)}</p></details>` : ""}${r.sourceVersions?.some((v, j) => v !== JSON.stringify(getEntry(r.ids[j]))) ? btn("Source edited · Check again", "recheck", { i }, "soft") : ""}${actions ? `<div class="choices">${actions}</div>` : ""}${r.text || passages ? replyToolbar(`data-a="rate-answer" data-i="${i}"`, r, why + report) : ""}`;
 }
 function sentAttachment(media, index, extra) {
   if (!media) return "";
@@ -1477,11 +1478,11 @@ async function renderLibrary(snapshotFile) {
   }
   libraryAssistant = mountLibrary(workspace, {
     starters,catalog,profile:profileId,journalKey:storageClient.journalKey,
-    libraryTurnAction(action, turn) {
+    libraryTurnAction(action, turn, button) {
       if (action === "sources") showCitationSources(turn.sources);
       if (action === "guidance") showSheet("why-answer", turn);
       if (action === "report") openAnswerReport("library", turn);
-      if (action === "copy") void copyReplyText(turn.text);
+      if (action === "rate") rateAnswer(turn.reply || turn, button);
     },
     discoveryComposer(config) {
       if (workspace.isConnected) syncDiscoveryComposer(config);
@@ -1511,7 +1512,9 @@ async function renderLibrary(snapshotFile) {
         rememberTab();
       },
       record(id, message, search) {
-        if (recordDiscoverTurn(db, profileId, id, message, search)) persist();
+        const saved = recordDiscoverTurn(db, profileId, id, message, search);
+        if (saved) persist();
+        return saved;
       },
       ready() {
         if (!storageClient.revision && storageClient.synced) persist();
@@ -1802,14 +1805,20 @@ function showCitationSources(raw) {
   const sources = citationSources(raw);
   if (sources.length) showSheet("citation-sources", { sources });
 }
-async function copyReplyText(text) {
-  if (!text) return;
-  try {
-    await navigator.clipboard.writeText(text);
-    toast("Answer copied");
-  } catch {
-    toast("Clipboard unavailable. Select the answer to copy it.");
+function rateAnswer(reply, button) {
+  if (!reply) return;
+  const value = button.dataset.rating;
+  if (reply.rating === value) delete reply.rating;
+  else reply.rating = value;
+  // A recipe reply can appear in both the Library transcript and the composer note.
+  const toolbar = button.closest(".reply-toolbar");
+  const id = toolbar.dataset.replyId;
+  const controls = id ? document.querySelectorAll(`[data-reply-id="${CSS.escape(id)}"] [data-rating]`) :
+    toolbar.querySelectorAll("[data-rating]");
+  for (const control of controls) {
+    control.setAttribute("aria-pressed", String(control.dataset.rating === reply.rating));
   }
+  persist();
 }
 function openAnswerReport(surface, reply) {
   showSheet("answer-report", {
@@ -2705,13 +2714,6 @@ function chooseAction(a, d = {}) {
     }
     case "library-sources": showCitationSources(composerProvider()?.note?.sources); break;
     case "library-guidance": showSheet("why-answer", composerProvider().note); break;
-    case "copy-answer": {
-      const reply = getThread()?.messages[Number(d.i)];
-      const passages = reply?.kind === "knowledge" && reply.knowledge?.map(p => p.text).join("\n\n");
-      void copyReplyText(passages || reply?.text);
-      break;
-    }
-    case "copy-library-answer": void copyReplyText(composerProvider()?.note?.text); break;
     case "library-report": openAnswerReport("library", composerProvider().note); break;
     case "report-answer": {
       const reply = getThread()?.messages[Number(d.i)];
@@ -3521,6 +3523,15 @@ document.addEventListener("click", (ev) => {
   }
   const target = ev.target.closest("[data-a]");
   if (target) {
+    if (target.dataset.a === "rate-answer") {
+      rateAnswer(getThread()?.messages[Number(target.dataset.i)], target);
+      return;
+    }
+    if (target.dataset.a === "rate-note") {
+      const note = composerProvider()?.note;
+      rateAnswer(note?.reply || note, target);
+      return;
+    }
     if (target.closest("#journal-drawer")) $("#journal-drawer").close();
     if (target.dataset.a === "dismiss-drawer") return;
     chooseAction(target.dataset.a, target.dataset);

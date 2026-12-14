@@ -243,6 +243,24 @@ try {
     assert.equal(await page.evaluate(() => cameraOpens), previews);
     await click("End Live");
     assert.equal(await page.evaluate(() => audioTrack.readyState), "ended");
+    if (native) {
+      const toolbar = page.locator(".reply-toolbar[data-reply-id]").first();
+      const turnId = decodeURIComponent(await toolbar.getAttribute("data-reply-id"));
+      const up = toolbar.getByRole("button", {name:"Thumbs up"});
+      const down = toolbar.getByRole("button", {name:"Thumbs down"});
+      for (const [button, rating] of [[up, "up"], [down, "down"], [down, undefined]]) {
+        const saved = page.waitForResponse(response => {
+          const request = response.request();
+          if (!response.url().endsWith("/api/journal") || request.method() !== "PUT") return false;
+          const messages = request.postDataJSON().state.threads.flatMap(t => t.messages);
+          return messages.some(m => m.turnId === turnId && m.rating === rating);
+        });
+        await button.click();
+        await saved;
+        assert.equal(await up.getAttribute("aria-pressed"), String(rating === "up"));
+        assert.equal(await down.getAttribute("aria-pressed"), String(rating === "down"));
+      }
+    }
     await ctx.close();
     console.log(
       (native ? "Glasses" : "Phone") +
