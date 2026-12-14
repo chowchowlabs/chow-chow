@@ -1,3 +1,4 @@
+import { replyToolbar } from "../chat-output.mjs";
 import media from "./recipe-media.json";
 import { renderIcons } from "./icons.mjs";
 import { recipeDisplayName } from "../recipe-context.mjs";
@@ -221,8 +222,9 @@ export function createDiscovery(documents, profile, {compose, focusComposer, cle
     });
     el.innerHTML = '<small>' + esc([label, turn.recipeTitle].filter(Boolean).join(" · ")) + '</small><p>' + body + '</p>' +
       (turn.media?.name ? '<small>' + esc(turn.media.name) + '</small>' : "") + citations +
-      (turn.knowledge?.length || turn.householdReason ? action("guidance", "Why this?") : "") +
-      (turn.reportable ? action("report", "Report this answer") : "");
+      (turn.who === "agent" && turn.text ? replyToolbar('data-turn-action="copy"',
+        (turn.knowledge?.length || turn.householdReason ? action("guidance", "Why this?") : "") +
+        (turn.reportable ? action("report", "Report this answer") : "")) : "");
     el.onclick = event => {
       const button = event.target.closest("[data-turn-action]");
       if (button) turnAction(button.dataset.turnAction, turn);

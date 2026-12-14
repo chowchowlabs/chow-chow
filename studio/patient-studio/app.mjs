@@ -1,5 +1,5 @@
 import chayoteIcon from "../../website/assets/chow-chow-mark.svg";
-import {answerMarkup, toolStep, finishStep, stepsMarkup} from "./chat-output.mjs";
+import {answerMarkup, replyToolbar, toolStep, finishStep, stepsMarkup} from "./chat-output.mjs";
 import {voiceSession} from "./live-voice.mjs";
 import {mealSpecialist} from "./meal-specialist.mjs";
 import {flashTurn, historyFor} from "./gemini-session.mjs";
@@ -802,8 +802,9 @@ function renderComposer() {
     region.hidden = !note?.text;
     if (note?.text) {
       const citations = chatCitations(note.sources, esc, label => btn(label, "library-sources", {}, "citation"));
-      const actions = (note.knowledge?.length || note.householdReason ? btn("Why this?", "library-guidance", {}, "link-btn") : "") +
+      const moreActions = (note.knowledge?.length || note.householdReason ? btn("Why this?", "library-guidance", {}, "link-btn") : "") +
         (note.reportable ? btn("Report this answer", "library-report", {}, "link-btn") : "");
+      const actions = replyToolbar('data-a="copy-library-answer"', moreActions);
       const text = esc(note.text);
       region.innerHTML = note.text.length > 200
         ? `<details><summary>${esc(note.text.slice(0, 145).replace(/\s+\S*$/, ""))}…</summary><p>${text}${citations}</p>${actions}</details>`
@@ -1244,7 +1245,7 @@ function chatReply(r, i) {
     const href = recipeHash(item.route) + "?section=chart" + (r.inflammationSearch.method && r.inflammationSearch.method !== "fii" ? "&method=" + encodeURIComponent(r.inflammationSearch.method) : "");
     return `<a class="soft" href="${esc(href)}" data-inflammation-link>Chart for ${esc(item.title)}</a>`;
   }).join("")}<a class="soft" href="${esc(inflammationHash(r.inflammationSearch))}" data-inflammation-link>View ${esc(r.inflammationSearch.type)} in Library</a></div>` : "";
-  return `${author}${passages || `<div class="answer-markdown">${answerMarkup(r.text)}</div>${citations || journal ? `<div>${citations} ${journal}</div>` : ""}`}${stepsMarkup(r.steps,esc,false,r.ids.length > 0)}${r.notice ? `<small role="status">${esc(r.notice)}</small>` : ""}${why || report ? `<div class="reply-actions">${why}${report}</div>` : ""}${r.catalogRecipe && /^[a-z0-9-]{1,180}$/.test(r.catalogRecipe.slug) ? `<a class="soft" href="/library/recipe/${encodeURIComponent(r.catalogRecipe.slug)}" data-catalog-recipe="${esc(r.catalogRecipe.slug)}">Open ${esc(r.catalogRecipe.title)}</a>` : ""}${inflammation}${mealCard}${retry}${visual(r, i)}${r.householdMemory ? `<details class="memory-used"><summary>Household memory shared</summary><p>${esc(r.householdMemory)}</p></details>` : ""}${r.sourceVersions?.some((v, j) => v !== JSON.stringify(getEntry(r.ids[j]))) ? btn("Source edited · Check again", "recheck", { i }, "soft") : ""}${actions ? `<div class="choices">${actions}</div>` : ""}`;
+  return `${author}${passages || `<div class="answer-markdown">${answerMarkup(r.text)}</div>${citations || journal ? `<div>${citations} ${journal}</div>` : ""}`}${stepsMarkup(r.steps,esc,false,r.ids.length > 0)}${r.notice ? `<small role="status">${esc(r.notice)}</small>` : ""}${r.catalogRecipe && /^[a-z0-9-]{1,180}$/.test(r.catalogRecipe.slug) ? `<a class="soft" href="/library/recipe/${encodeURIComponent(r.catalogRecipe.slug)}" data-catalog-recipe="${esc(r.catalogRecipe.slug)}">Open ${esc(r.catalogRecipe.title)}</a>` : ""}${inflammation}${mealCard}${retry}${visual(r, i)}${r.householdMemory ? `<details class="memory-used"><summary>Household memory shared</summary><p>${esc(r.householdMemory)}</p></details>` : ""}${r.sourceVersions?.some((v, j) => v !== JSON.stringify(getEntry(r.ids[j]))) ? btn("Source edited · Check again", "recheck", { i }, "soft") : ""}${actions ? `<div class="choices">${actions}</div>` : ""}${r.text || passages ? replyToolbar(`data-a="copy-answer" data-i="${i}"`, why + report) : ""}`;
 }
 function sentAttachment(media, index, extra) {
   if (!media) return "";
@@ -1480,6 +1481,7 @@ async function renderLibrary(snapshotFile) {
       if (action === "sources") showCitationSources(turn.sources);
       if (action === "guidance") showSheet("why-answer", turn);
       if (action === "report") openAnswerReport("library", turn);
+      if (action === "copy") void copyReplyText(turn.text);
     },
     discoveryComposer(config) {
       if (workspace.isConnected) syncDiscoveryComposer(config);
@@ -1799,6 +1801,15 @@ function showSheet(kind, data = {}, nested = false) {
 function showCitationSources(raw) {
   const sources = citationSources(raw);
   if (sources.length) showSheet("citation-sources", { sources });
+}
+async function copyReplyText(text) {
+  if (!text) return;
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("Answer copied");
+  } catch {
+    toast("Clipboard unavailable. Select the answer to copy it.");
+  }
 }
 function openAnswerReport(surface, reply) {
   showSheet("answer-report", {
@@ -2694,6 +2705,13 @@ function chooseAction(a, d = {}) {
     }
     case "library-sources": showCitationSources(composerProvider()?.note?.sources); break;
     case "library-guidance": showSheet("why-answer", composerProvider().note); break;
+    case "copy-answer": {
+      const reply = getThread()?.messages[Number(d.i)];
+      const passages = reply?.kind === "knowledge" && reply.knowledge?.map(p => p.text).join("\n\n");
+      void copyReplyText(passages || reply?.text);
+      break;
+    }
+    case "copy-library-answer": void copyReplyText(composerProvider()?.note?.text); break;
     case "library-report": openAnswerReport("library", composerProvider().note); break;
     case "report-answer": {
       const reply = getThread()?.messages[Number(d.i)];
@@ -3454,6 +3472,19 @@ async function imagePreview(file, maxSide = 540) {
     URL.revokeObjectURL(url);
   }
 }
+document.addEventListener("click", event => {
+  for (const menu of document.querySelectorAll(".reply-more[open]")) {
+    if (!menu.contains(event.target) || event.target.closest(".reply-menu button")) menu.open = false;
+  }
+}, true);
+document.addEventListener("keydown", event => {
+  const menu = event.target.closest(".reply-more[open]");
+  if (event.key === "Escape" && menu) {
+    menu.open = false;
+    menu.querySelector("summary").focus();
+    event.preventDefault();
+  }
+});
 document.addEventListener("click", (ev) => {
   const inflammationLink = ev.target.closest("[data-inflammation-link]");
   if (inflammationLink && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey) {

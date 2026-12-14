@@ -6,6 +6,14 @@ export function answerMarkup(text) {
   return markdown.render(String(text || ""));
 }
 
+// Callers provide the action attributes for their own chat surface.
+export function replyToolbar(copyAction, moreActions = "") {
+  const copy = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="12" height="13" rx="2"/><path d="M8 8V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></svg>';
+  const more = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="3"/></svg>';
+  return `<div class="reply-toolbar"><button type="button" ${copyAction} aria-label="Copy answer" title="Copy answer">${copy}</button>` +
+    (moreActions ? `<details class="reply-more"><summary aria-label="More answer actions" title="More answer actions">${more}</summary><div class="reply-menu">${moreActions}</div></details>` : "") + "</div>";
+}
+
 const toolLabels = {
   analyze_meal: "Meal analyzer",
   ask_food_database: "Food database",
