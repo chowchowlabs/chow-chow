@@ -7,9 +7,7 @@
   --card: var(--panel);
   --soft: var(--wash);
   font:
-    400 16px/1.44 "Atkinson Hyperlegible Next",
-    Arial,
-    sans-serif;
+    400 var(--text-body)/1.44 var(--sans);
   color: var(--ink);
   container-type: inline-size;
 }
@@ -27,15 +25,15 @@
   color: var(--ink);
 }
 #chow-chow-recipe-workspace h1 {
-  font-size: clamp(36px, 6.2vw, 58px);
+  font-size: var(--text-title);
   line-height: 1;
 }
 #chow-chow-recipe-workspace h2 {
-  font-size: 27px;
+  font-size: var(--text-section);
   line-height: 1.12;
 }
 #chow-chow-recipe-workspace h3 {
-  font-size: 21px;
+  font-size: var(--text-section);
   line-height: 1.14;
 }
 #chow-chow-recipe-workspace button:where(:not(.compose *)) {
@@ -70,10 +68,9 @@
   border: 1px solid var(--field);
   background: var(--panel);
   color: var(--ink);
-  border-radius: 3px;
+  border-radius: var(--control-radius);
   font:
-    400 16px/1.35 "Atkinson Hyperlegible Next",
-    sans-serif;
+    400 var(--text-body)/1.35 var(--sans);
   padding: 8px 10px;
 }
 #chow-chow-recipe-workspace textarea:where(:not(.compose *)) {
@@ -85,7 +82,7 @@
   margin: auto;
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--surface-radius);
   overflow: hidden;
 }
 #chow-chow-recipe-workspace .av-mast {
@@ -105,7 +102,7 @@
 #chow-chow-recipe-workspace .av-context {
   border-left: 1px solid var(--line);
   padding-left: 13px;
-  font-size: 13px;
+  font-size: var(--text-meta);
   color: var(--dim);
 }
 #chow-chow-recipe-workspace .av-body {
@@ -133,7 +130,7 @@
   min-height: 40px;
   padding: 7px 13px;
   border: 1px solid var(--field);
-  border-radius: 3px;
+  border-radius: var(--control-radius);
   background: var(--panel);
   font-weight: 560;
 }
@@ -158,7 +155,7 @@
   gap: 7px;
   width: fit-content;
   color: var(--dim);
-  font-size: 14px;
+  font-size: var(--text-meta);
   min-height: 30px;
 }
 #chow-chow-recipe-workspace .av-kicker {
@@ -171,7 +168,7 @@
 }
 #chow-chow-recipe-workspace .av-small,
 #chow-chow-recipe-workspace small {
-  font-size: 13px;
+  font-size: var(--text-meta);
   line-height: 1.4;
   color: var(--dim);
 }
@@ -181,7 +178,7 @@
   align-items: center;
   column-gap: 14px;
   row-gap: 5px;
-  font-size: 14px;
+  font-size: var(--text-meta);
   color: var(--dim);
 }
 #chow-chow-recipe-workspace .av-meta span {
@@ -204,7 +201,7 @@
   gap: 9px;
   background: var(--panel);
   border: 1px solid var(--field);
-  border-radius: 3px;
+  border-radius: var(--control-radius);
   padding-inline: 12px;
 }
 #chow-chow-recipe-workspace .av-search input {
@@ -222,7 +219,7 @@
   min-height: 40px;
   border-bottom: 3px solid transparent;
   color: var(--dim);
-  font-size: 15px;
+  font-size: var(--text-control);
   font-weight: 540;
 }
 #chow-chow-recipe-workspace .av-tab[aria-pressed="true"] {
@@ -237,7 +234,7 @@
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   padding: 6px;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--surface-radius);
   background: var(--panel);
   width: 100%;
   overflow: hidden;
@@ -270,7 +267,7 @@
   gap: 7px;
   text-decoration: underline;
   text-underline-offset: 4px;
-  font-size: 14px;
+  font-size: var(--text-meta);
   font-weight: 600;
 }
 #chow-chow-recipe-workspace .av-nav {
@@ -344,13 +341,13 @@
   height: 38px;
   color: var(--dim);
   background: var(--wash);
-  border-radius: 3px;
+  border-radius: var(--control-radius);
 }
 #chow-chow-recipe-workspace .av-note {
-  background: var(--wash);
-  padding: 13px 15px;
-  border-radius: 4px;
-  font-size: 14px;
+  background: var(--panel);
+  padding: 1rem;
+  border-radius: var(--surface-radius);
+  font-size: var(--text-body);
 }
 #chow-chow-recipe-workspace .av-assist {
   padding: 14px 16px;
@@ -370,7 +367,7 @@
   height: clamp(125px, 21vw, 200px);
   object-fit: cover;
   object-position: center 49%;
-  border-radius: 3px;
+  border-radius: var(--control-radius);
 }
 #chow-chow-recipe-workspace .av-numbers {
   display: grid;
@@ -424,7 +421,7 @@
 #chow-chow-recipe-workspace .av-editorrow label {
   display: grid;
   gap: 3px;
-  font-size: 13px;
+  font-size: var(--text-meta);
   color: var(--dim);
 }
 #chow-chow-recipe-workspace .av-icon-btn {
@@ -438,7 +435,7 @@
 #chow-chow-recipe-workspace .av-error {
   color: var(--action);
   font-weight: 550;
-  font-size: 14px;
+  font-size: var(--text-meta);
 }
 #chow-chow-recipe-workspace .av-check {
   display: flex;
@@ -474,10 +471,10 @@
 #chow-chow-recipe-workspace .av-chip {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: var(--control-radius);
   padding: 6px 9px;
   min-height: 36px;
-  font-size: 14px;
+  font-size: var(--text-meta);
 }
 #chow-chow-recipe-workspace .av-bubble {
   justify-self: end;
@@ -521,7 +518,7 @@
 #chow-chow-recipe-workspace .av-detail-portion {
   width: auto;
   max-width: 100%;
-  font-size: 15px;
+  font-size: var(--text-control);
 }
 @container (max-width:570px) {
   #chow-chow-recipe-workspace .av-cols {
@@ -597,14 +594,14 @@
   gap: 8px;
 }
 #chow-chow-recipe-workspace .av-library-head h1 {
-  font-size: clamp(40px, 6.3vw, 60px);
+  font-size: var(--text-title);
   line-height: 1.04;
 }
 #chow-chow-recipe-workspace .av-quiet {
   display: inline-flex;
   gap: 6px;
   align-items: center;
-  font-size: 14px;
+  font-size: var(--text-meta);
   font-weight: 570;
   min-height: 35px;
 }
@@ -621,7 +618,7 @@
   gap: 8px;
   padding: 13px 14px 9px;
   border: 1px solid var(--field);
-  border-radius: 6px;
+  border-radius: var(--surface-radius);
   background: var(--panel);
   margin: 0;
 }
@@ -655,7 +652,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 13px;
+  font-size: var(--text-meta);
   border-radius: 16px;
   min-height: 28px;
 }
@@ -683,7 +680,7 @@
   gap: 6px;
   color: var(--dim);
   min-height: 38px;
-  font-size: 13px;
+  font-size: var(--text-meta);
 }
 #chow-chow-recipe-workspace .av-example .lucide {
   width: 15px;
@@ -699,7 +696,7 @@
   gap: 21px;
 }
 #chow-chow-recipe-workspace h2.av-listhead {
-  font-size: 24px;
+  font-size: var(--text-section);
 }
 #chow-chow-recipe-workspace button.av-recent {
   display: flex;
@@ -713,7 +710,7 @@
   width: 110px;
   height: 75px;
   object-fit: cover;
-  border-radius: 3px;
+  border-radius: var(--control-radius);
 }
 #chow-chow-recipe-workspace .av-recent > span {
   display: grid;
@@ -722,8 +719,7 @@
 }
 #chow-chow-recipe-workspace .av-recent strong {
   font:
-    600 24px/1.1 "Barlow Semi Condensed",
-    sans-serif;
+    550 var(--text-entry)/1.3 var(--sans);
 }
 #chow-chow-recipe-workspace .av-recentsection .av-spread {
   margin-bottom: 4px;
@@ -738,7 +734,7 @@
   gap: 12px;
 }
 #chow-chow-recipe-workspace .av-detailtop h1 {
-  font-size: clamp(31px, 4.8vw, 46px);
+  font-size: var(--text-title);
 }
 #chow-chow-recipe-workspace .av-detailtop p {
   margin-top: 7px;
@@ -766,7 +762,7 @@
 }
 #chow-chow-recipe-workspace .av-chart-panel {
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--surface-radius);
   background: var(--panel);
   padding: 14px;
   margin-block: 8px 16px;
@@ -789,7 +785,7 @@
 #chow-chow-recipe-workspace .av-chart-scale,
 #chow-chow-recipe-workspace .av-contributions small {
   color: var(--dim);
-  font-size: 13px;
+  font-size: var(--text-meta);
 }
 #chow-chow-recipe-workspace .av-contributions small {
   display: block;
@@ -801,7 +797,7 @@
 }
 #chow-chow-recipe-workspace .av-chart-panel .av-field {
   min-width: 0;
-  font-size: 14px;
+  font-size: var(--text-meta);
 }
 #chow-chow-recipe-workspace .av-chart-panel .av-field select {
   min-height: 44px;
@@ -857,7 +853,7 @@
   border-top: 1px solid var(--line);
 }
 #chow-chow-recipe-workspace .av-swapanswer h3 {
-  font-size: 24px;
+  font-size: var(--text-section);
 }
 #chow-chow-recipe-workspace .av-swapanswer h3 span {
   font:
@@ -905,7 +901,7 @@
     gap: 10px;
   }
   #chow-chow-recipe-workspace .av-recent strong {
-    font-size: 21px;
+    font-size: var(--text-section);
   }
   #chow-chow-recipe-workspace .av-swapfields {
     grid-template-columns: 1fr;
@@ -929,7 +925,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 14px;
+  font-size: var(--text-meta);
   color: var(--dim);
   min-height: 32px;
   padding: 1px 5px;
@@ -954,7 +950,7 @@
   max-width: 100%;
 }
 #chow-chow-recipe-workspace .rf-chip button {
-  font-size: 13px;
+  font-size: var(--text-meta);
   min-height: 28px;
   padding: 2px 6px;
 }
@@ -979,13 +975,13 @@
   gap: 6px;
   text-decoration: underline;
   text-underline-offset: 3px;
-  font-size: 14px;
+  font-size: var(--text-meta);
   min-height: 36px;
   color: var(--action);
 }
 #chow-chow-recipe-workspace .rf-original {
   color: var(--dim);
-  font-size: 15px;
+  font-size: var(--text-control);
   margin-top: -7px;
 }
 #chow-chow-recipe-workspace .rf-grid {
@@ -1100,10 +1096,7 @@
   font-size: 0.9rem;
 }
 .nutrient-map-head h2 {
-  font:
-    400 clamp(1.55rem, 3vw, 2.15rem) / 1.15 "Spectral",
-    Georgia,
-    serif;
+  font: 600 var(--text-section)/1.2 var(--heading);
 }
 .nutrient-map-head button {
   flex-shrink: 0;
@@ -1146,20 +1139,6 @@
 }
 .nutrient-map [hidden] {
   display: none;
-}
-.nutrient-map-views {
-  display: flex;
-  gap: 4px;
-}
-.nutrient-map-views button {
-  min-height: 38px;
-  padding: 5px 10px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-}
-.nutrient-map-views [aria-pressed="true"] {
-  background: var(--soft);
-  border-color: var(--accent);
 }
 .nutrient-map-alternative {
   min-height: 0;
@@ -1592,81 +1571,60 @@
   }
 }
 
-#chow-chow-recipe-workspace .nutrient-map {
-  color: var(--ink);
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  min-height: 0;
-}
-#chow-chow-recipe-workspace .nutrient-map::backdrop {
+:is(#sheet, #chow-chow-recipe-workspace) .nutrient-map::backdrop {
   background: rgba(30, 30, 25, 0.43);
 }
-#chow-chow-recipe-workspace .nutrient-map-head {
+:is(#sheet, #chow-chow-recipe-workspace) .nutrient-map-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
-#chow-chow-recipe-workspace .nutrient-map-head h2 {
-  font:
-    600 26px/1 "Barlow Semi Condensed",
-    sans-serif;
-}
-#chow-chow-recipe-workspace .nutrient-map .pill,
-#chow-chow-recipe-workspace .nutrient-map-views button,
-#chow-chow-recipe-workspace .nutrient-map-zoom button {
+:is(#sheet, #chow-chow-recipe-workspace) .nutrient-map .pill,
+:is(#sheet, #chow-chow-recipe-workspace) .nutrient-map-zoom button {
   width: auto;
   padding: 6px 10px;
   border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: var(--control-radius);
 }
-#chow-chow-recipe-workspace .nutrient-map-views button[aria-pressed="true"] {
-  background: var(--wash);
-  border-color: var(--action);
-  box-shadow: inset 0 -2px var(--action);
-}
-#chow-chow-recipe-workspace .nutrient-map .text-button {
+:is(#sheet, #chow-chow-recipe-workspace) .nutrient-map .text-button {
   text-decoration: underline;
   color: var(--action);
 }
-#chow-chow-recipe-workspace .nutrient-map label select {
+:is(#sheet, #chow-chow-recipe-workspace) .nutrient-map label select {
   width: auto;
 }
-#chow-chow-recipe-workspace .nutrient-map .recipe-method-row {
+:is(#sheet, #chow-chow-recipe-workspace) .nutrient-map .recipe-method-row {
   padding-block: 9px;
 }
-#chow-chow-recipe-workspace .nutrient-map .recipe-method-chart {
+:is(#sheet, #chow-chow-recipe-workspace) .nutrient-map .recipe-method-chart {
   margin: 12px 0;
   padding: 0;
 }
-#chow-chow-recipe-workspace .nutrient-map .recipe-method-context {
+:is(#sheet, #chow-chow-recipe-workspace) .nutrient-map .recipe-method-context {
   margin: 8px 0;
 }
-#chow-chow-recipe-workspace .nutrient-map .recipe-method-total {
+:is(#sheet, #chow-chow-recipe-workspace) .nutrient-map .recipe-method-total {
   margin: 8px 0;
 }
-#chow-chow-recipe-workspace [data-tone="lower"] {
+:is(#sheet, #chow-chow-recipe-workspace) [data-tone="lower"] {
   color: var(--nutrient-lower);
 }
-#chow-chow-recipe-workspace [data-tone="higher"] {
+:is(#sheet, #chow-chow-recipe-workspace) [data-tone="higher"] {
   color: var(--nutrient-higher);
 }
-#chow-chow-recipe-workspace .nutrient-map button.nutrient-map-node {
+:is(#sheet, #chow-chow-recipe-workspace) .nutrient-map button.nutrient-map-node {
   position: absolute;
 }
-#chow-chow-recipe-workspace .nutrient-map .nutrient-map-stage svg {
+:is(#sheet, #chow-chow-recipe-workspace) .nutrient-map .nutrient-map-stage svg {
   max-width: none;
   height: 100%;
 }
-#chow-chow-recipe-workspace .nutrient-map .nutrient-map-node strong {
-  font-size: 14px;
+:is(#sheet, #chow-chow-recipe-workspace) .nutrient-map .nutrient-map-node strong {
+  font-size: var(--text-meta);
 }
 @media (max-width: 420px) {
-  #chow-chow-recipe-workspace .nutrient-map-toolbar {
-    padding: 5px 8px;
-  }
-  #chow-chow-recipe-workspace .nutrient-map-zoom {
+  :is(#sheet, #chow-chow-recipe-workspace) .nutrient-map-zoom {
     margin-left: 0;
   }
 }

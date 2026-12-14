@@ -19,7 +19,6 @@ struct ChowChowApp: App {
                         .navigationTitle("Glasses Test")
                         .navigationBarTitleDisplayMode(.inline)
                 }
-                .preferredColorScheme(.dark)
                 #else
                 CompanionView(camera: camera, microphone: microphone, speaker: speaker)
                 #endif
@@ -40,7 +39,7 @@ struct ChowChowApp: App {
             .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { notification in
                 if notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt == AVAudioSession.InterruptionType.began.rawValue { microphone.interrupt() }
             }
-            .tint(Color(red: 0.69, green: 0.88, blue: 0.53))
+            .tint(Color("ChowAction"))
             .onChange(of: scenePhase) { _, phase in
                 guard phase == .background else { return }
                 speaker.stop()

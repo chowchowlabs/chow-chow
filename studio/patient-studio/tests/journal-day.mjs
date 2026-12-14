@@ -79,6 +79,11 @@ for (const engine of [webkit, chromium]) {
     await latest.getByLabel("Meal options").click();
     await latest.getByRole("button", {name:"Skip today"}).click();
     await page.getByRole("button", {name:"Show latest meal"}).click();
+    await page.locator('[data-a="open-drawer"]').click();
+    await page.getByRole("button",{name:"Settings and household memory"}).click();
+    await page.getByRole("button",{name:"Manage profiles"}).click();
+    await page.locator(".profile-label strong").filter({hasText:"Alex"}).waitFor();
+    await page.getByRole("button",{name:"Close dialog"}).click();
     const nav = page.locator("#app-nav");
     await nav.getByRole("button", {name:"Journal"}).click();
     const day = page.locator(".day-journal");
@@ -118,6 +123,14 @@ for (const engine of [webkit, chromium]) {
       controls.some(el=>getComputedStyle(el).outlineStyle!=="none")));
     await soda.getByRole("button",{name:/Inflammation index/}).click();
     await sheet.getByRole("button",{name:"Explore charts and methods"}).click();
+    const chartDialog = sheet.locator(".nutrient-map[open]");
+    await page.setViewportSize({width:320,height:700});
+    const enlarged = await page.addStyleTag({content:":root {font-size:125%}"});
+    assert.ok(await chartDialog.evaluate(el => el.scrollWidth <= el.clientWidth));
+    assert.ok(await chartDialog.locator(".view-switch button").evaluateAll(buttons =>
+      buttons.length === 3 && buttons.every(b => b.offsetHeight >= 44)));
+    await enlarged.evaluate(el => el.remove());
+    await page.setViewportSize({width:390,height:844});
     assert.equal(await sheet.locator("[data-recipe-method] option").count(),10);
     await sheet.locator("[data-recipe-method]").selectOption("dii");
     await sheet.getByRole("button",{name:"Graph",exact:true}).click();
@@ -159,12 +172,33 @@ for (const engine of [webkit, chromium]) {
     const titleFont = await day.locator("h1").evaluate(el=>getComputedStyle(el).font);
     assert.equal(await day.locator("h1").evaluate(el=>getComputedStyle(el).fontSize),"28px");
     await day.getByRole("button",{name:"Filter entries"}).click();
-    await sheet.getByRole("button",{name:"Notes",exact:true}).click();
+    await day.getByRole("button",{name:"Notes",exact:true}).click();
     await day.getByText("No entries match this filter.").waitFor();
     await day.getByRole("button",{name:"Show all entries"}).click();
-    await day.locator(".journal-date-link").click();
-    assert.equal(await sheet.locator(".date-week button").count(),7);
-    await sheet.locator(".date-week button").first().click();
+    const dateTrigger = page.locator('[aria-controls="date-panel"]');
+    const datePanel = page.getByRole("region", {name:"Choose dates"});
+    await dateTrigger.click();
+    assert.equal(await dateTrigger.getAttribute("aria-expanded"), "true");
+    assert.equal(await sheet.evaluate(el => el.open), false);
+    const triggerBox = await dateTrigger.boundingBox(), panelBox = await datePanel.boundingBox();
+    assert.ok(panelBox.y >= triggerBox.y + triggerBox.height - 1);
+    assert.equal(await datePanel.locator(".date-week button").count(), 7);
+    await datePanel.getByRole("button", {name:"Previous period"}).click();
+    assert.equal(await dateTrigger.getAttribute("aria-expanded"), "true");
+    await datePanel.getByRole("button", {name:"Next period"}).click();
+    await datePanel.getByText("Custom dates", {exact:true}).click();
+    await datePanel.getByLabel("From").fill(yesterday);
+    await datePanel.getByLabel("Through").fill(today);
+    await datePanel.getByRole("button", {name:"Apply dates"}).click();
+    assert.equal(await dateTrigger.getAttribute("aria-expanded"), "false");
+    assert.equal(await dateTrigger.evaluate(el => el === document.activeElement), true);
+    await dateTrigger.click();
+    await datePanel.getByRole("button", {name:"Day",exact:true}).click();
+    await dateTrigger.click();
+    await page.keyboard.press("Escape");
+    assert.equal(await dateTrigger.getAttribute("aria-expanded"), "false");
+    await dateTrigger.click();
+    await datePanel.locator(".date-week button").first().click();
     const first = day.getByRole("button",{name:/Log first entry/});
     const chosenDay = new URL(page.url()).hash.split("/").at(-1);
     await first.click();
@@ -177,8 +211,8 @@ for (const engine of [webkit, chromium]) {
     const trend = page.locator(".checkin-chart");
     await trend.getByText("1 of 2 rated days included bloating.").waitFor();
     assert.equal(await trend.locator(".trend-date").count(),7);
-    await page.locator('[data-a="trend-dates"]').click();
-    await sheet.getByRole("button",{name:"Month",exact:true}).click();
+    await dateTrigger.click();
+    await datePanel.getByRole("button",{name:"Month",exact:true}).click();
     assert.ok(await trend.locator(".trend-date").count()>=28);
     await nav.getByRole("button", {name:"Insights"}).click();
     await page.getByRole("button", {name:"View check-in trend"}).waitFor();
@@ -199,7 +233,12 @@ for (const engine of [webkit, chromium]) {
     await day.waitFor();
     for (const width of [320,390,430]) {
       await page.setViewportSize({width,height:844});
+      await dateTrigger.click();
+      await page.addStyleTag({content:":root {font-size:125%}"});
       assert.ok(await day.evaluate(e => e.scrollWidth <= e.clientWidth));
+      assert.ok(await datePanel.locator(".date-week button").evaluateAll(days =>
+        days.every(day => day.offsetWidth >= 44 && day.offsetHeight >= 44)));
+      await dateTrigger.click();
     }
     assert.deepEqual(errors, []);
     console.log(engine.name() + " passed mobile latest meal, day grouping, occasions, check-in, details and routes.");

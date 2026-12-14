@@ -11,22 +11,20 @@ struct GlassesCheckView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                connectionPanel
+            VStack(alignment: .leading, spacing: 12) {
+                connectionPanel.glassesCard()
                 if camera.connected {
-                    videoTest
-                    Divider()
-                    photoTest
-                    Divider()
-                    microphoneTest
-                    Divider()
-                    speakerTest
+                    videoTest.glassesCard()
+                    photoTest.glassesCard()
+                    microphoneTest.glassesCard()
+                    speakerTest.glassesCard()
                 }
             }
             .frame(maxWidth: 520, alignment: .leading)
             .padding(20)
             .frame(maxWidth: .infinity)
         }
+        .background(Color("ChowPaper"))
         .onDisappear {
             camera.stop()
             microphone.stop()
@@ -84,6 +82,7 @@ struct GlassesCheckView: View {
                         Task { await camera.connect() }
                     }
                     .buttonStyle(.borderedProminent)
+                    .foregroundStyle(Color("ChowOnAction"))
                 case .available, .registering:
                     ProgressView("Connecting in Meta AI…")
                 case .registered:
@@ -94,13 +93,10 @@ struct GlassesCheckView: View {
                         .foregroundStyle(.secondary)
                 }
                 if let status = camera.status {
-                    Text(status).font(.footnote).foregroundStyle(.orange)
+                    Text(status).font(.footnote).foregroundStyle(Color("ChowDanger"))
                 }
             }
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(white: 0.12), in: RoundedRectangle(cornerRadius: 16))
     }
 
     private func connectionStatus(_ name: String, value: String) -> some View {
@@ -114,7 +110,7 @@ struct GlassesCheckView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Video").font(.headline)
             ZStack {
-                RoundedRectangle(cornerRadius: 16).fill(Color(white: 0.12))
+                RoundedRectangle(cornerRadius: 16).fill(Color("ChowPaper"))
                 if let frame = camera.frame {
                     Image(uiImage: frame)
                         .resizable()
@@ -139,7 +135,7 @@ struct GlassesCheckView: View {
             if let status = camera.status {
                 Text(status)
                     .font(.footnote)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Color("ChowDanger"))
             }
         }
     }
@@ -156,7 +152,7 @@ struct GlassesCheckView: View {
                 ProgressView("Receiving photo from your glasses", value: progress)
             }
             if let status = camera.photoStatus {
-                Text(status).font(.footnote).foregroundStyle(.orange)
+                Text(status).font(.footnote).foregroundStyle(Color("ChowDanger"))
             }
             if let photo = camera.photo {
                 Button("View Last Photo") { photoPreview = photo }
@@ -189,7 +185,7 @@ struct GlassesCheckView: View {
                     .foregroundStyle(.secondary)
             }
             if let status = microphone.status {
-                Text(status).font(.footnote).foregroundStyle(.orange)
+                Text(status).font(.footnote).foregroundStyle(Color("ChowDanger"))
             }
             if camera.isVideoSession {
                 Text("Stop live video to test the microphone or speakers.")
@@ -215,7 +211,7 @@ struct GlassesCheckView: View {
             if let message = speaker.errorMessage {
                 Text(message)
                     .font(.footnote)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Color("ChowDanger"))
             }
         }
     }
@@ -226,11 +222,20 @@ struct GlassesCheckView: View {
                 Task { await camera.start() }
             }
             .buttonStyle(.borderedProminent)
+            .foregroundStyle(Color("ChowOnAction"))
             .disabled(camera.phase != .idle || microphone.running || microphone.starting || speaker.speaking)
         } else {
             Button("Stop Video", systemImage: "stop", action: camera.stop)
                 .buttonStyle(.bordered)
                 .disabled(camera.phase == .stopping)
         }
+    }
+}
+
+private extension View {
+    func glassesCard() -> some View {
+        frame(maxWidth: .infinity, alignment: .leading)
+            .padding(16)
+            .background(Color("ChowPanel"), in: RoundedRectangle(cornerRadius: 20))
     }
 }

@@ -33,7 +33,7 @@ export function createDiscovery(documents, profile, {compose, focusComposer, cle
    </div>
   </form>
    <section id="ap-matches" class="ap-matches" aria-label="Recipe matches">
-    <div class="ap-tabs" role="tablist" aria-label="Result type">
+    <div class="ap-tabs view-switch" role="tablist" aria-label="Result type">
      <button id="ap-recipes-tab" type="button" role="tab" aria-controls="ap-list" aria-selected="true" data-tab="recipes">Recipes</button>
      <button id="ap-ingredients-tab" type="button" role="tab" aria-controls="ap-list" aria-selected="false" data-tab="ingredients">Ingredients</button>
     </div>

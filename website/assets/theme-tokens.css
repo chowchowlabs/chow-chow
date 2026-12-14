@@ -1,0 +1,35 @@
+/* Shared by the public site, sign-in and Studio. */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#faf9f6, #171a18);
+  --panel: light-dark(#fffefa, #242522);
+  --ink: light-dark(#282722, #f5f2eb);
+  --dim: light-dark(#605d55, #c6c3b9);
+  --line: light-dark(#d1cdc3, #4f504a);
+  --field-edge: light-dark(#868379, #818279);
+  --interactive: var(--ink);
+  --inverse: #35352f;
+  --wash: light-dark(#edeae3, #333531);
+  --action: light-dark(#9e3428, #ffae99);
+  --action-hover: light-dark(#802b21, #ffc2b2);
+  --on-action: light-dark(#fffaf5, #301a14);
+  --key-edge: light-dark(#68271f, #845448);
+  --focus: light-dark(#185b89, #97cff3);
+  --danger: light-dark(#942c30, #ffb2af);
+  --control-radius: .75rem;
+  --pill-radius: 999px;
+  --touch-size: 44px;
+  --surface-radius: 1.25rem;
+  /* Reading hierarchy, in rem so the user's default text size is respected. */
+  --text-display: clamp(3.6rem, 6.2vw, 6.2rem);
+  --text-display-section: clamp(2.55rem, 4.6vw, 4.6rem);
+  --text-title: 1.75rem;
+  --text-date-number: 1.5rem;
+  --text-section: 1.25rem;
+  --text-entry: 1.0625rem;
+  --text-body: 1rem;
+  --text-control: .9375rem;
+  --text-meta: .875rem;
+  --heading: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}

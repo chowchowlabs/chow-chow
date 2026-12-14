@@ -952,13 +952,25 @@ function home() {
     <div><p class="home-date">${esc(now.toLocaleDateString("en-US", {weekday:"long",month:"long",day:"numeric"}))}</p>${heading}</div>
     ${log}</header>${brief}</div>`;
 }
-function scopeDates() {
-  return btn(
-    icon("clock") + `${shortDate(range.start)} – ${shortDate(range.end)}`,
-    "range",
-    {},
-    "outline",
-  );
+function panelTrigger(label, panel, cls) {
+  return `<button type="button" class="${cls}" data-a="toggle-panel" aria-controls="${panel}" aria-expanded="false">${label}</button>`;
+}
+
+function togglePanel(trigger) {
+  const panel = document.getElementById(trigger.getAttribute("aria-controls"));
+  const open = panel.hidden;
+  for (const other of document.querySelectorAll('.journal-day-tools [aria-expanded="true"]')) {
+    other.setAttribute("aria-expanded", "false");
+    document.getElementById(other.getAttribute("aria-controls")).hidden = true;
+  }
+  trigger.setAttribute("aria-expanded", String(open));
+  panel.hidden = !open;
+  const week = panel.querySelector(".date-week");
+  if (open && week) week.scrollLeft = week.scrollWidth;
+}
+
+function rangeForm(dates) {
+  return `<form id="range-form" class="stack"><div class="fields">${field("From", input("start", dates.start, "date", "required"))}${field("Through", input("end", dates.end, "date", "required"))}</div><button class="solid">Apply dates</button></form>`;
 }
 function journalDates() {
   const dates = myEntries().filter(entry => entry.metric !== "glucose").map(entry => entry.date).filter(Boolean).sort();
@@ -983,7 +995,7 @@ function journalPage() {
     timelineView(view, model, ui, { fromEntries: entries, mealEntries });
   return `<div class="health-page journal-surface">
       ${entries ? pageHead("Journal", btn("+ Log entry", "capture", {}, "journal-primary")) : insightsHeader()}
-      ${entries ? journalPeriodControls(view, ui, action, records ? journalCustomRange : null) : trendDateControls(action)}
+      ${dateControls(action)}
       ${!entries && !view.metric && myEntries().some(bloatingRating) ? btn(icon("trend")+" Bloating check-ins "+icon("chevron"), "check-in-trend", {}, "checkin-link") : ""}
       ${content}
       <div class="compact health-secondary">${entries ? journalDestinations() :
@@ -998,14 +1010,22 @@ function journalDestinations() {
 }
 
 function insightsHeader() {
-  return `<header class="rv-heading"><h1>Insights</h1><div class="insights-tabs" role="group" aria-label="Insights views">${[["insights","For you"],["timeline","Trends"]].map(([id,label])=>
+  return `<header class="rv-heading"><h1>Insights</h1><div class="view-switch" role="group" aria-label="Insights views">${[["insights","For you"],["timeline","Trends"]].map(([id,label])=>
     `<button type="button" data-a="insights-tab" data-page="${id}" aria-pressed="${page===id}">${label}</button>`).join("")}</div></header>`;
 }
 
-function trendDateControls(action = "") {
-  const period = trendDateRange(health);
+function dateControls(action = "") {
+  const chart = page === "chart";
+  const records = page === "entries" && journalEntryView === "records";
+  const custom = records ? journalCustomRange : null;
+  const period = chart ? range : custom || trendDateRange(health);
   const label = period.start === period.end ? fullHealthDay(period.end) : shortDate(period.start)+" – "+shortDate(period.end);
-  return `<div class="journal-day-tools">${btn(esc(label)+icon("chevron"),"trend-dates",{},"journal-date-link")}${action}</div>`;
+  const customDates = records ? `<details class="custom-dates"><summary>Custom dates</summary>${rangeForm(period)}</details>` : "";
+  return `<div class="journal-day-tools">${panelTrigger(esc(label)+icon("chevron"), "date-panel", "journal-date-link")}${action}</div>
+    <section class="inline-panel" id="date-panel" aria-label="Choose dates" hidden>
+      ${dateWeek(custom || chart ? period.end : health.date, period.start === period.end)}
+      ${chart ? rangeForm(period) : journalPeriodControls(health, {btn,esc,icon}, custom)}
+      ${customDates}</section>`;
 }
 
 function bloatingTrendPage() {
@@ -1013,7 +1033,7 @@ function bloatingTrendPage() {
   return `<div class="health-page journal-surface">${insightsHeader()}
     ${btn(icon("back")+" All trends","health-back",{key:"bloating"},"back")}
     ${health.checkInRange ? `<p class="trend-scope">Linked check-ins · ${shortDate(scope.start)} – ${shortDate(scope.end)}</p>` :
-      trendDateControls()}
+      dateControls()}
     ${checkInTrend(myEntries(),scope,health.checkInDay,{btn,esc,shortDate})}</div>`;
 }
 
@@ -1045,14 +1065,15 @@ function restoreEntriesRoute(route) {
   }
 }
 
-function updateJournalPeriod(change, control) {
-  const picker = ["journal-dates","trend-dates"].includes(sheetState?.kind) && sheetState.kind;
-  if (picker) closeSheet();
+function updateJournalPeriod(change, control, keepPicker = false) {
+  const fromPicker = $("#date-panel")?.hidden === false;
   Object.assign(health, change, { focus: null });
   journalCustomRange = null;
   if (page === "entries") history.replaceState(null, "", entriesHash());
   render();
-  const target = (picker && $(`[data-a="${picker}"]`)) || $(control);
+  const trigger = $('[aria-controls="date-panel"]');
+  if (fromPicker && keepPicker) togglePanel(trigger);
+  const target = fromPicker && !keepPicker ? trigger : $(control);
   target?.focus({ preventScroll: true });
 }
 
@@ -1093,11 +1114,14 @@ function journalDayPage() {
   const dated = entriesInScope();
   const hasEntries = dated.length > 0;
   const category = trackerFilter ? trackerById(trackerFilter)?.name : trackerGroups[filter] || (filter==="note" ? "Notes" : "");
+  const filterButton = hasEntries || category ? panelTrigger(
+    (category ? esc(category)+" " : '<span class="sr">Filter entries</span>')+icon("settings"), "filter-panel", "day-filter"
+  ) : "";
   return `<div class="health-page day-journal journal-surface">
     <header><div class="meal-section-heading"><h1 id="journal-day-heading" tabindex="-1">${today ? "Today" : esc(shortDate(health.date))}</h1>
       ${hasEntries ? btn("+ Log entry", "capture", {}, "journal-primary") : ""}</div>
-      <div class="journal-day-tools">${btn(esc(fullHealthDay(health.date))+icon("chevron"),"journal-dates",{},"journal-date-link")}
-      ${hasEntries || category ? btn((category ? esc(category)+" " : '<span class="sr">Filter entries</span>')+icon("settings"),"journal-filters",{},"day-filter") : ""}</div></header>
+      ${dateControls(filterButton)}
+      ${filterButton ? `<section class="inline-panel" id="filter-panel" aria-label="Filter entries" hidden>${categoryFilters()}</section>` : ""}</header>
     ${journalEntries(true, dated)}
     <div class="desktop-journal-destinations">${journalDestinations()}</div></div>`;
 }
@@ -1108,14 +1132,13 @@ function categoryFilters() {
     btn(esc(label),"filter",{value},value===filter ? "soft" : "chip").replace("<button ",`<button aria-pressed="${value===filter}" `)).join("")}</div>`;
 }
 
-function journalDatePicker() {
-  const end = health.date;
+function dateWeek(end, singleDay) {
   const days = calendarDays(shiftHealthPeriod({date:end,period:"day"},-6),end);
   const logged = new Set(myEntries().map(e=>e.date));
   return `<div class="date-week" role="group" aria-label="Recent days">${days.map(date=>{
     const weekday = new Date(date).toLocaleDateString("en-US",{weekday:"short",timeZone:"UTC"});
-    return `<button type="button" class="trend-date" data-a="journal-day" data-date="${date}" aria-pressed="${date===end}" aria-label="${fullHealthDay(date)}${logged.has(date)?", entries recorded":""}"><small>${weekday}</small><b>${Number(date.slice(-2))}</b><i class="${logged.has(date) ? "logged" : ""}"></i></button>`;
-  }).join("")}</div>${journalPeriodControls(health,{btn,esc,icon},btn("Custom dates","range",{},"outline"))}`;
+    return `<button type="button" class="trend-date" data-a="pick-date" data-date="${date}" aria-pressed="${singleDay && date===end}" aria-label="${fullHealthDay(date)}${logged.has(date)?", entries recorded":""}"><small>${weekday}</small><b>${Number(date.slice(-2))}</b><i class="${logged.has(date) ? "logged" : ""}"></i></button>`;
+  }).join("")}</div>`;
 }
 
 function journalEntries(dayView = false, dated = entriesInScope()) {
@@ -1131,7 +1154,7 @@ function journalEntries(dayView = false, dated = entriesInScope()) {
     ? dated.filter(e => e.metric === "glucose").sort(recentEntryFirst) : [];
   const tools = `<div class="journal-records-toolbar">
     ${btn(icon("back") + " Categories", "journal-categories", {}, "back")}
-    ${btn("Custom dates", "range", {}, "outline")}</div>
+    </div>
     <h2 id="journal-day-heading" tabindex="-1">${oneDay ? fullHealthDay(health.date) : "All entries"}</h2>`;
   const categories = categoryFilters() + (trackerFilter ? `<div class="compact journal-tools">Showing ${esc(trackers.find(t => t.id === trackerFilter)?.name || "tracker history")} ${btn("Show all entries", "filter", { value: "All" }, "link-btn")}</div>` : "");
   const cards = dayView ? dayAtAGlance(list) : days.map(d =>
@@ -1720,7 +1743,7 @@ function render(snapshotFile) {
   else $("#main").innerHTML = (
     {
       home, timeline: journalPage, entries: journalPage, insights, chat,
-      chart: () => pageHead("Meal composition", scopeDates()) + chartHTML(),
+      chart: () => pageHead("Meal composition") + dateControls() + chartHTML(),
     }[page] || home
   )();
   renderComposer();
@@ -2375,12 +2398,6 @@ function drawSheet() {
   );
   const t = getThread();
   switch (kind) {
-    case "trend-dates":
-      title = "Trend dates"; body = journalPeriodControls(health,{btn,esc,icon},""); break;
-    case "journal-dates":
-      title = "Choose dates"; body = journalDatePicker(); break;
-    case "journal-filters":
-      title = "Filter entries"; body = categoryFilters(); break;
     case "review-detail": {
       const context = reviewContext();
       const finding = reviewFinding(data.key, context);
@@ -2491,7 +2508,7 @@ function drawSheet() {
       title = "Profiles";
       const rows = Object.keys(db.profiles).map(p => {
         const name = esc(profileName(p));
-        return `<li class="settings-person"><div class="profile-label">${names.map(name=>`<strong>${esc(name)}</strong>`).join("")}${p === db.profile ? "<small>Current profile</small>" : ""}</div>
+        return `<li class="settings-person"><div class="profile-label"><strong>${name}</strong>${p === db.profile ? "<small>Current profile</small>" : ""}</div>
           <div class="compact"><button type="button" class="outline" data-a="profile" data-p="${esc(p)}" aria-label="View ${name}">View</button>
           <button type="button" class="outline" data-a="profile-editor" data-p="${esc(p)}" aria-label="Edit ${name}">Edit</button></div></li>`;
       });
@@ -2526,12 +2543,6 @@ function drawSheet() {
         )
         .join("")}</div>`;
       break;
-    case "range": {
-      title = "Choose dates";
-      const dates = page === "entries" ? entriesScope() : range;
-      body = `<form id="range-form" class="stack"><div class="fields">${field("From", input("start", dates.start, "date", "required"))}${field("Through", input("end", dates.end, "date", "required"))}</div><button class="solid">Apply dates</button></form>`;
-      break;
-    }
     case "food-detail":
     case "food-nutrition":
     case "food-index":
@@ -2856,7 +2867,7 @@ function chooseAction(a, d = {}) {
       updateJournalPeriod({ period: d.period }, '[data-a="health-period"][aria-pressed="true"]');
       break;
     case "health-shift":
-      updateJournalPeriod({ date: shiftHealthPeriod(health, Number(d.count)) }, `[data-a="health-shift"][data-count="${d.count}"]`);
+      updateJournalPeriod({ date: shiftHealthPeriod(health, Number(d.count)) }, `[data-a="health-shift"][data-count="${d.count}"]`, true);
       break;
     case "health-day":
       updateJournalPeriod({ date: d.date, period: "day" }, "#health-detail-title");
@@ -2995,10 +3006,12 @@ function chooseAction(a, d = {}) {
     case "attachment-view":
       showSheet("attachment-view", {i:Number(d.i),extra:d.extra});
       break;
-    case "trend-dates":
-    case "journal-dates":
-    case "journal-filters":
-      showSheet(a);
+    case "pick-date":
+      if (page === "chart") {
+        range = {start:d.date, end:d.date};
+        render();
+        $('[aria-controls="date-panel"]').focus({preventScroll:true});
+      } else updateJournalPeriod({date:d.date, period:"day"}, '[aria-controls="date-panel"]');
       break;
     case "insights-tab":
       if (page !== d.page || health.metric) go(d.page);
@@ -3116,7 +3129,6 @@ function chooseAction(a, d = {}) {
     case "archive":
     case "account-name":
     case "situations":
-    case "range":
       showSheet(a);
       break;
     case "pick-composer-file":
@@ -3430,8 +3442,7 @@ function chooseAction(a, d = {}) {
       render();
       break;
     case "filter": {
-      const fromSheet = sheetState?.kind === "journal-filters";
-      if (fromSheet) closeSheet();
+      const fromPanel = $("#filter-panel")?.hidden === false;
       filter = d.value;
       if (trackerFilter) {
         journalCustomRange = null;
@@ -3439,7 +3450,7 @@ function chooseAction(a, d = {}) {
       }
       trackerFilter = "";
       render();
-      if (fromSheet) $('[data-a="journal-filters"]')?.focus({preventScroll:true});
+      if (fromPanel) $('[aria-controls="filter-panel"]')?.focus({preventScroll:true});
       break;
     }
     case "recheck": {
@@ -3731,6 +3742,14 @@ document.addEventListener("click", event => {
   }
 }, true);
 document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !document.querySelector("dialog[open]")) {
+    const trigger = $('.journal-day-tools [aria-expanded="true"]');
+    if (trigger) {
+      togglePanel(trigger);
+      trigger.focus();
+      event.preventDefault();
+    }
+  }
   const menu = event.target.closest(".reply-more[open]");
   if (event.key === "Escape" && menu) {
     menu.open = false;
@@ -3774,6 +3793,7 @@ document.addEventListener("click", (ev) => {
   }
   const target = ev.target.closest("[data-a]");
   if (target) {
+    if (target.dataset.a === "toggle-panel") { togglePanel(target); return; }
     if (target.dataset.a === "rate-answer") {
       rateAnswer(getThread()?.messages[Number(target.dataset.i)], target);
       return;
@@ -4377,9 +4397,8 @@ document.addEventListener("submit", async (ev) => {
         journalCustomRange = { start: d.start, end: d.end };
         history.replaceState(null, "", entriesHash());
       } else range = { start: d.start, end: d.end };
-      closeSheet();
       render();
-      $("[data-a=range]")?.focus({ preventScroll: true });
+      $('[aria-controls="date-panel"]')?.focus({ preventScroll: true });
       break;
     case "logmeal": {
       try {

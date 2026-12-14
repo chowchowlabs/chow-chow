@@ -1,0 +1,135 @@
+/* Reading roles apply in every host, including dialogs opened from another dialog. */
+:is(#main, #chow-chow-recipe-workspace, .knowledge-page) h1,
+:root[data-layout] .home-heading h1 {
+  font: 600 var(--text-title)/1.15 var(--heading);
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+:is(#main, #sheet-body, #chow-chow-recipe-workspace, .knowledge-page) :is(h2, h3),
+.nutrient-map .nutrient-map-head h2 {
+  font: 600 var(--text-section)/1.25 var(--heading);
+  letter-spacing: -.015em;
+  overflow-wrap: anywhere;
+}
+#main .day-section h3, #main .entry-date {
+  font: 600 var(--text-meta)/1.4 var(--sans);
+  color: var(--dim);
+}
+#sheet .jf-name strong,
+#chow-chow-recipe-workspace :is(.av-item, .av-recent, .ap-name) strong {
+  font: 550 var(--text-entry)/1.3 var(--sans);
+}
+:is(#main, #sheet, #chow-chow-recipe-workspace) :is(.solid, .home-primary, .av-primary, .ap-apply) {
+  min-height: var(--touch-size);
+  border: 0;
+  border-radius: var(--pill-radius);
+  box-shadow: none;
+  font: 600 var(--text-control)/1.35 var(--sans);
+}
+
+/* A shared segmented control for mutually exclusive views and periods. */
+.view-switch {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--surface-radius);
+  background: var(--wash);
+}
+.view-switch[hidden] { display: none; }
+:is(#main, #sheet, #chow-chow-recipe-workspace) .view-switch > button {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  min-width: 0;
+  min-height: var(--touch-size);
+  padding: .35rem .55rem;
+  border: 0;
+  border-radius: calc(var(--surface-radius) - 3px);
+  color: var(--dim);
+  background: transparent;
+  box-shadow: none;
+  font: 550 var(--text-control)/1.25 var(--sans);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+:is(#main, #sheet, #chow-chow-recipe-workspace) .view-switch > :is([aria-current="page"], [aria-selected="true"], [aria-pressed="true"]) {
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 650;
+}
+.rv-heading .view-switch { margin-block: 1rem; }
+.ap-browse .view-switch { width: fit-content; }
+@container (max-width: 24rem) {
+  #chow-chow-recipe-workspace .av-library-nav .view-switch { flex-wrap: nowrap; }
+  #chow-chow-recipe-workspace .av-library-nav .view-switch button { flex: 1; }
+  .av-library-nav .view-switch svg { display: none; }
+}
+#journal-day-heading:focus { outline: none; }
+
+/* In-flow pickers share the reading column and push its contents down. */
+.journal-day-tools:has([aria-expanded="true"]) { margin-bottom: .25rem; }
+.journal-date-link[aria-expanded="true"] .ico { transform: rotate(-90deg); }
+.inline-panel {
+  margin-block: 0 1rem;
+  padding: .75rem;
+  border-radius: var(--surface-radius);
+  background: var(--panel);
+}
+.inline-panel[hidden] { display: none; }
+.inline-panel .date-week {
+  grid-template-columns: repeat(7, minmax(max(44px, 2.75rem), 1fr));
+  gap: .125rem;
+  overflow-x: auto;
+  margin: 0 0 .75rem;
+}
+.date-week .trend-date { min-height: 4.5rem; }
+.date-week .trend-date b { font: 600 var(--text-date-number)/1.15 var(--heading); }
+.date-week button:focus-visible { outline-offset: -2px; }
+.inline-panel .health-date { gap: .25rem; margin: .5rem 0 0; }
+.inline-panel .health-date strong { flex: 1; text-align: center; font: 550 var(--text-control)/1.35 var(--sans); }
+.inline-panel .health-date .outline, .inline-panel .health-date-input { border: 0; background: transparent; margin: 0; }
+.custom-dates summary { width: fit-content; cursor: pointer; align-content: center; min-height: var(--touch-size); font-size: var(--text-control); }
+.inline-panel .fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+.inline-panel .field input { max-width: 100%; min-width: 0; }
+.inline-panel .solid { justify-self: start; }
+#filter-panel .compact button { min-height: var(--touch-size); }
+
+/* Use the same chart chrome in the journal and Library. */
+:is(#sheet, #chow-chow-recipe-workspace) .nutrient-map {
+  background: var(--paper);
+  color: var(--ink);
+  border: 0;
+  border-radius: var(--surface-radius);
+}
+.nutrient-map .nutrient-map-head, .nutrient-map .nutrient-map-toolbar { border: 0; }
+.nutrient-map .nutrient-map-head { align-items: flex-start; padding-bottom: .25rem; }
+.nutrient-map .nutrient-map-head > div { min-width: 0; }
+.nutrient-map .nutrient-map-head p { font: 400 var(--text-meta)/1.4 var(--sans); overflow-wrap: anywhere; }
+.nutrient-map #nutrient-map-heading:focus { outline: none; }
+:is(#sheet, #chow-chow-recipe-workspace) .map-close {
+  display: grid;
+  place-items: center;
+  width: var(--touch-size);
+  height: var(--touch-size);
+  border-radius: 50%;
+  background: var(--panel);
+}
+.nutrient-map .nutrient-map-toolbar :is(select, button) { min-height: var(--touch-size); }
+.nutrient-map-toolbar .view-switch { max-width: 100%; }
+.nutrient-map .recipe-method-toolbar { margin-bottom: .75rem; padding-bottom: 0; }
+.nutrient-map [data-method-results] { padding: 1rem; border-radius: var(--surface-radius); background: var(--panel); }
+.nutrient-map .recipe-method-row { border: 0; }
+@media (max-width: 760px) {
+  .nutrient-map-toolbar .view-switch { width: 100%; }
+  :is(#sheet, #chow-chow-recipe-workspace) .nutrient-map {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+  }
+}
