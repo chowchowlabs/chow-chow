@@ -30,7 +30,7 @@ struct CompanionView: View {
                     Button("Dismiss") { browser.status = nil }.font(.footnote)
                 }.padding(.horizontal).padding(.vertical, 5)
             }
-            ZStack {
+            ZStack(alignment: .top) {
                 WebContent(web: browser.web)
                 if let error = browser.loadError {
                     ContentUnavailableView {
@@ -40,7 +40,12 @@ struct CompanionView: View {
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(.background)
-                } else if browser.loading { ProgressView("Opening Chow Chow…").padding().background(.regularMaterial, in: Capsule()) }
+                } else if browser.loading {
+                    ProgressView()
+                        .progressViewStyle(.linear)
+                        .accessibilityLabel("Loading page")
+                        .allowsHitTesting(false)
+                }
             }
         }
         .background {
