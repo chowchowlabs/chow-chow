@@ -13,13 +13,14 @@ export function productServing(reference) {
 }
 
 export function servingsEaten(amount, label) {
-  const match=/^(\d+(?:\.\d+)?|\.\d+|\d+\/\d+)\s*(fl\.?\s*oz\.?|fluid ounces?|cans?|ml|l)$/i.exec(String(amount || "").trim());
+  const reported=String(amount || "").trim().replace(/^(one|a)\s+/i,"1 ");
+  const match=/^(\d+(?:\.\d+)?|\.\d+|\d+\/\d+)\s*(fl\.?\s*oz\.?|fluid ounces?|cans?|servings?|ml|l)$/i.exec(reported);
   if (!match) return null;
   const [num,den="1"]=match[1].split("/");
   const quantity=Number(num)/Number(den);
   if (!Number.isFinite(quantity)) return null;
   const unit=match[2].toLowerCase();
-  if (unit.startsWith("can")) return quantity;
+  if (unit.startsWith("can") || unit.startsWith("serving")) return quantity;
   if (unit==="ml" || unit==="l") return quantity*(unit==="l"?1000:1)/(29.5735295625*label.flOz);
   return quantity/label.flOz;
 }

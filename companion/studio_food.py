@@ -162,7 +162,8 @@ _VOLUME_ML = {"ml": 1, "l": 1000, "liter": 1000, "fl oz": 29.5735295625,
 
 
 def amount_parts(amount):
-    match = re.fullmatch(r"(\d+/\d+|\d+(?:\.\d+)?|\.\d+)\s*([a-z][a-z .-]*)", amount.strip().lower())
+    amount = re.sub(r"^(?:one|a|an)\s+", "1 ", amount.strip().lower())
+    match = re.fullmatch(r"(\d+/\d+|\d+(?:\.\d+)?|\.\d+)\s*([a-z][a-z .-]*)", amount)
     if not match:
         return None, ""
     try:
@@ -198,6 +199,11 @@ def eaten_weight(amount, portions):
         label = re.sub(r"\s*\((?:no ice|nfs|\d.*)\)\s*$", "", label).strip()
         if count > 0 and grams > 0:
             measures.append((label, float(grams) / count, original))
+    if unit == "serving":
+        named = [(grams, source) for label, grams, source in measures if label in ("serving", "nlea serving")]
+        if len({grams for grams, _ in named}) == 1:
+            return value * named[0][0], named[0][1]
+        return None, None
     for label, grams, source in measures:
         if label == unit:
             return value * grams, source

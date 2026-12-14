@@ -75,6 +75,55 @@ export async function searchJournalFoods(query,entry) {
   }
   return results;
 }
+function portionFacts(f, record, grams, label, servings, saved, preview) {
+  const reported=f.amount || f.reportedAmount;
+  const per100=record.nutrients || {}, units={...saved?.units};
+  for (const n of record.measurements || []) units[n.id]={name:n.name,unit:n.unit};
+  const values={};
+  for (const [id,v] of Object.entries(per100)) {
+    if (!finite(v)) continue;
+    if (finite(grams)) values[id]=v*grams/100;
+    else if (v===0 && /^\d/.test(reported || "")) values[id]=0;
+  }
+  if (finite(servings)) {
+    for (const [id,v] of Object.entries(label.nutrients)) values[id]=v*servings;
+  }
+  const fact = f.foodDbNutrition;
+  const sameFood = !f.reference || (fact?.reference?.kind === f.reference.kind && String(fact.reference.id) === String(f.reference.id));
+  if (!preview && sameFood && fact?.portion && fact.portion === reported) {
+    for (const n of f.foodDbNutrition.nutrients || []) if (finite(n.amount)) {values[n.id]=n.amount;units[n.id]={name:n.name,unit:n.unit};}
+  }
+  for (const [id,value] of Object.entries(saved?.nutrients || {})) {
+    if (finite(value)) values[id]=value;
+  }
+  return {values,units,per100};
+}
+
+// Resolve facts already present in the journal or bundled food reference synchronously.
+export function recordedFoodFacts(food) {
+  const ref=food.reference, label=productServing(ref);
+  const local=ref?.kind==="ref" && localReference(ref.id);
+  const grams=portionWeight(food,local?.code);
+  const servings=label ? servingsEaten(food.amount || food.reportedAmount,label) : null;
+  return portionFacts(food,local || {},grams,label,servings,food.itemNutrition,false);
+}
+
+export function usdaPortionGrams(row, amount) {
+  if (row.portion_grams != null && finite(Number(row.portion_grams))) return Number(row.portion_grams);
+  const match = /^(one|a|\d+\/\d+|\d+(?:\.\d+)?)\s+servings?$/i.exec(String(amount || "").trim());
+  if (!match) return null;
+  const [numerator,denominator=1] = match[1].toLowerCase().replace(/^(one|a)$/, "1").split("/");
+  const quantity = Number(numerator) / Number(denominator);
+  const weights = new Set();
+  for (const p of row.portions || []) {
+    const name = p.modifier || p.portion_description || p.unit || "";
+    if (/^(nlea )?serving$/i.test(name.trim()) && Number(p.amount)>0 && Number(p.gram_weight)>0) {
+      weights.add(Number(p.gram_weight)/Number(p.amount));
+    }
+  }
+  return finite(quantity) && quantity > 0 && weights.size === 1 ? quantity * [...weights][0] : null;
+}
+
 export async function journalFoodFacts(f,entry,{preview=false}={}) {
   const ref=f.reference, label=productServing(ref), local=ref?.kind==="ref" && localReference(ref.id);
   const reported=f.amount || f.reportedAmount;
@@ -86,7 +135,7 @@ export async function journalFoodFacts(f,entry,{preview=false}={}) {
     if (ref.kind==="usda" && entry.intakeProfileId) {
       const row=await jsonRequest("/api/profiles/"+encodeURIComponent(entry.intakeProfileId)+"/usda/foods/"+encodeURIComponent(ref.id)+
         ((preview || !finite(grams)) && reported ? "?amount="+encodeURIComponent(reported) : ""));
-      if (preview || !finite(grams)) grams=row.portion_grams==null ? null : Number(row.portion_grams);
+      if (preview || !finite(grams)) grams=usdaPortionGrams(row,reported);
       const measurements=row.nutrients.map(n=>({id:n.id,amount:n.amount==null?null:Number(n.amount),unit:n.unit_name,name:n.name}));
       const score=await catalogRequest("food/fdc/"+encodeURIComponent(ref.id)).catch(()=>null);
       record={name:row.description,measurements,nutrients:Object.fromEntries(measurements.map(n=>[n.id,n.amount])),
@@ -103,21 +152,8 @@ export async function journalFoodFacts(f,entry,{preview=false}={}) {
     const result=await catalogRequest("confirmed-log",{foods:[{reference:ref,amount:f.amount}]});
     grams=result.items[0].grams;
   }
-  const per100=record.nutrients || {}, units={...labels,...saved?.units};
-  for (const n of record.measurements || []) units[n.id]={name:n.name,unit:n.unit};
-  const values={};
-  for (const [id,v] of Object.entries(per100)) {
-    if (!finite(v)) continue;
-    if (finite(grams)) values[id]=v*grams/100;
-    else if (v===0 && /^\d/.test(reported || "")) values[id]=0;
-  }
-  if (finite(servings)) {
-    for (const [id,v] of Object.entries(label.nutrients)) values[id]=v*servings;
-  }
-  Object.assign(values,saved?.nutrients);
-  if (!preview && !ref && f.foodDbNutrition?.portion && f.foodDbNutrition.portion===f.reportedAmount) {
-    for (const n of f.foodDbNutrition.nutrients || []) if (finite(n.amount)) {values[n.id]=n.amount;units[n.id]={name:n.name,unit:n.unit};}
-  }
+  const {values,units,per100}=portionFacts(f,record,grams,label,servings,saved,preview);
+  for (const [id,meta] of Object.entries(labels)) units[id] ??= meta;
   const exactIndex=record.percentile ?? saved?.index;
   const estimate=label && !finite(exactIndex) ? localReference(label.compositionCode) : null;
   return {record,values,per100,units,grams,index:exactIndex ?? estimate?.percentile ?? null,
