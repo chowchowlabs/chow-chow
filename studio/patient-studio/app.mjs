@@ -60,6 +60,7 @@ const attrs = (o) =>
 const btn = (label, a, data = {}, cls = "chip") =>
   `<button type="button" class="${cls}" data-a="${a}"${attrs(data)}>${label}</button>`;
 const paths = {
+  menu: "M3 8h18M3 16h12",
   history: "M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v5l3 2",
   settings: "M3 7h6m4 0h8M3 17h10m4 0h4M9 4v6m8 4v6",
   home: "M3 11 12 3l9 8v9h-6v-6H9v6H3z",
@@ -357,7 +358,10 @@ async function startGemini() {
   const audio = new AudioContext();
   const unlocked = audio.resume();
   unlocked.catch(()=>{});
+  const draft = voiceText;
   const thread = geminiThread();
+  voiceText = draft;
+  rememberTab();
   const controller = new AbortController();
   const tools = journalTools({db,thread,confirmRemoval:confirmMealRemoval,journal:window.chowChowMealShortcut,storage:storageClient,
     writer:render,signal:controller.signal});
@@ -632,14 +636,34 @@ const chatOrigin = thread => journalView(thread?.origin) ||
   navItems.some(([id]) => id === thread?.origin) ? thread.origin : "home";
 const chatOriginLabel = origin => origin === "timeline" ? "Trends" : origin === "chart" ? "Meal composition" :
   origin === "entries" ? "Journal" : navItems.find(([id]) => id === origin)[2];
+const mobileChat = () => root.dataset.layout === "mobile" && ["home", "chat"].includes(page);
 function header() {
   const name = esc(profileName(db.profile));
   const profileControl = `<button class="header-profile" type="button" data-a="switch-profile" aria-haspopup="dialog" aria-label="Switch profile, current profile ${name}" title="${name}"><span>${name}</span>${icon("chevron")}</button>`;
   const control = (label, glyph, action) =>
     `<button class="utility" type="button" aria-label="${esc(label)}" title="${esc(label)}" data-a="${action}">${icon(glyph)}</button>`;
-  $("#header").innerHTML =
-    `<div class="top"><div class="identity">${control("Conversation history", "history", "archive")}${brand()}</div><div class="top-end">${control("Settings and household memory", "settings", "settings")}</div>${profileControl}</div>`;
+  const historyButton = control("Conversation history", "history", "archive");
+  const settingsButton = control("Settings and household memory", "settings", "settings");
+  const bar = $("#header");
+  const mobile = root.dataset.layout === "mobile";
+  if (mobile) {
+    const thread = page === "chat" && getThread();
+    const title = thread
+      ? `<button type="button" class="thread-back" data-a="chat-back" aria-label="Back to ${esc(chatOriginLabel(chatOrigin(thread)))}">${icon("back")}<span>${esc(thread.title)}</span></button>`
+      : "";
+    const live = hosted && mobileChat() ? `<button class="utility" id="header-live" type="button" data-a="chow-chow-live">${waveformIcon}</button>` : "";
+    bar.innerHTML = `<div class="top"><button type="button" class="utility" data-a="open-drawer" aria-haspopup="dialog" aria-controls="journal-drawer" aria-label="Open menu">${icon("menu")}</button>${title}<div class="top-end">${live}</div></div>`;
+  } else {
+    bar.innerHTML = `<div class="top"><div class="identity">${historyButton}${brand()}</div><div class="top-end">${settingsButton}</div>${profileControl}</div>`;
+  }
   const nav = $("#app-nav");
+  $("#drawer-actions").innerHTML = mobile ?
+    btn(icon("edit") + "New chat", "new-chat", {}, "drawer-new") +
+    iconControl("search", "Search chats", "archive", {}, "utility") +
+    iconControl("settings", "Settings and household memory", "settings", {}, "utility") : "";
+  $("#drawer-profile").innerHTML = mobile ? profileControl : "";
+  const navHost = $(mobile ? "#drawer-nav" : "#app-tray");
+  if (nav.parentNode !== navHost) navHost.append(nav);
   if (!nav.firstElementChild) {
     nav.innerHTML = navItems.map(([id, glyph, label]) =>
       `<button type="button" data-a="nav" data-page="${id}">${icon(glyph)}${label}</button>`).join("");
@@ -692,11 +716,19 @@ const waveformIcon = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none
 function updateComposerAction(form) {
   const send = form.querySelector(".send");
   const stopping = Boolean(geminiRequest && page === "chat" && activeReply?.thread === getThread());
-  const voice = hosted && !composerProvider() && ["home","chat"].includes(page) &&
+  const headerLive = $("#header-live");
+  if (headerLive) {
+    headerLive.title = geminiLive ? "End Live" : "Talk to Chow Chow";
+    headerLive.setAttribute("aria-label", headerLive.title);
+    headerLive.setAttribute("aria-pressed", String(Boolean(geminiLive)));
+    headerLive.disabled = !geminiLive && Boolean(geminiRequest || stagedQuestion || composerMedia());
+  }
+  const voice = !headerLive && hosted && !composerProvider() && ["home","chat"].includes(page) &&
     !stopping && !form.querySelector("textarea").value.trim() && !composerMedia();
-  const endingLive = Boolean(geminiLive && (voice || activeReply));
+  const endingLive = !headerLive && Boolean(geminiLive && (voice || activeReply));
   const action = endingLive ? "chow-chow-live" : stopping ? "stop-reply" : voice ? "chow-chow-live" : "";
   const label = endingLive ? "End Live" : stopping ? "Stop reply" : voice ? "Talk to Chow Chow" : "Send question";
+  send.hidden = Boolean(headerLive && !stopping && !form.querySelector("textarea").value.trim() && !composerMedia());
   if (send.title === label) return;
   send.title = label;
   send.setAttribute("aria-label",label);
@@ -738,7 +770,10 @@ function paintLiveCamera() {
 let visibleAttachment = "";
 function renderComposer() {
   const slot = $("#app-composer");
-  if (!slot.firstElementChild) slot.innerHTML = '<div class="composer-note" aria-live="polite" hidden></div>' + composer();
+  if (!slot.firstElementChild) {
+    slot.innerHTML = '<div class="composer-note" aria-live="polite" hidden></div>' + composer();
+    draftWidthObserver?.observe(slot.querySelector("textarea"));
+  }
   const form = slot.querySelector("form");
   const provider = composerProvider();
   const media = composerMedia();
@@ -777,6 +812,7 @@ function renderComposer() {
   }
   question.rows = media?.capture || media?.sample === "label" ? 2 : 1;
   if (question.value !== draft) question.value = draft;
+  sizeMobileDraft(question);
   updateComposerAction(form);
   const context = form.querySelector(".compose-context");
   context.hidden = !stagedQuestion?.context;
@@ -808,7 +844,7 @@ function entrySummary(entry) {
 }
 
 function rows(list, { showDate = true } = {}) {
-  return `<div class="list">${list.map((e) => btn(`<span class="swatch ${e.type === "Meal" ? "" : "plum"}">${icon(e.type === "Meal" ? "utensils" : e.type === "Measurement" ? "measure" : "timeline")}</span><span><strong>${esc(e.title)}</strong><small>${[showDate && shortDate(e.date), e.time && clockTime(e.time), esc(entrySummary(e))].filter(Boolean).join(" · ")}</small></span><span class="end">${icon("chevron")}</span>`, "entry", { id: e.id }, "row")).join("") || '<p class="empty">No entries in these dates.</p>'}</div>`;
+  return `<div class="list entry-list">${list.map((e) => btn(`<span class="swatch ${e.type === "Meal" ? "" : "plum"}">${icon(e.type === "Meal" ? "utensils" : e.type === "Drink" ? "cup" : e.type === "Measurement" ? "measure" : "timeline")}</span><span><strong>${esc(e.title)}</strong><small>${[showDate && shortDate(e.date), e.time && clockTime(e.time), esc(entrySummary(e))].filter(Boolean).join(" · ")}</small></span><span class="end">${icon("chevron")}</span>`, "entry", { id: e.id }, ["Meal","Drink"].includes(e.type) ? "row meal-tile" : "row")).join("") || '<p class="empty">No entries in these dates.</p>'}</div>`;
 }
 const recentEntryFirst = (a, b) => (b.date + (b.time || "")).localeCompare(a.date + (a.time || "")) ||
   (b.recordedAt || 0) - (a.recordedAt || 0);
@@ -855,14 +891,17 @@ function visibleHome(now = new Date()) {
 }
 function home() {
   const now = new Date(), context = visibleHome(now);
-  return `<div class="assistant-home">
-    <header class="home-heading">
-      <div><p class="home-date">${esc(now.toLocaleDateString("en-US", {weekday:"long",month:"long",day:"numeric"}))}</p>
-        <h1>${esc(greeting(homeName(), now))}</h1></div>
-      ${btn("+ Log an entry", "capture", {}, "solid home-log")}
-    </header>
-    <div id="home-brief" data-item="${esc(context.suggestion?.id || "")}">${homeHero(context)}</div>
-    </div>`;
+  const log = btn("+ Log an entry", "capture", {}, "solid home-log");
+  const brief = `<div id="home-brief" data-item="${esc(context.suggestion?.id || "")}">${homeHero(context)}</div>`;
+  const heading = `<h1>${esc(greeting(homeName(), now))}</h1>`;
+  if (mobileChat()) {
+    return `<div class="assistant-home mobile-welcome"><header class="home-heading">${heading}
+      <p>What’s on your mind?</p></header>
+      <details class="today-shortcuts"><summary>Today’s journal</summary>${log}${brief}</details></div>`;
+  }
+  return `<div class="assistant-home"><header class="home-heading">
+    <div><p class="home-date">${esc(now.toLocaleDateString("en-US", {weekday:"long",month:"long",day:"numeric"}))}</p>${heading}</div>
+    ${log}</header>${brief}</div>`;
 }
 function scopeDates() {
   return btn(
@@ -1181,7 +1220,7 @@ function chatReply(r, i) {
     ? btn(getEntry(r.savedEntryId)?.type==="Drink" ? "View saved drink" : "View saved meal", "entry", {id:r.savedEntryId}, "soft") : "<small>Entry removed from Journal.</small>") :
     r.superseded ? "<small>Updated in the next draft.</small>" :
     draft.version === 2 ? (currentFoodTurn(i) ? logCard(draft,i,esc,btn) : (getThread()?.messages.slice(i+1).some(n=>pendingTurns.has(n.turnId)) ? logCard(draft,i,esc,btn,true) : "")) :
-    `<section class="paper stack"><strong>${esc(draft.title)}</strong><ul>${draft.foods.map(f=>`<li>${esc([f.amount,f.name].filter(Boolean).join(" "))}</li>`).join("")}</ul>
+    `<section class="paper stack legacy-meal-review"><strong>${esc(draft.title)}</strong><ul>${draft.foods.map(f=>`<li>${esc([f.amount,f.name].filter(Boolean).join(" "))}</li>`).join("")}</ul>
     <small>${esc([draft.date, draft.mealPeriod, draft.time].filter(Boolean).join(" · "))}${draft.portion != null ? " · " + esc(draft.portion) + " serving(s)" : ""}</small>
     ${btn("Save meal", "save-chat-meal", {i}, "solid")}</section>`;
   const retry = r.answerUnavailable ? btn("Try again", "retry-chat-turn", {i}, "soft") : "";
@@ -1251,9 +1290,15 @@ try {
 function applyView() {
   const viewportContent = viewPreference === "desktop" ? "width=1024,viewport-fit=cover" : deviceViewport;
   if (viewport.content !== viewportContent) viewport.content = viewportContent;
+  const previousLayout = root.dataset.layout;
   root.dataset.layout = viewPreference === "auto"
     ? (phone || narrowViewport.matches ? "mobile" : "desktop")
     : viewPreference;
+  if (previousLayout !== root.dataset.layout && db) {
+    if ($("#journal-drawer").open) $("#journal-drawer").close();
+    if (["home", "chat"].includes(page)) render();
+    else header();
+  }
   const viewSelect = $("#journal-view");
   if (viewSelect) viewSelect.value = viewPreference;
 }
@@ -1269,7 +1314,28 @@ function syncDiscoveryComposer(config) {
   discoveryComposerState = config;
   renderComposer();
 }
+// Older WebKit versions need an explicit height for a growing textarea.
+function sizeMobileDraft(field) {
+  if (CSS.supports("field-sizing", "content")) return;
+  if (root.dataset.layout !== "mobile") { field.style.removeProperty("height"); return; }
+  field.style.height = "0px";
+  field.style.height = field.scrollHeight + "px";
+}
 const tray = $("#app-tray");
+let draftWidth;
+const draftWidthObserver = CSS.supports("field-sizing", "content") ? null : new ResizeObserver(([entry]) => {
+  if (entry.contentRect.width !== draftWidth) {
+    draftWidth = entry.contentRect.width;
+    sizeMobileDraft(entry.target);
+  }
+});
+document.addEventListener("focusin", event => {
+  if (event.target.id === "question") event.target.form.setAttribute("data-editing", "");
+});
+document.addEventListener("focusout", event => {
+  const form = event.target.closest("#compose");
+  if (form && !form.contains(event.relatedTarget)) form.removeAttribute("data-editing");
+});
 const trayObserver = new ResizeObserver(([entry]) => {
   root.style.setProperty("--app-tray-height", entry.target.offsetHeight + "px");
 });
@@ -1278,10 +1344,13 @@ trayObserver.observe(tray);
 if (window.visualViewport) {
   const viewport = window.visualViewport;
   const updateVisibleHeight = () => {
+    const obscured = viewport.scale === 1 ? Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop) : 0;
+    root.style.setProperty("--keyboard-inset", obscured + "px");
     if (viewport.scale === 1) root.style.setProperty("--library-visible-height", viewport.height + "px");
     else root.style.removeProperty("--library-visible-height");
   };
   viewport.addEventListener("resize", updateVisibleHeight);
+  viewport.addEventListener("scroll", updateVisibleHeight);
   updateVisibleHeight();
 }
 narrowViewport.addEventListener("change", applyView);
@@ -1712,9 +1781,9 @@ function mealPicker() {
     ${recipes.length ? `<section><h3>Saved recipes</h3><div class="list">${recipes.map(draft =>
       btn(`<span><strong>${esc(draft.recipe)}</strong></span><span class="end">${icon("chevron")}</span>`,
         "review-draft", { id: draft.id }, "row")).join("")}</div></section>` : ""}
-    ${unique.length ? `<section><h3>Recent meals and foods</h3><div class="list">${unique.map(entry =>
-      btn(`<span><strong>${esc(entry.title)}</strong><small>${shortDate(entry.date)}</small></span><span class="end">${icon("chevron")}</span>`,
-        "log-again", { id: entry.id }, "row")).join("")}</div></section>` : ""}
+    ${unique.length ? `<section><h3>Recent meals and foods</h3><div class="list entry-list">${unique.map(entry =>
+      btn(`<span class="swatch picker-meal-icon">${icon("utensils")}</span><span><strong>${esc(entry.title)}</strong><small>${shortDate(entry.date)}</small></span><span class="end">${icon("chevron")}</span>`,
+        "log-again", { id: entry.id }, "row meal-tile")).join("")}</div></section>` : ""}
     ${btn("Recipe library", "drafts", {}, "outline")}</div>`;
 }
 function showSheet(kind, data = {}, nested = false) {
@@ -2407,6 +2476,15 @@ function drawSheet() {
   if (kind === "archive") archiveResults("");
 }
 const threadActivity = t => t.messages.at(-1)?.stamp || t.recoveredAt || Date.parse(t.date) || 0;
+function openDrawer() {
+  const drawer = $("#journal-drawer");
+  const recent = threads().sort((a, b) => threadActivity(b) - threadActivity(a));
+  $("#drawer-chats").innerHTML = recent.map(thread =>
+    btn(esc(thread.title || thread.messages[0]?.q), "thread", { id: thread.id }, "drawer-thread")
+  ).join("") || '<p class="sub">No chats yet.</p>';
+  drawer.showModal();
+  drawer.querySelector(".drawer-scroll").scrollTop = 0;
+}
 function archiveResults(q) {
   const words = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const found = threads().filter((t) =>
@@ -2497,6 +2575,13 @@ function addRecord(e, msg) {
 }
 function chooseAction(a, d = {}) {
   switch (a) {
+    case "open-drawer":
+      openDrawer();
+      break;
+    case "new-chat":
+      go("home");
+      $("#question").focus();
+      break;
     case "stop-reply":
       geminiRequest?.abort();
       break;
@@ -2826,7 +2911,7 @@ function chooseAction(a, d = {}) {
       selectProfile(d.p);
       persist();
       go(profilePage());
-      if (fromHeader) $(".header-profile").focus({ preventScroll: true });
+      if (fromHeader) ($('[data-a="open-drawer"]') || $(".header-profile")).focus({ preventScroll: true });
       break;
     }
     case "scenario":
@@ -3404,7 +3489,17 @@ document.addEventListener("click", (ev) => {
     return;
   }
   const target = ev.target.closest("[data-a]");
-  if (target) { chooseAction(target.dataset.a, target.dataset); return; }
+  if (target) {
+    if (target.closest("#journal-drawer")) $("#journal-drawer").close();
+    if (target.dataset.a === "dismiss-drawer") return;
+    chooseAction(target.dataset.a, target.dataset);
+    return;
+  }
+  if (ev.target === $("#journal-drawer")) {
+    const rect = ev.target.getBoundingClientRect();
+    if (ev.clientX < rect.left || ev.clientX > rect.right || ev.clientY < rect.top || ev.clientY > rect.bottom) ev.target.close();
+    return;
+  }
   const plot = ev.target.closest(".health-page [data-health-times]");
   if (plot) {
     const box = plot.getBoundingClientRect();
@@ -3448,6 +3543,7 @@ document.addEventListener("input", (ev) => {
   if (ev.target.id === "question") {
     if (ev.target.form.hasAttribute("data-discovery")) setLibraryComposerText(ev.target.value);
     else voiceText = ev.target.value;
+    sizeMobileDraft(ev.target);
     updateComposerAction(ev.target.form);
     rememberTab();
   }
@@ -4183,7 +4279,8 @@ function refreshToday() {
     brief.innerHTML = homeHero(context);
   }
   $(".home-heading h1").textContent = greeting(homeName(), now);
-  $(".home-date").textContent = now.toLocaleDateString("en-US", {weekday:"long",month:"long",day:"numeric"});
+  const date = $(".home-date");
+  if (date) date.textContent = now.toLocaleDateString("en-US", {weekday:"long",month:"long",day:"numeric"});
 }
 function returnedToApp() {
   if (document.hidden) { homeGate?.interrupt(); rememberTab(); return; }

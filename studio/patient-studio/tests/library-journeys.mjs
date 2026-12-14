@@ -68,6 +68,11 @@ const slugs = () => cards.evaluateAll(nodes => nodes.map(node => node.dataset.re
 const rows = [];
 const timeout = 100000;
 
+async function openLibrary() {
+  if (mobile) await page.getByRole("button", {name:"Open menu"}).click();
+  await page.locator("#app-nav [data-page=library]").click();
+}
+
 async function login() {
   const login = new URL(publicDemo ? "https://demos.avocadolabs.org/open/companion?path=%2Flibrary" : "/join", base);
   await page.goto(login.href);
@@ -75,12 +80,12 @@ async function login() {
   await page.locator('input[name="code"]').fill((await readFile(codeFile, "utf8")).trim());
   await page.locator('form:has(input[name="code"]) button').click();
   await page.waitForURL(url => url.origin === base.origin && url.pathname.startsWith("/patient/studio"));
-  await page.locator("#app-nav [data-page=library]").waitFor();
+  await page.locator("#compose").waitFor();
   if (await page.locator("#account-name").isVisible()) {
     await page.locator("#account-name input").fill("Library test cook");
     await page.getByRole("button", {name: "Save name"}).click();
   }
-  await page.locator("#app-nav [data-page=library]").click();
+  await openLibrary();
   await cards.first().waitFor();
   await field.evaluate(element => { window.testComposer = element; });
 }
@@ -208,7 +213,7 @@ async function exerciseFoodPage() {
   } finally { release(); }
   await page.waitForLoadState("networkidle");
   assert.match(await transcript.locator(".ap-turn").last().textContent(), /Find similar foods/);
-  await page.locator("#app-nav [data-page=library]").click();
+  await openLibrary();
   await cards.first().waitFor();
 }
 
@@ -218,7 +223,7 @@ async function runCase(test) {
     await page.goto(new URL("#library/recipe/starter/bowl", base).href);
     await page.getByRole("heading", {name: "Lemon chickpea rice bowl", exact: true}).waitFor();
   } else if (page.url().includes("#library/recipe/")) {
-    await page.locator("#app-nav [data-page=library]").click();
+    await openLibrary();
     await cards.first().waitFor();
   }
   assert.equal(await field.getAttribute("placeholder"), detailScene ? "Ask about this recipe…" : "Search recipes or ask a question…");
