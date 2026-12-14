@@ -99,3 +99,30 @@ test("one label serving retains reported zeros and positive nutrient amounts", (
   assert.equal(model.records("1093")[0].value,40);
   assert.equal(model.records("1090").length,0);
 });
+
+test("I had a bowl of rice plots the USDA nutrients for the assumed cooked cup", () => {
+  const rice = JSON.parse(readFileSync(new URL("./fixtures/cooked-rice-168878.json",import.meta.url)));
+  const portion = rice.cupGrams;
+  assert.equal(portion,158);
+  const nutrients = {}, units = {};
+  for (const [id,name,unit,value] of rice.per100g) {
+    nutrients[id] = value * portion / 100;
+    units[id] = {name,unit};
+  }
+  const item = {name:"rice",amount:"1 cup",eatenGrams:portion,
+    eatenSource:"Estimated one bowl as 1 US cup of plain cooked long-grain white rice (about 158 g).",
+    reference:{kind:"usda",id:String(rice.fdcId)},itemNutrition:{nutrients,units}};
+  const logged = {...entry,title:"Rice",notes:"I had a bowl of rice",foodLog:{foods:[item]},
+    nutritionSnapshot:{count:1,nutrients,coverage:Object.fromEntries(rice.per100g.map(([id]) => [id,1]))}};
+  const model = trends(logged);
+  assert.equal(model.nutrients.length,rice.per100g.length);
+  for (const [id,,unit,per100] of rice.per100g) {
+    const [point,...rest] = model.records(String(id));
+    assert.deepEqual(rest,[]);
+    assert.ok(Math.abs(point.value-per100*1.58)<1e-8, "USDA nutrient "+id);
+    assert.equal(normalizeUnit(model.metrics[id].unit),normalizeUnit(unit));
+    assert.match(timelineView({...view,metric:String(id)},model,ui),/class="health-dot"/);
+  }
+  assert.equal(model.records("1008")[0].value,205.4);
+  assert.equal(model.records("1090")[0].value,18.96);
+});
