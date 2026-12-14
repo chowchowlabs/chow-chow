@@ -12,7 +12,7 @@ const journal = {
     record("untimed", "", "Berries"),
     record("soup", "12:15", "Soup with toast", {mealPeriod:"Lunch", reportedFoods:[{name:"Lentil soup"}, {name:"Sourdough toast"}]}),
     record("cake", "15:38", "Birthday cake with cream topping and Diet Coke", {foodLog:{foods:[
-      {name:"Birthday cake with cream topping", amount:"100 g"}, {name:"Diet Coke", amount:"12 fl oz"}]}}),
+      {name:"Birthday cake with cream topping", amount:"100 g"}, {name:"Diet Coke", amount:"12 fl oz", grams:360, reference:{kind:"ref",id:92410320,name:"Soft drink, cola, diet"}}]}}),
     record("coffee", "08:10", "Coffee", {type:"Drink"}),
     record("other", "23:59", "Other profile’s dinner", {p:"leo"})
   ]
@@ -28,6 +28,13 @@ for (const engine of [webkit, chromium]) {
     let state = structuredClone(journal), revision = 1;
     await page.route("http://studio.test/**", async route => {
       const path = new URL(route.request().url()).pathname;
+      if (path==="/api/library/foods") return route.fulfill({json:{foods:[{code:92410350,name:"Soft drink, cola, decaffeinated, diet"}]}});
+      if (path==="/api/library/confirmed-log") {
+        const {foods}=route.request().postDataJSON();
+        assert.equal(foods[1].amount,"360 g");
+        return route.fulfill({json:{items:foods.map(f=>({reference:f.reference,grams:f.reference?360:100})),
+          nutrition:{count:2,coverage:{},nutrients:{},units:{}}}});
+      }
       if (path.startsWith("/patient/studio/")) {
         const file = path.split("/").pop() || "index.html";
         return route.fulfill({body:await readFile(new URL("../../web/patient/studio/" + file, import.meta.url)),
@@ -71,6 +78,35 @@ for (const engine of [webkit, chromium]) {
     assert.match(await day.locator('[data-id="untimed"]').innerText(), /Berries/);
     await page.reload();
     await day.waitFor();
+    await day.locator('[data-id="cake"]').click();
+    const sheet=page.locator("#sheet");
+    assert.equal(await sheet.locator(".jf-card[data-jf-card]").count(),2);
+    assert.equal(await sheet.locator(".jf-logs").getAttribute("open"),null);
+    const soda=sheet.locator('[data-jf-card="1"]');
+    await soda.getByRole("button",{name:/Inflammation index/}).click();
+    await sheet.getByRole("button",{name:"Explore charts and methods"}).click();
+    assert.equal(await sheet.locator("[data-recipe-method] option").count(),10);
+    await sheet.locator("[data-recipe-method]").selectOption("dii");
+    await sheet.getByRole("button",{name:"Graph",exact:true}).click();
+    await sheet.getByRole("button",{name:"Close graph"}).click();
+    await sheet.getByRole("button",{name:"Back",exact:true}).click();
+    await soda.getByRole("button",{name:/Nutrition/}).click();
+    await sheet.getByText("All available nutrients").click();
+    await sheet.locator("[data-jf-basis]").selectOption("per100");
+    assert.ok(await sheet.locator(".jf-nutrients dt").count()>25);
+    await sheet.getByRole("button",{name:"Search or replace USDA match"}).click();
+    await sheet.getByLabel("Search by food name or code").fill("decaffeinated");
+    await sheet.getByRole("button",{name:/Soft drink, cola, decaffeinated/}).click();
+    await sheet.getByRole("button",{name:"Use this match"}).click();
+    await sheet.getByRole("heading",{name:"Nutrition",exact:true}).waitFor();
+    const saved=state.entries.find(e=>e.id==="cake");
+    assert.equal(saved.foodLog.foods[1].reference.id,92410350);
+    assert.equal(saved.foodLog.foods[0].reference,undefined);
+    await page.reload();
+    await day.locator('[data-id="cake"]').click();
+    await soda.getByRole("button",{name:/Diet Coke/}).click();
+    await sheet.getByText("Soft drink, cola, decaffeinated, diet",{exact:true}).waitFor();
+    await page.getByRole("button",{name:"Close dialog"}).click();
     await soup.click();
     await page.getByRole("button", {name:"Close dialog"}).click();
     await day.getByText("Journal views", {exact:true}).click();
