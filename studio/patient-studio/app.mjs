@@ -24,7 +24,8 @@ import { hosted, journalStorage } from "./persistence.mjs";
 import { liveHistory, syncLiveTranscripts } from "./live-history.mjs";
 import { deleteProfile, hasProfile, initializeProfiles, profileNameFromInput } from "./profiles.mjs";
 import { connectionHeader, newMeasurements, readConnectionFile } from "./connections.mjs";
-import { chartLayout, chartDayAt, chartPicker, compareMealRows, entriesBrowse, fullHealthDay, healthBounds, healthMetrics, healthTimeText, journalPeriodControls, mealHealthDetails, metricPoints, shiftHealthPeriod, timelineModel, timelineView } from "./timeline.mjs";
+import { loadTrendFoods } from "./trend-nutrients.mjs";
+import { chartLayout, chartDayAt, chartPicker, compareMealRows, entriesBrowse, fullHealthDay, healthBounds, healthTimeText, journalPeriodControls, mealHealthDetails, metricPoints, shiftHealthPeriod, timelineModel, timelineView } from "./timeline.mjs";
 import { enableCardDragging } from "./timeline-drag.mjs";
 import { household, localDay, greeting, homeContext, referencesRecipe, cookingSteps } from "./home-context.mjs";
 import { discoverThread, recordDiscoverTurn } from "./discovery-history.mjs";
@@ -974,9 +975,17 @@ function journalPage() {
   if (!entries && health.metric === "bloating") return bloatingTrendPage();
   const view = entries ? { ...health, metric: entryMetric } : health;
   const ui = { btn, icon, esc };
-  const model = records ? null : timelineModel(myEntries(), view, currentLayout());
+  const entriesForProfile = myEntries();
+  const model = records ? null : timelineModel(entriesForProfile, view, currentLayout());
+  if (hosted && model) {
+    const profile = db.profile;
+    const [first, after] = model.bounds.map(stamp => new Date(stamp).toISOString().slice(0,10));
+    void loadTrendFoods(entriesForProfile.filter(e => e.date >= first && e.date < after)).then(changed => {
+      if (changed && db.profile === profile && (page === "timeline" || page === "entries")) render();
+    });
+  }
   const action = browsing ? btn("All entries", "journal-records", {}, "outline") :
-    !entries && !view.metric ? chartPicker(model.enabled) : "";
+    !entries && !view.metric ? chartPicker(model, esc) : "";
   const mealEntries = entryMetric === "meal"
     ? rows(entriesInScope().filter(e => e.type === "Meal").sort(recentEntryFirst)) : undefined;
   const content = records ? journalEntries() : browsing ? entriesBrowse(view, model, ui) :
@@ -1150,9 +1159,9 @@ function currentLayout() {
   return chartLayout(db.timelineLayouts?.[db.profile], db.healthMetrics?.[db.profile]);
 }
 function changeCharts(key, action, position) {
-  if (!Object.hasOwn(healthMetrics, key)) return;
   const layout = currentLayout();
-  const { enabled } = timelineModel(myEntries(), health, layout);
+  const { enabled, metrics } = timelineModel(myEntries(), health, layout);
+  if (!Object.hasOwn(metrics, key)) return;
   const index = enabled.indexOf(key);
   const keep = list => list.filter(k => k !== key);
   if (action === "add" || action === "remove") {

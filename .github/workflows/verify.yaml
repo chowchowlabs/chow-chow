@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node --check studio/patient-studio/app.mjs
-      - run: FOOD_DATABASE_URL=http://localhost node --test tests/library-regressions.mjs tests/food-photo-weights.mjs tests/meal-specialist.mjs
+      - run: FOOD_DATABASE_URL=http://localhost node --test tests/library-regressions.mjs tests/food-photo-weights.mjs tests/meal-specialist.mjs tests/journal-nutrient-trends.mjs
       - run: npm ci --prefix studio/patient-studio
       - run: CHOW_CHOW_HOSTED=1 npm --prefix studio/patient-studio run build
       - run: node studio/patient-studio/tests/live-camera.mjs

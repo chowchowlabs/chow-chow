@@ -1,13 +1,17 @@
 import { analyze, shortDate, clockTime } from "./journal.mjs";
 import { nutrientComponent, nutrientPer100g } from "../web/inflammation/recipe-nutrients.mjs";
 
+import { currentNutrition, trendNutrients } from "./trend-nutrients.mjs";
+
 const hour = 3600000;
 const day = 24 * hour;
 const iso = (stamp) => new Date(stamp).toISOString().slice(0, 10);
 const when = (date, time = "00:00") => Date.parse(`${date}T${time}Z`);
 const timeOf = (stamp) => new Date(stamp).toISOString().slice(11, 16);
 const describe = (stamp) => shortDate(iso(stamp)) + " · " + clockTime(timeOf(stamp));
-const number = (value) => Number(value.toFixed(value >= 100 ? 0 : 1)).toLocaleString("en-US");
+const number = value => value > 0 && value < 0.1
+  ? value.toLocaleString("en-US", {maximumSignificantDigits:2})
+  : Number(value.toFixed(value >= 100 ? 0 : 1)).toLocaleString("en-US");
 const nutrientIds = [1003, 1005, 1004, 1079, 1092, 1090, 1089];
 const composition = new WeakMap();
 
@@ -27,7 +31,7 @@ export const healthMetrics = {
 
 const sessionMetrics = ["walking", "exercise", "sleep"];
 const chartKeys = [...defaultMetrics, "walking", "glucose", ...nutrientIds.map(String)];
-const knownKeys = (keys) => [...new Set((Array.isArray(keys) ? keys : []).filter(k => chartKeys.includes(k)))];
+const knownKeys = (keys) => [...new Set((Array.isArray(keys) ? keys : []).filter(k => chartKeys.includes(k) || typeof k === "string" && /^\d+$/.test(k)))];
 
 export function chartLayout(saved, legacy) {
   if (saved) return { order: knownKeys(saved.order), pinned: knownKeys(saved.pinned), hidden: knownKeys(saved.hidden), nutrient: saved.nutrient };
@@ -38,19 +42,32 @@ export function chartLayout(saved, legacy) {
 
 export function timelineModel(entries, view, layout) {
   const bounds = healthBounds(view), cache = new Map();
+  const metrics = {...healthMetrics};
+  const byNutrient = new Map();
+  for (const entry of entries) {
+    const at = entryMoment(entry);
+    if (!Number.isFinite(at)) continue;
+    for (const [id, reading] of trendNutrients(entry)) {
+      metrics[id] ??= {title:reading.name, label:reading.name, unit:reading.unit, icon:"measure", color:"nutrient"};
+      if (!byNutrient.has(id)) byNutrient.set(id, []);
+      if (at >= bounds[0] && at < bounds[1]) byNutrient.get(id).push({at, entry, ...reading});
+    }
+  }
   function read(key) {
-    if (!cache.has(key)) cache.set(key, metricPoints(entries, key, ...bounds));
+    if (!cache.has(key)) {
+      const points = /^\d+$/.test(key) ? (byNutrient.get(key) || []).sort((a,b) => a.at-b.at) : metricPoints(entries,key,...bounds);
+      cache.set(key,points);
+    }
     return cache.get(key);
   }
-  // A profile has one chart layout. Only plotted readings depend on the date range.
-  const hasReading = key => entries.some(entry => Number.isFinite(metricValue(entry, key))
-    && Number.isFinite(when(entry.date, entry.time)));
-  const nutrients = nutrientIds.map(String).filter(hasReading);
+  const hasReading = key => entries.some(entry => Number.isFinite(metricValue(entry, key)) && Number.isFinite(entryMoment(entry)));
+  const keys = [...new Set([...chartKeys,...byNutrient.keys()])];
+  const nutrients = keys.filter(key => byNutrient.has(key));
   const component = nutrients.includes(layout.nutrient) ? layout.nutrient : nutrients[0] || String(nutrientIds[0]);
   const records = key => read(key === "nutrients" ? component : key);
   const visible = new Set([...layout.pinned, ...defaultMetrics.filter(key => !layout.hidden.includes(key) && (key === "nutrients" ? nutrients.length : hasReading(key)))]);
-  const enabled = [...new Set([...layout.order, ...visible])].filter(key => visible.has(key));
-  return { bounds, nutrients, component, records, enabled };
+  const enabled = [...new Set([...layout.order, ...visible])].filter(key => visible.has(key) && metrics[key]);
+  return { bounds, nutrients, component, records, enabled, metrics, keys };
 }
 
 function mealAnalysis(entry) {
@@ -116,21 +133,32 @@ function dateLabel(view, start, end) {
 
 function metricValue(entry, metric) {
   if (metric === "glucose" || sessionMetrics.includes(metric)) return measurement(entry, metric);
-  if (entry.type !== "Meal" && !(entry.type==="Drink" && entry.foodLog)) return;
-  const snapshot=entry.nutritionSnapshot;
-  if(snapshot && Number(entry.portion)===snapshot.portion){
-    if(metric==="meal")return Number.isFinite(snapshot.index)?Math.round(snapshot.index):undefined;
-    if(nutrientIds.includes(Number(metric)) && snapshot.coverage[metric]===snapshot.count)return snapshot.nutrients[metric];
-  }
+  if (entry.type !== "Meal" && entry.type !== "Drink") return;
+  if (metric !== "meal") return trendNutrients(entry).get(String(metric))?.value;
+  const snapshot = currentNutrition(entry);
+  if (Number.isFinite(snapshot?.index)) return Math.round(snapshot.index);
   const estimate = mealAnalysis(entry);
-  if (metric === "meal") return estimate?.rank ? Math.round(estimate.rank.rank) : undefined;
-  if (estimate?.result?.parts && nutrientIds.includes(Number(metric))) return nutrient(estimate, Number(metric));
+  return estimate?.rank ? Math.round(estimate.rank.rank) : undefined;
+}
+
+function entryMoment(entry) {
+  // A date-only meal belongs to its journal day. Keep the absent time in the source label.
+  const food = entry.type === "Meal" || entry.type === "Drink";
+  return when(entry.date, food && !entry.time ? "00:00" : entry.time);
+}
+
+function sourceTime(point) {
+  return point.entry && !point.entry.time ? shortDate(point.entry.date) : describe(point.at);
+}
+
+function coverageText(point) {
+  return point.covered < point.count ? ` · ${point.covered} of ${point.count} foods` : "";
 }
 
 export function metricPoints(entries, metric, start, end) {
   const rows = [];
   for (const entry of entries) {
-    const at = when(entry.date, entry.time);
+    const at = entryMoment(entry);
     if (at < start || at >= end || !Number.isFinite(at)) continue;
     const value = metricValue(entry, metric);
     if (Number.isFinite(value)) rows.push({ at, value, entry });
@@ -242,27 +270,27 @@ function description(key, period) {
 
 function metricCard(key, rows, view, bounds, ui, model) {
   const { btn, icon, esc } = ui;
-  const info = healthMetrics[key];
+  const info = model.metrics[key];
   const points = periodPoints(rows, key, view.period);
   const at = view.focus;
   const nearest = Number.isFinite(at) ? findNearest(points, at) : null;
   const caption = key === "glucose" ? "average" : sessionMetrics.includes(key) ? "total" : "";
-  const channel = key === "nutrients" ? healthMetrics[model.component] : info;
-  const picker = key === "nutrients" && model.nutrients.length ? `<label class="health-component"><span class="sr">Nutrient to chart</span><select id="health-nutrient">${model.nutrients.map(k => `<option value="${k}" ${k === model.component ? "selected" : ""}>${healthMetrics[k].label}</option>`).join("")}</select> per logged portion</label>` : "";
-  const controls = view.metric ? "" : `<details class="health-card-tools"><summary data-health-grip="${key}" aria-label="Drag ${info.title} or open chart options"><span aria-hidden="true">⠿</span></summary><div class="compact">${[["Move up","up"],["Move down","down"],["Remove chart","remove"]].map(([label,action]) => {
+  const channel = key === "nutrients" ? model.metrics[model.component] : info;
+  const picker = key === "nutrients" && model.nutrients.length ? `<label class="health-component"><span class="sr">Nutrient to chart</span><select id="health-nutrient">${model.nutrients.map(k => `<option value="${k}" ${k === model.component ? "selected" : ""}>${esc(model.metrics[k].label)}</option>`).join("")}</select> per logged portion</label>` : "";
+  const controls = view.metric ? "" : `<details class="health-card-tools"><summary data-health-grip="${key}" aria-label="Drag ${esc(info.title)} or open chart options"><span aria-hidden="true">⠿</span></summary><div class="compact">${[["Move up","up"],["Move down","down"],["Remove chart","remove"]].map(([label,action]) => {
     const disabled = action === "up" && model.enabled[0] === key || action === "down" && model.enabled.at(-1) === key;
     return btn(label, "health-layout", { key, action }, "link-btn").replace("<button ", disabled ? "<button disabled " : "<button ");
   }).join("")}</div></details>`;
-  return `<section class="health-card metric-${info.color}" ${view.metric ? "" : `data-health-card="${key}"`} aria-label="${info.title}"><div class="health-card-head">
-    <div><h2${view.metric ? ' id="health-detail-title" tabindex="-1"' : ""}>${view.metric ? info.title : btn(icon(info.icon) + info.title + icon("chevron"), "health-metric", { key }, "health-card-link")}</h2>
-    ${picker || `<p>${description(key, view.period)}</p>`}</div><div class="health-value"><strong>${summary(key, rows, view.period)}</strong><small>${channel.unit}${caption ? " · " + caption : ""}</small></div></div>
+  return `<section class="health-card metric-${info.color}" ${view.metric ? "" : `data-health-card="${key}"`} aria-label="${esc(info.title)}"><div class="health-card-head">
+    <div><h2${view.metric ? ' id="health-detail-title" tabindex="-1"' : ""}>${view.metric ? esc(info.title) : btn(icon(info.icon) + esc(info.title) + icon("chevron"), "health-metric", { key }, "health-card-link")}</h2>
+    ${picker || `<p>${description(key, view.period)}</p>`}${rows.some(p => p.covered < p.count) ? "<p>Includes partial food totals</p>" : ""}</div><div class="health-value"><strong>${summary(key, rows, view.period)}</strong><small>${esc(channel.unit)}${caption ? " · " + caption : ""}</small></div></div>
     ${plot(points, key, bounds, view.period, at)}
-    ${nearest ? `<div class="health-selected"><span>${esc(nearest.entry && key !== "glucose" ? nearest.entry.title + " · " : "")}${nearest.date ? shortDate(nearest.date) : describe(nearest.at)} · <strong>${number(nearest.value)} ${channel.unit}</strong></span>
+    ${nearest ? `<div class="health-selected"><span>${esc(nearest.entry && key !== "glucose" ? nearest.entry.title + " · " : "")}${nearest.date ? shortDate(nearest.date) : sourceTime(nearest)} · <strong>${number(nearest.value)} ${esc(channel.unit)}</strong>${coverageText(nearest)}</span>
       <div class="compact">${btn("View day’s entries", "journal-day", { date: iso(nearest.at) }, "link-btn")}
       ${nearest.entry ? btn("View source entry", "entry", { id: nearest.entry.id }, "link-btn") : btn("Day chart", "health-day", { date: nearest.date }, "link-btn")}</div></div>` : ""}${controls}</section>`;
 }
 
-function metricRows(metric, records, view, ui) {
+function metricRows(metric, records, view, ui, metrics) {
   const { btn, esc } = ui;
   if (!records.length) return '<p class="empty">There are no source entries in this period.</p>';
   if (metric === "glucose" && view.period !== "day") {
@@ -272,9 +300,10 @@ function metricRows(metric, records, view, ui) {
         "health-day", { date }, "health-record");
     }).join("");
   }
-  return records.slice().reverse().map(({ entry, at, value }) => {
-    const time = metric === "walking" ? `${describe(at)} – ${clockTime(timeOf(at + value * 60000))}` : describe(at);
-    return btn(`<span><strong>${esc(entry.title)}</strong><small>${time}${entry.source ? " · " + esc(entry.source) : ""}</small></span><strong>${number(value)} ${healthMetrics[metric].unit} ›</strong>`,
+  return records.slice().reverse().map(point => {
+    const {entry,at,value} = point;
+    const time = metric === "walking" ? `${describe(at)} – ${clockTime(timeOf(at + value * 60000))}` : sourceTime(point);
+    return btn(`<span><strong>${esc(entry.title)}</strong><small>${time}${entry.source ? " · " + esc(entry.source) : ""}</small></span><strong>${number(value)} ${esc(metrics[metric].unit)}${coverageText(point)} ›</strong>`,
       "entry", { id: entry.id }, "health-record");
   }).join("");
 }
@@ -296,20 +325,20 @@ export function journalPeriodControls(view, { btn, icon, esc }, action, customRa
     <label class="health-date-input">${icon("calendar")}<span class="sr">Go to date</span><input id="health-date" type="date" value="${esc(view.date)}"></label></div>`;
 }
 
-export function chartPicker(enabled) {
-  const available = chartKeys.filter(key => !enabled.includes(key));
-  return `<select id="health-add" aria-label="Add chart" ${available.length ? "" : "disabled"}><option value="">${available.length ? "+ Add chart" : "All charts added"}</option>${available.map(key => `<option value="${key}">${healthMetrics[key].title}</option>`).join("")}</select>`;
+export function chartPicker({enabled, keys, metrics}, esc) {
+  const available = keys.filter(key => !enabled.includes(key));
+  return `<select id="health-add" aria-label="Add chart" ${available.length ? "" : "disabled"}><option value="">${available.length ? "+ Add chart" : "All charts added"}</option>${available.map(key => `<option value="${key}">${esc(metrics[key].title)}</option>`).join("")}</select>`;
 }
 
-export function entriesBrowse(view, model, { btn, icon }) {
+export function entriesBrowse(view, model, { btn, icon, esc }) {
   const browserRow = (key) => {
-    const m = healthMetrics[key];
-    const channel = key === "nutrients" ? healthMetrics[model.component] : m;
-    return btn(`<span class="health-symbol">${icon(m.icon)}</span><span><strong>${m.label}</strong><small>${key === "nutrients" ? channel.label + " per portion" : description(key, view.period)}</small></span><span>${summary(key, model.records(key), view.period)} <small>${channel.unit}</small></span>${icon("chevron")}`,
+    const m = model.metrics[key];
+    const channel = key === "nutrients" ? model.metrics[model.component] : m;
+    return btn(`<span class="health-symbol">${icon(m.icon)}</span><span><strong>${esc(m.label)}</strong><small>${key === "nutrients" ? esc(channel.label) + " per portion" : description(key, view.period)}</small></span><span>${summary(key, model.records(key), view.period)} <small>${esc(channel.unit)}</small></span>${icon("chevron")}`,
       "health-metric", { key }, `health-library-row metric-${m.color}`);
   };
   return `<section class="health-library" aria-label="Entry categories">${[...defaultMetrics, "walking", "glucose"].map(browserRow).join("")}</section>
-      <details class="health-nutrients"><summary>Individual nutrients</summary><div class="health-library">${nutrientIds.map(id => browserRow(String(id))).join("")}</div></details>`;
+      <details class="health-nutrients"><summary>Individual nutrients</summary><div class="health-library">${model.keys.filter(key => /^\d+$/.test(key)).map(browserRow).join("")}</div></details>`;
 }
 
 export function timelineView(view, model, ui, { fromEntries = false, mealEntries } = {}) {
@@ -325,10 +354,14 @@ export function timelineView(view, model, ui, { fromEntries = false, mealEntries
     return enabled.length ? `<div class="health-cards">${enabled.map(key => metricCard(key, readMetric(key), view, bounds, ui, model)).join("")}</div>${inspect()}` :
       '<p class="empty">Choose Add chart to start tracking trends.</p>';
   }
+  if (!Object.hasOwn(model.metrics, view.metric)) {
+    return btn(icon("back") + " Trends", "health-back", {}, "back") +
+      '<p class="empty">There are no source entries for this nutrient.</p>';
+  }
   const rows = readMetric(view.metric);
   const pinned = enabled.includes(view.metric);
   const sources = `<section class="health-sources"><h2>${({walking:"Walk sessions",exercise:"Exercise sessions",sleep:"Sleep records",glucose:"Sensor readings"})[view.metric] || "Meals in this period"}</h2>
-    ${mealEntries ?? metricRows(view.metric === "nutrients" ? model.component : view.metric, rows, view, ui)}</section>`;
+    ${mealEntries ?? metricRows(view.metric === "nutrients" ? model.component : view.metric, rows, view, ui, model.metrics)}</section>`;
   return `${btn(icon("back") + (fromEntries ? " Categories" : " Trends"), "health-back", { key: view.metric }, "back")}
     ${metricCard(view.metric, rows, view, bounds, ui, model)}
     ${fromEntries ? sources : ""}
