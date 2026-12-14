@@ -97,3 +97,13 @@ test("a diner's rough change is kept separately from photo and scale weights",as
   assert.equal(finished.mealDraft.foods[0].eatenGrams,60);
   assert.equal(finished.mealDraft.quantityCheck.kind,"eaten");
 });
+
+test("an occasion comes from the diner and survives subsequent portion edits", async () => {
+  const state = {entries:[],drafts:[]};
+  const read = (q, occasion, previous) => readFoodLog(state, {q,localTime:"2026-12-08T12:00"}, previous, null, null,
+    async () => ({foods:[item], type:"Meal", title:"Rice", date:"", question:"", mealPeriod:occasion}));
+  assert.equal((await read("I ate rice at noon.", "Lunch")).mealDraft.mealPeriod, "");
+  const named = await read("Rice for my afternoon snack.", "Afternoon snack");
+  assert.equal(named.mealDraft.mealPeriod, "Afternoon snack");
+  assert.equal((await read("I ate half.", "Lunch", named)).mealDraft.mealPeriod, "Afternoon snack");
+});

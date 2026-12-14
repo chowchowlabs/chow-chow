@@ -14,6 +14,7 @@ export function logCard(log, index, esc, btn, updating=false) {
   return `<section class="intake-card" aria-label="Current food log" aria-live="polite">
     <div class="intake-heading"><span>${log.type==="Drink" ? "Drink" : "Meal"} draft</span>${updating ? "" : btn("Edit","edit-food-log",{i:index},"link-btn")}</div>
     <h3>${esc(log.title)}</h3>
+    ${log.mealPeriod ? `<small>${esc(log.mealPeriod)}</small>` : ""}
     ${log.repeatName ? `<small>From your journal · ${esc(log.repeatName)}${log.repeatDate ? " · "+esc(log.repeatDate) : ""}</small>` : ""}
     ${log.dishReference ? `<p>Recipe match · ${esc(log.dishReference.name)}</p>` : ""}
     <ul>${log.foods.map(f=>`<li><div><strong>${esc(f.name)}</strong><small>${f.reference ? "Food DB · "+esc(f.reference.name) : f.known ? "No reference selected" : "Identity unconfirmed"}</small>${portionWeights(f,esc)}</div><span>${esc(f.amount || (f.eatenGrams!=null ? "" : f.photoWeight ? "Amount eaten unknown" : "Amount unknown"))}</span></li>`).join("")}</ul>
@@ -38,6 +39,7 @@ export function logEditor(log,esc) {
     <details class="history-card"><summary>Name, date and log type</summary><div class="stack edit-line">
     <label class="field">Name<input required name="title" maxlength="100" value="${esc(log.title)}"></label>
     <label class="field">Log as<select name="type"><option ${log.type==="Meal"?"selected":""}>Meal</option><option ${log.type==="Drink"?"selected":""}>Drink</option></select></label>
+    <label class="field">Meal occasion (optional)<input name="mealPeriod" maxlength="40" value="${esc(log.mealPeriod || "")}" placeholder="e.g. Lunch"></label>
     ${log.dishReference ? '<label><input type="checkbox" name="useDish" checked> Use this recipe match</label>' : ""}
     <div class="fields"><label class="field">Date<input type="date" required name="date" value="${esc(log.date)}"></label><label class="field">Time<input type="time" name="time" value="${esc(log.time)}"></label></div></div></details>
     <button class="solid" type="submit">Update draft</button></form>`;
