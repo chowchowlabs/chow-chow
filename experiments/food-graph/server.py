@@ -7,11 +7,12 @@ import json
 import mimetypes
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qsl, urlsplit
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
 FILES = {"/" + name: ROOT / name for name in [
-    "viewer.mjs", "viewer.css", "growth.mjs", "app.mjs", "graph.mjs", "lab.css", "reference.json"
+    "explore.css", "explore.mjs", "viewer.mjs", "viewer.css", "growth.mjs", "app.mjs", "graph.mjs", "lab.css", "reference.json"
 ]}
 FILES["/"] = ROOT / "index.html"
 for folder, names in [
@@ -61,12 +62,18 @@ def interpret(data, model):
 
 
 class Handler(BaseHTTPRequestHandler):
+    def log_request(self, code="-", size="-"):
+        # Food searches can be sensitive. Keep the query string out of logs.
+        self.log_message("%s %s %s", self.command, self.path.split("?")[0], code)
+
     def reply(self, status, content, mime="application/json"):
         self.send_response(status)
         self.send_header("Content-Type", mime)
         self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Security-Policy",
                          "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'")
+        if self.server.explorer:
+            self.send_header("X-Graph-Explorer", "available")
         self.send_header("Content-Length", str(len(content)))
         self.end_headers()
         self.wfile.write(content)
@@ -80,6 +87,16 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(503, b'{"error":"Local database unavailable"}')
 
     def do_GET(self):
+        if self.server.explorer:
+            if self.path == "/explore":
+                return self.reply(200, (ROOT / "explore.html").read_bytes(), "text/html; charset=utf-8")
+            if self.path.startswith("/api/"):
+                parsed = urlsplit(self.path)
+                try:
+                    result = self.server.explorer.query(parsed.path, dict(parse_qsl(parsed.query, max_num_fields=6)))
+                except (KeyError, ValueError):
+                    return self.reply(400, b'{"error":"Unknown food or invalid query"}')
+                return self.reply(200, json.dumps(result,allow_nan=False).encode())
         if self.path == "/reference.json" and self.server.archive:
             return self.archive()
         if self.path == "/model":
@@ -115,9 +132,14 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=18793)
     parser.add_argument("--model", default="qwen3:4b")
     parser.add_argument("--postgres", action="store_true", help="Use an isolated local PostgreSQL 17 container")
+    parser.add_argument("--corpus", type=Path, help="Read-only Ladybug graph directory")
     args = parser.parse_args()
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     server.model = args.model
+    server.explorer = None
+    if args.corpus:
+        from corpus.api import Explorer
+        server.explorer = Explorer(args.corpus)
     from postgres_lab import local_archive
 
     def stop(*_):

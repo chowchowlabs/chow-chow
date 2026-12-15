@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Food connections · Chow Chow</title>
+    <link rel="icon" href="/chow-chow-mark.svg" />
+    <link rel="stylesheet" href="/theme-tokens.css" />
+    <link rel="stylesheet" href="/components.css" />
+    <link rel="stylesheet" href="/lab.css" />
+    <link rel="stylesheet" href="/explore.css" />
+  </head>
+  <body>
+    <main id="main">
+      <header>
+        <div class="brand">
+          <img src="/chow-chow-mark.svg" alt="" width="40" height="40" />Chow Chow <span>Food graph</span>
+        </div>
+        <a href="/#graph">Small graph demo</a>
+      </header>
+      <div class="heading between">
+        <div>
+          <h1>Explore food connections</h1>
+          <p id="total" class="meta"></p>
+        </div>
+        <div id="modes" class="view-switch" role="group" aria-label="Connection type">
+          <button data-mode="raw">Raw</button><button data-mode="inferred">Inferred</button
+          ><button data-mode="both" aria-pressed="true">Both</button>
+        </div>
+      </div>
+      <div id="find">
+        <form id="search" role="search">
+          <input
+            type="search"
+            id="query"
+            placeholder="Search for a food or recipe"
+            aria-label="Food or recipe"
+            autocomplete="off"
+            maxlength="180"
+            required
+          />
+          <select id="scope" aria-label="Search within">
+            <option value="all">All sources</option>
+            <option value="label">Ingredient text</option>
+            <option value="web">Recipes</option>
+            <option value="usda">USDA</option>
+          </select>
+          <button class="solid">Search</button>
+        </form>
+        <div id="results" hidden></div>
+      </div>
+      <div class="pills" id="examples"><span class="meta">Try</span></div>
+      <p role="status" id="feedback"></p>
+      <section id="canvas" hidden>
+        <div id="map-area">
+          <svg id="lines" aria-hidden="true"></svg>
+          <section id="raw"></section>
+          <div id="center"></div>
+          <section id="inferred"></section>
+        </div>
+        <div id="evidence" aria-live="polite"></div>
+      </section>
+      <details id="method">
+        <summary>How the graph works</summary>
+        <p>
+          Raw links preserve ingredient lines and USDA citations. Inferred links are suggestions. Select a
+          connection to inspect it, then open the other food to explore its neighbors. Records with the same
+          title can come from different sources.
+        </p>
+        <p id="coverage"></p>
+        <p>
+          Paired wording requires both “A (B)” and “B (A)” and similar recipe context. Even then, an
+          apparent alias may be a preparation note. A text match never assigns a nutrient profile. Missing
+          quantities stay unknown.
+        </p>
+      </details>
+      <footer><span>LadybugDB · Read-only local snapshot</span><span id="version"></span></footer>
+    </main>
+    <script src="/explore.mjs" type="module"></script>
+  </body>
+</html>

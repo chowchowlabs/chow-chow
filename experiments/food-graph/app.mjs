@@ -4,7 +4,9 @@ import { embed } from "./embeddings.mjs";
 import { buildGraph, calculate, interpret, normalize, literalPlan } from "./graph.mjs";
 
 const $ = (id) => document.getElementById(id);
-const data = await (await fetch("/reference.json")).json();
+const release = await fetch("/reference.json");
+$("all-foods").hidden = !release.headers.has("X-Graph-Explorer");
+const data = await release.json();
 const model = await (await fetch("/model")).json();
 $("model").textContent = "Local language model · " + model + " · USDA SR Legacy";
 const escape = (x) =>

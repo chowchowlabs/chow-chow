@@ -6,10 +6,21 @@ import { createInterface } from "node:readline";
 const requireStudio = createRequire(new URL("../../studio/patient-studio/package.json", import.meta.url));
 const { chromium } = requireStudio("playwright-core");
 const postgres = process.argv.includes("--postgres");
-const server = spawn("python3", ["server.py", "--port", "0", ...(postgres ? ["--postgres"] : [])], {
-  cwd: new URL(".", import.meta.url),
-  stdio: ["ignore", "pipe", "inherit"],
-});
+const corpus = process.env.FOOD_GRAPH_DIR;
+const server = spawn(
+  "python3",
+  [
+    "server.py",
+    "--port",
+    "0",
+    ...(postgres ? ["--postgres"] : []),
+    ...(corpus ? ["--corpus", corpus] : []),
+  ],
+  {
+    cwd: new URL(".", import.meta.url),
+    stdio: ["ignore", "pipe", "inherit"],
+  },
+);
 let browser;
 try {
   const lines = createInterface({ input: server.stdout });
@@ -138,6 +149,49 @@ try {
     await page.selectOption("#profile", "Demo B");
     await ask("Which dishes use blueberries?");
     assert.doesNotMatch(await page.innerText("#answer"), /Blue bowl/i);
+  }
+  if (corpus) {
+    await page.goto(url + "explore");
+    await page.waitForSelector("#evidence a");
+    assert.equal(await page.innerText("#center h2"), "catsup");
+    assert.match(await page.innerText("#evidence"), /ketchup.*|Ketchup/);
+    assert.match(await page.innerText("#evidence"), /Cosine similarity/);
+    await page.click('[data-mode="raw"]');
+    assert.equal(await page.isVisible("#inferred"), false);
+    assert.match(await page.innerText("#evidence"), /Line [0-9]+/);
+    await page.click('[aria-label="Next raw connections"]');
+    await page.waitForFunction(() => document.querySelector("#raw .branch small")?.textContent === "2");
+    await page.click('[data-mode="inferred"]');
+    assert.equal(await page.isVisible("#raw"), false);
+    await page.click("#evidence [data-go]");
+    await page.waitForFunction(() => document.querySelector("#center h2")?.textContent === "ketchup");
+    await page.click('[data-mode="both"]');
+    await page.selectOption("#scope", "usda");
+    await page.fill("#query", "lentil curry with rice");
+    await page.click("#search button");
+    await page.locator("#results .result").filter({ hasText: "Lentil curry with rice" }).first().click();
+    await page.waitForFunction(
+      () => document.querySelector("#center h2")?.textContent === "Lentil curry with rice",
+    );
+    assert.match(await page.innerText("#raw"), /Lentil curry/);
+    assert.match(await page.innerText("#evidence"), /60 g/);
+    await page.locator("#raw .edge").first().click();
+    await page.click("#evidence [data-go]");
+    await page.waitForFunction(() => document.querySelector("#center h2")?.textContent === "Lentil curry");
+    for (const [w, size] of [
+      [390, 100],
+      [320, 135],
+      [1250, 100],
+    ]) {
+      await page.setViewportSize({ width: w, height: 980 });
+      await page.evaluate((n) => (document.documentElement.style.fontSize = n + "%"), size);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), w);
+    }
+    await page.fill("#query", "<zzzwillnotmatch>");
+    await page.waitForFunction(() =>
+      document.querySelector("#results")?.textContent.includes("No matching foods"),
+    );
+    console.log("Archive search, source evidence, filters, pagination and graph traversal passed.");
   }
   assert.deepEqual(errors, []);
   console.log("Graph growth, persistence, profile switching and responsive layouts passed.");

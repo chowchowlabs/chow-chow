@@ -2,6 +2,10 @@
 
 Explore how one more recipe changes an answer. This experiment runs from a checkout of Chow Chow. It has no production routes, account integration, production database connection or deployment step. Use fictional examples only. The two demo profiles are keys in the same browser's local storage. Anyone using that browser can switch between them.
 
+## Full archive viewer
+
+See the [full graph build and evaluation guide](corpus/README.md) for the optional LadybugDB snapshot. It adds search across food labels, recipes and USDA records, separate **Raw**, **Inferred** and **Both** views, and evidence for every proposed link. The instructions below run the smaller teaching demo without the full snapshot.
+
 ## Run locally
 
 From the repository root, run the following command and open [the local experiment](http://127.0.0.1:18793/).
