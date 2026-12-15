@@ -16,7 +16,7 @@ Use **I used one cup of flour**. Choose all-purpose flour. With energy selected,
 
 Try **I ate 1 cup rolled oats and 1 cup all purpose flour** and select rolled oats #402346396. With Energy selected, the oats weight comes next. With Sodium selected, the flour reference takes priority because the options include self-rising flour. Open **Why this question?** to compare the alternatives. Each answer triggers a new comparison.
 
-The planner considers the next answerable question for every food plus the shared batch fraction. It checks serving conflicts and unresolved identities first. Missing comparison data requires clarification and never counts as zero. For comparable questions, priority equals the variance in expected meal totals across possible replies, multiplied by a useful-answer weight and divided by effort. Source order breaks ties. Only the selected metric enters this calculation.
+The planner considers the next answerable question for every food plus the shared batch fraction. Serving conflicts come first. With a partially understood batch, a portion question can precede an unclear ingredient when the supported subtotal alone spans more than the goal limit. This lower bound applies only to nonnegative nutrients. A missing reference for a clearly identified food also favors asking about the portion, since its contribution cannot be bounded. Keep that reference gap visible. For comparable questions, priority equals the variance in expected meal totals across possible replies, multiplied by a useful-answer weight and divided by effort. Source order breaks ties. Only the selected metric enters this calculation.
 
 The scenarios use equal weights for plausible reference profiles, the learned lower, median and upper weights, available reference and personal portions, or quarter, half and full batch fractions. These are planning assumptions. A batch fraction affects every item together. Other food amounts are treated as independent. The weights and effort in [priority.py](priority.py) are uncalibrated. The priority is a relative score in squared nutrient units. It cannot quantify the actual error in a meal.
 
@@ -64,6 +64,7 @@ python corpus/layers/model_check.py
 # Optional, when Companion and its server-side credential are available
 PYTHONPATH="$PWD/../.." python corpus/layers/model_check.py --haiku
 python corpus/layers/meal_holdout.py "$KNOWLEDGE"
+python corpus/layers/question_holdout.py "$KNOWLEDGE"
 # Start a disposable server in a separate terminal for the Chrome flow.
 python corpus/layers/meal_lab.py "$KNOWLEDGE" "$(mktemp -d)" --port 18799
 node corpus/layers/meal_browser.mjs
@@ -78,3 +79,28 @@ The Codex journal can import [journal_graph.py](journal_graph.py) directly from 
 `JournalGraph(root).run(name, args, memory)` accepts six bounded operations. Search returns candidate graph IDs. Expansion follows at most three levels and 32 links. Similarity compares measured nutrient neighbors, observed recipe variants or alias evidence. Quantity estimates use the central range of host medians. Nutrition scales a chosen source profile by grams or measured recipe servings and withholds any incomplete nutrient total. Clarification uses the same one-step planner as the meal lab. Graph IDs and journal FDC IDs have separate namespaces.
 
 The caller supplies an optional per-request map of normalized food name and household unit to personal grams per unit. No owner identifier enters the shared graph. The journal gateway owns the seventh tool for explicit measurement consent and forgetting. Neither graph search nor the research score authorizes a journal write.
+
+
+### Choosing one follow-up
+
+Pass the full list to `rank_clarifications`. Use `share=1` for the whole recipe or a direct serving. Omit the fraction for an unknown share of a batch. Only mark clear foods as `identified`. This lets the planner use a single matching profile and exact reference portion for planning. Use `unclear=True` for uncertain speech. Ask for the original ingredient without suggesting a guess or using the noisy text for nutrition.
+
+For example, try these calls with an open JournalGraph instance named `graph`.
+
+```python
+items = [
+    dict(food="boiled lentils without salt", identified=True, quantity=300, unit="g"),
+    dict(food="healthy", unclear=True, quantity=1, unit="tsp"),
+]
+for args in (dict(items=items), dict(items=items, share=0.25)):
+    plan = graph.run("rank_clarifications", args)
+    print(plan["next_question"], plan["questions"][0]["reason"])
+```
+
+The first question concerns the portion. Once the quarter is known, check the possible transcription. Set `deferred` on a detail the customer cannot supply, or `share_deferred` if they cannot estimate their share. A null question ends this round. Unavailable references, deferred information and suggested estimates stay separate from logged nutrition. Only enable `allow_estimates` with explicit permission to approximate. It applies the combined quick-review limits above.
+
+### One-question replay
+
+[question_holdout.py](question_holdout.py) builds synthetic two-food comparisons from different FDC proxies on each held-out website. It fits medians and ranges using only training sites. Each food uses one reported household unit. A simulated perfect answer fixes the selected weight. The remaining absolute calorie error comes from the other food's median weight versus the site's reported weight, using the same reference energy in both calculations. Each site has equal weight. A random question averages the two possible choices.
+
+On the development snapshot, the planner left 11.09 kcal of mean error versus 24.12 kcal for random selection across 1,264 pairs from 95 sites. It improved 74 site averages, tied 7 and worsened 14. These pairs share observations. This exercises the existing weight ranking, independent of the new batch and transcription rules. It cannot measure real customers' recall, response rates, ingredient recognition, or overall meal accuracy.
