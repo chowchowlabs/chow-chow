@@ -5,7 +5,8 @@ import { createRequire } from "node:module";
 import { createInterface } from "node:readline";
 const requireStudio = createRequire(new URL("../../studio/patient-studio/package.json", import.meta.url));
 const { chromium } = requireStudio("playwright-core");
-const server = spawn("python3", ["server.py", "--port", "0"], {
+const postgres = process.argv.includes("--postgres");
+const server = spawn("python3", ["server.py", "--port", "0", ...(postgres ? ["--postgres"] : [])], {
   cwd: new URL(".", import.meta.url),
   stdio: ["ignore", "pipe", "inherit"],
 });
@@ -33,6 +34,54 @@ try {
     await page.evaluate((x) => (document.documentElement.style.fontSize = x + "%"), size);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
   }
+  await page.click("#switch-view");
+  await page.waitForSelector("#network g");
+  assert.equal(await page.locator("#journal").isVisible(), false);
+  assert.equal(await page.locator("#network g").count(), 49);
+  assert.equal(await page.locator("#network line").count(), 79);
+  if (postgres) {
+    assert.match(await page.innerText("#storage"), /PostgreSQL 17.*79 archive links/);
+    const bad = await page.evaluate(() =>
+      fetch("/archive", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ add: "not-an-archive-id" }),
+      }).then((r) => r.status),
+    );
+    assert.equal(bad, 400);
+  }
+  for (const [width, size] of [
+    [365, 135],
+    [320, 140],
+    [1250, 100],
+  ]) {
+    await page.setViewportSize({ width, height: 970 });
+    await page.evaluate((x) => (document.documentElement.style.fontSize = x + "%"), size);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+  }
+  await page.click("#play");
+  await page.waitForFunction(() => document.querySelector("#step").value === "1");
+  await page.click("#play");
+  assert.equal(await page.locator("#network line").count(), 11);
+  await page.locator("#step").press("End");
+  await page.locator('[data-id="food:egg"]').press("Enter");
+  assert.match(await page.innerText("#node-info"), /Used in · 5/);
+  await page.click("#isolate");
+  assert.equal(await page.locator("#network line").count(), 5);
+  await page.click("#insert");
+  await page.waitForFunction(() => document.querySelectorAll("#network line").length === 86);
+  assert.match(await page.innerText("#delta"), /6 reused ingredients.*margarine/);
+  if (postgres) assert.match(await page.innerText("#storage"), /86 archive links/);
+  await page.reload();
+  await page.waitForSelector("#network g");
+  assert.equal(await page.locator("#network line").count(), 86);
+  await page.fill("#find-node", "margarine");
+  await page.click('[data-node="food:margarine"]');
+  assert.match(await page.innerText("#node-info"), /Pancakes/);
+  await page.click("#rewind");
+  await page.waitForFunction(() => document.querySelectorAll("#network line").length === 79);
+  await page.click("#switch-view");
+  await page.waitForSelector("#question");
   async function ask(question) {
     await page.fill("#question", question);
     await page.click("#ask button");
@@ -41,16 +90,21 @@ try {
   await ask("What recipes use eggs and milk?");
   assert.equal(await page.locator("#answer .result").count(), 2);
   await page.click("[data-add]");
-  assert.equal(await page.locator("#answer .result").count(), 3);
+  await page.waitForFunction(() => document.querySelectorAll("#answer .result").length === 3);
   assert.match(await page.innerText("#answer"), /Pancakes/);
   for (let i = 0; i < 2; i++) {
     await page.click("#next");
     await page.click("[data-add]");
+    await page.waitForFunction(
+      (n) => document.querySelector("#stats").textContent.startsWith(n + " recipes"),
+      12 + i,
+    );
   }
   await page.reload();
   await page.waitForSelector(".dish");
   assert.match(await page.innerText("#stats"), /13 recipes/);
   await page.click("[data-reset]");
+  await page.waitForFunction(() => document.querySelector("#stats").textContent.startsWith("10 recipes"));
   await ask("My banana bread uses half the sugar");
   await page.click("#save");
   await page.reload();
@@ -60,6 +114,19 @@ try {
   assert.doesNotMatch(await page.innerText("#library"), /My version/);
   await page.selectOption("#profile", "Demo A");
   assert.match(await page.innerText("#library"), /My version/);
+  await page.click("#switch-view");
+  await page.waitForSelector("#network .private-node");
+  await page.click("#insert");
+  await page.waitForFunction(() => document.querySelector("#delta").textContent.includes("Pancakes"));
+  assert.equal(await page.locator("#network .private-node").count(), 1);
+  await page.uncheck("#mine");
+  assert.equal(await page.locator("#network .private-node").count(), 0);
+  await page.check("#mine");
+  await page.selectOption("#profile", "Demo B");
+  assert.equal(await page.locator("#network .private-node").count(), 0);
+  await page.selectOption("#profile", "Demo A");
+  await page.click("#switch-view");
+  await page.waitForSelector("#question");
   if (process.argv.includes("--model")) {
     await ask(
       "Make a new recipe named Blue bowl with 40g oats, 60g blueberries and 100g yogurt. Makes 2 servings.",

@@ -1,5 +1,8 @@
 """Loopback-only experiment. No Companion imports, accounts, or journal access."""
 import argparse
+from contextlib import nullcontext
+import signal
+import subprocess
 import json
 import mimetypes
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -8,7 +11,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
 FILES = {"/" + name: ROOT / name for name in [
-    "growth.mjs", "app.mjs", "graph.mjs", "lab.css", "reference.json"
+    "viewer.mjs", "viewer.css", "growth.mjs", "app.mjs", "graph.mjs", "lab.css", "reference.json"
 ]}
 FILES["/"] = ROOT / "index.html"
 for folder, names in [
@@ -68,7 +71,17 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(content)
 
+    def archive(self, action=None):
+        try:
+            self.reply(200, self.server.archive.snapshot(action))
+        except ValueError:
+            self.reply(400, b'{"error":"Invalid archive action"}')
+        except subprocess.SubprocessError:
+            self.reply(503, b'{"error":"Local database unavailable"}')
+
     def do_GET(self):
+        if self.path == "/reference.json" and self.server.archive:
+            return self.archive()
         if self.path == "/model":
             return self.reply(200, json.dumps(self.server.model).encode())
         path = FILES.get(self.path)
@@ -79,7 +92,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         port = self.server.server_port
         origins = {f"http://{host}:{port}" for host in ("127.0.0.1", "localhost")}
-        if (self.path != "/parse" or self.headers.get("Origin") not in origins
+        if (self.path not in ("/parse", "/archive") or self.headers.get("Origin") not in origins
                 or self.headers.get_content_type() != "application/json"):
             return self.reply(403, b"{}")
         try:
@@ -87,6 +100,10 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < size <= 24000:
                 return self.reply(413, b"{}")
             data = json.loads(self.rfile.read(size))
+            if self.path == "/archive":
+                if not self.server.archive or not isinstance(data, dict):
+                    return self.reply(400, b"{}")
+                return self.archive(data)
             result = interpret(data, self.server.model)
             self.reply(200, json.dumps(result).encode())
         except (ValueError, TypeError, OSError, KeyError):
@@ -97,8 +114,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=18793)
     parser.add_argument("--model", default="qwen3:4b")
+    parser.add_argument("--postgres", action="store_true", help="Use an isolated local PostgreSQL 17 container")
     args = parser.parse_args()
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     server.model = args.model
-    print(f"Chow Chow graph lab at http://127.0.0.1:{server.server_port}/", flush=True)
-    server.serve_forever()
+    from postgres_lab import local_archive
+
+    def stop(*_):
+        raise SystemExit
+
+    signal.signal(signal.SIGTERM, stop)
+    with server, local_archive() if args.postgres else nullcontext() as archive:
+        server.archive = archive
+        print(f"Chow Chow graph lab at http://127.0.0.1:{server.server_port}/", flush=True)
+        server.serve_forever()

@@ -1,3 +1,4 @@
+import { createViewer } from "./viewer.mjs";
 import { growth } from "./growth.mjs";
 import { embed } from "./embeddings.mjs";
 import { buildGraph, calculate, interpret, normalize, literalPlan } from "./graph.mjs";
@@ -16,7 +17,7 @@ const fmt = (x) => (x == null ? "Unknown" : x.toLocaleString("en-US", { maximumF
 const unit = (x, u) => (x == null ? "Unknown" : fmt(x) + " " + escape(u));
 const stored = (k) => JSON.parse(localStorage.getItem("graph-lab-v1:" + k) ?? "[]");
 const store = (k, v) => localStorage.setItem("graph-lab-v1:" + k, JSON.stringify(v));
-let added = stored("snapshots"),
+let added = data.added ?? stored("snapshots"),
   personal = [],
   graph,
   scope = "both",
@@ -25,8 +26,27 @@ let added = stored("snapshots"),
   focus,
   request = 0,
   observation = null;
-const rebuild = () => {
+const viewer = createViewer(data, escape, changeArchive, (recipe) => {
+  clearAnswer();
+  open(recipe);
+  location.hash = "recipe";
+});
+function route() {
+  const showing = location.hash === "#graph";
+  $("journal").hidden = showing;
+  $("viewer").hidden = !showing;
+  $("expand").hidden = showing;
+  $("switch-view").href = showing ? "#recipes" : "#graph";
+  $("switch-view").textContent = showing ? "Back to recipes" : "Graph viewer";
+  if (showing) viewer.show(added, personal);
+  else viewer.stop();
+  if (location.hash === "#recipe") $("detail").scrollIntoView();
+  else window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+const rebuild = (highlight) => {
   graph = buildGraph(data, added, personal);
+  if (!$("viewer").hidden) viewer.show(added, personal, highlight);
 };
 function button(text, action, id, cls = "link") {
   return (
@@ -356,7 +376,9 @@ function detail() {
     source = r.source && graph.byId.get(r.source);
   const { rows, totals } = calculate(data, r, servings);
   const before = source ? calculate(data, source, servings).totals : null;
-  const keys = Object.keys(data.units);
+  const keys = [
+    ...new Set(["Energy", "Protein", "Carbohydrate", "Fat", ...Object.keys(data.units)]),
+  ].filter((k) => k in data.units);
   const totalText = (k) => unit(totals[k].value, data.units[k]);
   const coverage = totals.Energy;
   const draft = r.id === "draft";
@@ -543,6 +565,60 @@ $("expand").onclick = () => {
   $("expand").setAttribute("aria-expanded", String(!$("extension").hidden));
   extension();
 };
+let updating = false;
+async function changeArchive(id) {
+  if (updating) return;
+  updating = true;
+  const owner = $("profile").value;
+  try {
+    const replay =
+      observation?.plan && ["rank", "search"].includes(observation.plan.intent) ? observation : null;
+    clearAnswer();
+    if (data.backend) {
+      const response = await fetch("/archive", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(id ? { add: id } : { reset: true }),
+      });
+      if (!response.ok) throw Error("Archive update failed.");
+      const snapshot = await response.json();
+      Object.assign(data, snapshot);
+      added = snapshot.added;
+    } else {
+      added = id ? [...new Set([...added, id])] : [];
+      store("snapshots", added);
+    }
+    rebuild(id);
+    scope = "both";
+    lastAddition = graph.byId.get(id) ?? null;
+    if (!id) watch = null;
+    extension();
+    open(lastAddition ?? data.recipes[0]);
+    if (replay && owner === $("profile").value) {
+      try {
+        const answer = interpret(data, graph, current, replay.question, replay.plan);
+        observation = replay;
+        results(answer.title, answer.rows);
+        detail();
+      } catch {
+        $("answer").hidden = true;
+      }
+    }
+    $("status").textContent =
+      "Reference view updated. " +
+      graph.recipes.length +
+      " recipes connect to " +
+      graph.edges.size +
+      " distinct ingredients.";
+  } catch (error) {
+    const message = "Could not update the local archive. Reload to check its state.";
+    $("status").textContent = message;
+    $("delta").textContent = message;
+    console.error(error);
+  } finally {
+    updating = false;
+  }
+}
 document.addEventListener("click", (event) => {
   const b = event.target.closest("button");
   if (!b) return;
@@ -576,35 +652,7 @@ document.addEventListener("click", (event) => {
     clearAnswer();
     results("Shared ingredients with " + current.title, graph.related(current));
   }
-  if (a.add || a.reset) {
-    const replay =
-      observation?.plan && ["rank", "search"].includes(observation.plan.intent) ? observation : null;
-    clearAnswer();
-    added = a.add ? [...added, a.add] : [];
-    store("snapshots", added);
-    rebuild();
-    scope = "both";
-    lastAddition = graph.byId.get(a.add) ?? null;
-    if (!a.add) watch = null;
-    extension();
-    open(lastAddition ?? data.recipes[0]);
-    if (replay) {
-      try {
-        const answer = interpret(data, graph, current, replay.question, replay.plan);
-        observation = replay;
-        results(answer.title, answer.rows);
-        detail();
-      } catch {
-        $("answer").hidden = true;
-      }
-    }
-    $("status").textContent =
-      "Reference view updated. " +
-      graph.recipes.length +
-      " recipes connect to " +
-      graph.edges.size +
-      " distinct ingredients.";
-  }
+  if (a.add || a.reset) changeArchive(a.add);
   if (a.delete) {
     personal = personal.filter((x) => x.id !== a.delete);
     store($("profile").value, personal);
@@ -658,3 +706,4 @@ $("ask").onsubmit = async (e) => {
   }
 };
 selectProfile();
+route();

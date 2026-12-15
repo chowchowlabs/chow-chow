@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="/theme-tokens.css" />
     <link rel="stylesheet" href="/components.css" />
     <link rel="stylesheet" href="/lab.css" />
+    <link rel="stylesheet" href="/viewer.css" />
   </head>
   <body>
     <main id="main">
@@ -23,48 +24,103 @@
               <option>Demo B</option>
             </select></label
           ><button id="expand" aria-controls="extension" aria-expanded="true">Graph growth</button>
+          <a id="switch-view" href="#graph">Graph viewer</a>
         </div>
       </header>
-      <section id="extension" aria-live="polite"></section>
-      <section class="intro">
-        <h1>Ask about the food</h1>
-        <form id="ask">
-          <input
-            id="question"
-            required
-            maxlength="1000"
-            autocomplete="off"
-            aria-label="Describe food or ask about the graph"
-            placeholder="Describe a meal or ask what changed"
-          /><button class="solid" type="submit">Ask</button>
-        </form>
-        <div id="examples" class="pills"></div>
-        <div id="status" role="status"></div>
-      </section>
+      <div id="journal">
+        <section id="extension" aria-live="polite"></section>
+        <section class="intro">
+          <h1>Ask about the food</h1>
+          <form id="ask">
+            <input
+              id="question"
+              required
+              maxlength="1000"
+              autocomplete="off"
+              aria-label="Describe food or ask about the graph"
+              placeholder="Describe a meal or ask what changed"
+            /><button class="solid" type="submit">Ask</button>
+          </form>
+          <div id="examples" class="pills"></div>
+          <div id="status" role="status"></div>
+        </section>
 
-      <div class="workspace">
-        <aside>
-          <div class="between">
-            <h2>Library</h2>
-            <span id="stats"></span>
-          </div>
-          <div class="view-switch" id="layer">
-            <button data-scope="both">All</button><button data-scope="reference">Archive</button
-            ><button data-scope="private">Mine</button>
-          </div>
-          <input
-            id="filter"
-            type="search"
-            placeholder="Find a recipe or ingredient"
-            aria-label="Filter library"
-          />
-          <div id="library"></div>
-        </aside>
-        <article>
-          <section id="answer" hidden></section>
-          <div id="detail"></div>
-        </article>
+        <div class="workspace">
+          <aside>
+            <div class="between">
+              <h2>Library</h2>
+              <span id="stats"></span>
+            </div>
+            <div class="view-switch" id="layer">
+              <button data-scope="both">All</button><button data-scope="reference">Archive</button
+              ><button data-scope="private">Mine</button>
+            </div>
+            <input
+              id="filter"
+              type="search"
+              placeholder="Find a recipe or ingredient"
+              aria-label="Filter library"
+            />
+            <div id="library"></div>
+          </aside>
+          <article>
+            <section id="answer" hidden></section>
+            <div id="detail"></div>
+          </article>
+        </div>
       </div>
+      <section id="viewer" hidden aria-label="Graph viewer">
+        <div class="between view-heading">
+          <div>
+            <h1>Recipe network</h1>
+            <p class="meta" id="storage"></p>
+          </div>
+          <div class="tools">
+            <select id="pick-recipe" aria-label="Recipe to add"></select>
+            <button id="insert" class="solid">Add recipe</button>
+            <button id="rewind">Reset archive</button>
+          </div>
+        </div>
+        <div class="between legend">
+          <div class="tools" id="counts" aria-live="polite"></div>
+          <label class="tools"><input type="checkbox" id="mine" checked />Include my recipes</label>
+        </div>
+        <div class="network">
+          <div class="canvas">
+            <div class="between timeline">
+              <button id="play">Replay growth</button>
+              <input type="range" id="step" min="1" aria-label="Recipes visible in replay" />
+              <output id="position" for="step"></output>
+            </div>
+            <div id="viewport">
+              <svg
+                id="network"
+                role="group"
+                aria-label="Recipe and ingredient network. Select a node to see its links."
+              ></svg>
+              <div class="navigation">
+                <button id="out" aria-label="Zoom out">−</button>
+                <button id="in" aria-label="Zoom in">+</button>
+                <button id="fit">Fit</button>
+              </div>
+            </div>
+            <p id="delta" class="meta"></p>
+          </div>
+          <div class="inspector">
+            <input
+              type="search"
+              id="find-node"
+              placeholder="Find a node"
+              aria-label="Find a recipe or ingredient node"
+            />
+            <div id="node-info"></div>
+          </div>
+        </div>
+        <p class="meta guide">
+          Select a node to trace its connections. Drag nodes to rearrange them, or drag the background to
+          pan. Replay changes only the view.
+        </p>
+      </section>
       <footer>
         <span id="model"></span><span>Demo profiles share this browser. Use fictional data only.</span>
       </footer>

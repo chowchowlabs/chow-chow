@@ -1,3 +1,4 @@
+import { network, layout } from "./viewer.mjs";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
@@ -159,4 +160,38 @@ test("the starting snapshot is configured by data", () => {
   const { before, after } = growth(tiny, [], [], tiny.recipes[1]);
   assert.equal(before.recipes.length, 1);
   assert.equal(after.recipes.length, 2);
+});
+
+test("the viewer counts unique recipe-food links and preserves repeated quantities", () => {
+  const base = network(start.recipes);
+  assert.equal(base.nodes.size, 49);
+  assert.equal(base.links.length, 79);
+  const next = network(d.recipes.slice(0, 11));
+  assert.equal(next.nodes.size, 51);
+  assert.equal(next.links.length, 86);
+  const repeated = network([
+    {
+      id: "x",
+      title: "x",
+      inputs: [
+        ["salt", null, "unspecified"],
+        ["salt", 2, "g"],
+      ],
+    },
+  ]);
+  assert.equal(repeated.links.length, 1);
+  assert.deepEqual(repeated.nodes.get("food:salt").neighbors.get("dish:x"), [
+    [null, "unspecified"],
+    [2, "g"],
+  ]);
+});
+test("viewer layout is deterministic and same-titled sources remain separate", () => {
+  const first = layout(network(d.recipes));
+  const second = layout(network(d.recipes));
+  assert.equal([...first.values()].filter((n) => n.label === "Guacamole").length, 2);
+  for (const [id, n] of first) {
+    assert.ok(Number.isFinite(n.x) && Number.isFinite(n.y));
+    assert.equal(n.x, second.get(id).x);
+    assert.equal(n.y, second.get(id).y);
+  }
 });
