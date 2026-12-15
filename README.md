@@ -114,7 +114,7 @@ Each case checks the visible conversation and reads the persisted journal after 
 
 ### Meal retrieval and expert review
 
-The [meal evaluation dataset](tests/meal-evals/README.md) covers retrieval, conversation effort, photo interpretation, consumption, nutrition and personal memory. It includes a [review guide](tests/meal-evals/REVIEW.md), a local journal search baseline and a replay of five archived conversations. All reference answers are provisional and use fictional scenarios.
+The [meal evaluation dataset](tests/meal-evals/README.md) covers retrieval, conversation effort, photo interpretation, consumption, nutrition and personal memory. It includes a [Promptfoo runner and Langfuse review queues](tests/meal-evals/RUN.md), an [expert review guide](tests/meal-evals/REVIEW.md), a local journal search baseline and a replay of five archived conversations. All reference answers are provisional and use fictional scenarios.
 
 ### Voice meal evaluations
 

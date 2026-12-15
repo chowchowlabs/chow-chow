@@ -4,7 +4,7 @@ Version 1.0 • 80 synthetic development cases • **Proposed answers, pending i
 
 A plate can be recognized correctly while the journal records the wrong meal. Evaluate what the assistant saw, what the diner reported, what it retrieved, how it handled uncertainty and what it ultimately saved. Count the information the diner had to supply along the way.
 
-**Start with the [expert review guide](REVIEW.md)** for a calibration set, scoring examples and a plan for collecting independently weighed meals.
+**[Run with Promptfoo and review in Langfuse](RUN.md)** · [Expert calibration and independent validation](REVIEW.md)
 
 | Cases | What can go wrong |
 | --- | --- |
@@ -55,7 +55,7 @@ For each rerun, keep the evidence behind every checkpoint. Assign `checks` in **
 
 ## Run locally
 
-From the repository root with Python 3.11+ and Node 22. The integrity checks and drink replay require no packages. Only the ranking metrics use [ir_measures](https://ir-measur.es/), installed separately from Companion.
+From the repository root with Python 3.11+ and Node 22. The integrity checks and drink replay require no packages. The optional evaluation environment installs [ir_measures](https://ir-measur.es/) for ranking and the Langfuse SDK for publishing separately from Companion.
 
 ```sh
 python3 -m unittest discover -s tests/meal-evals
@@ -69,7 +69,7 @@ node tests/meal-evals/baseline.mjs > /tmp/chow-journal.json
 .venv/bin/python -m unittest discover -s tests/meal-evals
 ```
 
-No credentials, external inference or database are needed. The first test command skips the optional ranked-metric check when the dependency is absent. The grader accepts a JSON array of observed cases. It reports missing cases explicitly. There is no automatic pass for unattempted tasks.
+No credentials, external inference or database are needed. The first test command skips SDK and ranking tests when their dependencies are absent. The grader accepts a JSON array of observed cases. It reports missing cases explicitly. There is no automatic pass for unattempted tasks.
 
 ### Optional diagnostic examples
 
