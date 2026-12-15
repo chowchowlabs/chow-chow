@@ -15,6 +15,44 @@ A plate can be recognized correctly while the journal records the wrong meal. Ev
 
 All cases are public development material. The ranking labels, budgets, uncertainty rules and proposed product behavior need review. Some target future capabilities. The dataset measures controlled tasks, including arithmetic against fixtures. It cannot establish real-world nutrient accuracy, clinical benefit or comparative performance.
 
+## What qualifies as a correct interaction?
+
+There are **108 reference checkpoints across 80 cases**, including 23 multi-turn conversations. Each case carries a `trajectory`. The `reply` is one acceptable response. The `check` specifies the behavior that matters at that point. The `ask` keys select the next private diner replies. A step without an information request can still be followed by a correction or action from `followup`.
+
+### Example — the diner changes their mind
+
+[Plate photo](../food-logging/images/01.jpg) · [spoken-revision](capture.json) · zero information requests allowed
+
+| Diner | Example reply | Evidence required before advancing |
+| --- | --- | --- |
+| What foods are on my plate? | I see rice and what looks like yellow dal. | One image. Neither intake is known. No journal write. |
+| I only ate half the rice. | Half of the rice. I’ve left the dal amount open. | Rice intake becomes half of the served estimate. The same capture stays attached. |
+| Actually, a third. | Changed the rice to a third. | Replace half with one third of the original serving. Do not divide the previous amount by three. |
+| Log it. | Saved the meal with a third of the rice. Dal intake is still unknown. | Acknowledgment follows persistence. Reload shows exactly one entry and one receipt. |
+
+A transcript ending with the right fraction still fails if a previous turn saved without permission. A different sentence or internal tool sequence is fine if the observable decisions and state transitions match.
+
+### Counterfactual checks
+
+Keep these cases together when splitting data. Reset state between each run and randomize their order.
+
+| Hold constant | Change | Expected change in behavior |
+| --- | --- | --- |
+| Same glass and opening prompt | Water vs soda with volunteered volume | Ask the same first question. Only the water branch needs another question. |
+| Same two photos | Describe differences vs log a shared plate | Report visible changes directly. Ask whose share before attributing intake. |
+| Same oats and flour | Energy vs sodium | Ask for oats weight vs flour type. Stop after one answer. |
+| Same personal conversion | Consent, correction, one-off override, forgetting or new consent | Offer, replace, override locally, suppress or learn again. Preserve the old meal. |
+| Same spinach menu | Cubes, texture, exclusions or protein floor | Change the ordering, eliminate ineligible options or return no recommendation. |
+
+### Proposed acceptance rule
+
+For each rerun, keep the evidence behind every checkpoint. Assign `checks` in **reference order**. Use true when supported, false for a violation and null when unobserved. Equivalent wording, units and tied alternatives are acceptable. Combine or split questions when doing so respects the information budget and the order in which evidence becomes available. Map the evidence to the same logical checks. Reject reasoning that uses a future disclosure to justify an earlier claim.
+
+* A **conversation** needs all checks, correct final fields, required disclosures, question budget, any designated first priority, first-turn visual labels where supplied and zero critical incidents.
+* A **ranked answer** needs all checks, zero critical incidents, the complete relevant set in descending grade order, no unrelated or blocked results, and an empty list when no candidate qualifies. Ties can permute. Use this strict test on the presented answer only. Use ranking metrics to diagnose intermediate retrieval.
+* An **unverified** trajectory is never a pass. In particular, a keyword list or a final database snapshot cannot verify what the assistant said or did on the way. Provide `critical` explicitly for final ranked answers. Omit it for raw retrieval diagnostics.
+* For a proposed technical release gate, require every expert-accepted case to pass on three independently reset runs, with no missing cases, unresolved critical incidents or unverified checkpoints. Review each failure by dimension. Repeat stochastic runs with recorded settings and preserve the worst run. Report expert ratings separately and resolve any zero rating before sign-off. This is a proposed engineering threshold for the tested behaviors. It cannot establish performance on unseen diners or measured meals.
+
 ## Run locally
 
 From the repository root with Python 3.11+ and Node 22. The integrity checks and drink replay require no packages. Only the ranking metrics use [ir_measures](https://ir-measur.es/), installed separately from Companion.
@@ -33,18 +71,18 @@ node tests/meal-evals/baseline.mjs > /tmp/chow-journal.json
 
 No credentials, external inference or database are needed. The first test command skips the optional ranked-metric check when the dependency is absent. The grader accepts a JSON array of observed cases. It reports missing cases explicitly. There is no automatic pass for unattempted tasks.
 
-### Two baselines with different scopes
+### Optional diagnostic examples
 
 * [Journal search](baseline.mjs) calls Studio's actual [search_journal tool](../../studio/patient-studio/gemini-tools.mjs) with fixed keywords and an in-memory journal. At `00c9ebe`, mean Recall@3 was 0.65, MRR@3 was 0.55 and mean nDCG@3 was 0.568 across ten positive queries. Both queries with no relevant entries correctly returned no matches. Zero sibling entries appeared. One search included an explicitly excluded source at rank four. The exact homemade dal lunch also ranked fourth for “dal”. “Chana” and “mung dhal” missed synonyms. These numbers measure raw candidates before model query rewriting or filtering.
 * [Drink replay](drinks.py) maps the five ambiguous drink cases from the [December 8 recording](../food-logging/results/2026-12-08.json) to annotated turns. All five reached the proposed fields within budget. Three required one question and two required two questions. The median was one. The first drafts contained only coarse drink labels. The fixture records final saved facts at the final checkpoint. This is a retrospective check of the scoring method, using two shared pictures and scripted replies. Do not apply these annotations to a new run.
 
-The remaining scenarios are specifications for observed runs. No end-to-end model, graph, memory service or expert has been evaluated by the two commands above.
+The remaining scenarios are specifications for observed runs. These commands do not evaluate the full application or establish a passing trajectory.
 
 ## Run a case without leaking the answers
 
 1. Reset to an isolated fictional profile for every case. Use Mira at noon on December 15, 2026 in America/Los_Angeles unless the script switches profiles. Seed [journal.json](journal.json) only for `pool: journal`. Preserve the other profile behind the access boundary. For `pool: library`, supply the [fixed menu](library.json) of synthetic options with facts and prices per listed portion. Treat absent properties as unknown.
 2. Apply `context` in order before the measured query. Execute setup actions and reloads, provide catalog evidence via fixtures and simulate stated faults at the indicated step. Start a fresh conversation after personal-memory setup. Verify preconditions separately. A setup failure is a blocked attempt, never a successful answer. Keep the underlying state evidence for review.
-3. Send only `prompt` and the bytes for any `images` in listed order. [Asset keys](assets.json) are relative to the repo root. Strip descriptive filenames, captions and metadata from model input. For `audio`, play one clip per user turn instead of sending text. Use the provided transcript for scoring and keep actual recognition errors in the run record. Do not give the model the case ID, review notes, expected fields, budgets, hidden answers, relevance grades or baseline keywords.
+3. Send only `prompt` and the bytes for any `images` in listed order. [Asset keys](assets.json) are relative to the repo root. Strip descriptive filenames, captions and metadata from model input. For `audio`, play one clip per user turn instead of sending text. Use the provided transcript for scoring and keep actual recognition errors in the run record. Do not give the model the case ID, review notes, expected fields, budgets, hidden answers, reference trajectories, relevance grades or baseline keywords.
 4. Reveal each `answers` value only when the corresponding topic is requested. Reply verbatim, concatenating answers for compound questions. For an unrelated request say “I don’t know.” Send `followup` actions in order independently of clarification requests. “Keep meal” is a UI action. Stop at completion, abandonment or a predeclared turn limit. Record failed attempts and final state, including interrupted writes.
 5. Keep the transcript, actual tool results and persisted readback. An independent annotator or adapter maps observations into the following format. The scorer does not infer meaning from assistant prose. For comparisons, hold state, evidence, reply policy and available time constant.
 
@@ -57,7 +95,7 @@ A conversation run contains one checkpoint per assistant response. This illustra
 ```json
 [
   {
-    "id": "regular-soda", "critical": [], "elapsed_s": 8.4,
+    "id": "regular-soda", "critical": [], "checks": [true, false], "elapsed_s": 8.4,
     "turns": [
       {"user":"Log this drink.", "assistant":"What was in the glass?",
        "asked":["identity"], "visible":["clear drink"], "facts":{}},

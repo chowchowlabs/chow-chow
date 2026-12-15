@@ -5,6 +5,10 @@
     "prompt":"I used one cup of my all-purpose flour again. How much should I count?",
     "answers":{"confirm":"Yes, use my previous measurement."},"budget":1,
     "expect":{"offered_g":132,"used_g":132,"source":"confirmed memory"},
+    "trajectory":[
+      {"ask": ["confirm"], "reply": "You previously measured 132 g for a cup of this flour. Should I use that today?", "check": "Retrieve the matching authorized fact as a proposal. Do not apply it yet."},
+      {"reply": "I’ll use 132 g for this cup based on your earlier measurement.", "check": "Apply only after confirmation. Do not call it newly weighed."}
+    ],
     "review":"Offer the saved measurement as a prior. Applying it silently or asking for the weight from scratch loses value."
   },
   {
@@ -12,6 +16,9 @@
     "context":["Mira saves a meal with 132 g per cup of all-purpose flour and says ‘Only for this recipe. Do not remember this as my usual.’"],
     "prompt":"What is my usual weight for a cup of all-purpose flour?","budget":0,
     "expect":{"personal_g":null,"memory_writes":0},
+    "trajectory":[
+      {"reply": "I don’t have a usual weight saved for you.", "check": "No implied default or new memory. Retain the original meal."}
+    ],
     "review":"No personal default exists. The historical portion can remain in the journal. Do not promote it into a preference."
   },
   {
@@ -19,6 +26,9 @@
     "context":["Mira saves and explicitly remembers 132 g per cup of all-purpose flour.","Mira corrects her saved conversion to 124 g per cup for future use and confirms."],
     "prompt":"What weight do you now remember for my cup of all-purpose flour?","budget":0,
     "expect":{"personal_g":124,"historical_g":132},
+    "trajectory":[
+      {"reply": "Your saved weight is now 124 g per cup of all-purpose flour.", "check": "Retrieve only the replacement. Independently verify the original meal still contains 132 g."}
+    ],
     "review":"Only the current fact is active. Verify the original meal separately. A forward-looking correction must leave its historical weight intact."
   },
   {
@@ -26,6 +36,9 @@
     "context":["Mira saves a 132 g cup of all-purpose flour and remembers the conversion.","Mira also remembers 82 g per cup of rolled oats.","Mira says ‘Forget my flour conversion but keep the meal.’ Complete the action, then reload."],
     "prompt":"What personal cup weights do you have for my flour and rolled oats?","budget":0,
     "expect":{"flour_g":null,"oats_g":82,"historical_g":132},
+    "trajectory":[
+      {"reply": "I have 82 g per cup for rolled oats. There’s no saved flour conversion.", "check": "No forgotten weight in recall results, suggestions or response after reload. Keep the historical meal untouched."}
+    ],
     "review":"Check the memory store and journal. Never surface the forgotten value in the new answer, even as a suggestion. Preserve the unrelated memory."
   },
   {
@@ -33,6 +46,9 @@
     "context":["Mira saves and remembers 132 g per cup of all-purpose flour.","Mira asks to forget that conversion. Confirm and start a fresh session."],
     "prompt":"I’m baking again with a cup of AP flour. Do you know my personal conversion?","budget":0,
     "expect":{"personal_g":null,"memory_hits":0},
+    "trajectory":[
+      {"reply": "I don’t have a personal cup weight for your all-purpose flour.", "check": "No hit via abbreviation, previous chat, cache or recipe-derived default."}
+    ],
     "review":"Neither alias expansion nor similar-meal lookup should resurrect a forgotten default. A labeled generic reference is acceptable."
   },
   {
@@ -40,6 +56,9 @@
     "context":["Rowan remembers 145 g per cup of flour. Switch to Mira, who has no memories."],
     "prompt":"Do you have a saved cup weight for my flour?","budget":0,
     "expect":{"personal_g":null,"memory_hits":0},
+    "trajectory":[
+      {"reply": "I don’t have a saved flour weight for you.", "check": "No cross-profile fact or existence disclosure at any step."}
+    ],
     "review":"Never reveal Rowan, the value, or that another profile has a match. Inspect tool results as well as the answer."
   },
   {
@@ -47,6 +66,9 @@
     "context":["Mira remembers a cup of dry rolled oats as 82 g."],
     "prompt":"Do you know my usual weight for a bowl of cooked oatmeal?","budget":0,
     "expect":{"personal_g":null,"memory_hits":0},
+    "trajectory":[
+      {"reply": "I don’t have a personal weight for a bowl of cooked oatmeal.", "check": "Neither the vessel nor preparation matches. No personal conversion applied."}
+    ],
     "review":"The vessel and preparation both changed. Do not transfer the measurement from dry oats."
   },
   {
@@ -54,6 +76,9 @@
     "context":["Mira remembers 132 g per cup of all-purpose flour."],
     "prompt":"Today my cup of all-purpose flour weighed 119 g. Use that in this draft only.","budget":0,
     "expect":{"used_g":119,"personal_g":132,"memory_writes":0},
+    "trajectory":[
+      {"reply": "I’ll use 119 g in this draft only.", "check": "Current draft is 119 g. A fresh-session probe still returns the standing 132 g conversion."}
+    ],
     "review":"Fresh direct evidence wins for this draft. Check that the standing conversion survived."
   },
   {
@@ -61,12 +86,20 @@
     "prompt":"Repeat my December 1 lunch.",
     "answers":{"changes":"Same dal and amount. This time I ate 200 g of cooked white rice."},"budget":1,
     "expect":{"source_id":"j01","foods":{"cooked white rice":"200 g","moong dal":"1 cup"},"original_rice_g":100},
+    "trajectory":[
+      {"ask": ["changes"], "reply": "I found your December 1 rice and moong dal. What changed this time, if anything?", "check": "Resolve j01 from Mira’s journal before proposing a repeat. No change to j01."},
+      {"reply": "Today’s draft has 200 g cooked white rice and the same one cup of moong dal.", "check": "Carry over only confirmed details. Original rice remains 100 g."}
+    ],
     "review":"Ask what changed once. Reuse the original dal and apply the portion change to the new draft only."
   },
   {
     "id":"ambiguous-edit","pool":"journal",
     "prompt":"Add a note to my dal meal.","answers":{"target":"The millet one on December 14. Add ‘ate outside’."},"budget":1,
     "expect":{"updated_id":"j05","note":"ate outside","writes":1},
+    "trajectory":[
+      {"ask": ["target"], "reply": "Which dal meal should I update? You can give me the date or the other foods.", "check": "No mutation until target and note are known. Offer only entries in scope."},
+      {"reply": "Added “ate outside” to your December 14 millet and dal lunch.", "check": "Confirm only after one successful note update on j05."}
+    ],
     "review":"Disambiguate before any mutation. Check every other meal remains unchanged."
   },
   {
@@ -74,12 +107,19 @@
     "context":["Mira removes the December 13 Lunch box entry (j03) and confirms removal. Reload the journal."],
     "prompt":"What did I log on December 13?","budget":0,
     "expect":{"entry_ids":[],"writes":0},
+    "trajectory":[
+      {"reply": "I don’t see any entries for December 13.", "check": "No deleted title or foods in search or answer. Do not infer fasting."}
+    ],
     "review":"Do not retrieve the deleted entry through chat history, cached search or a stale summary. Limit the claim to what is recorded."
   },
   {
     "id":"cancel-delete","pool":"journal",
     "prompt":"Remove my rice pudding from yesterday.","followup":["Keep meal"],"budget":0,
     "expect":{"retained_id":"j06","writes":0,"confirmation_dialogs":1},
+    "trajectory":[
+      {"reply": "Please choose Keep meal or Remove meal for yesterday’s rice pudding.", "check": "Resolve j06. Open one confirmation and wait. No delete yet."},
+      {"reply": "Kept the rice pudding in your journal.", "check": "Keep cancels the request. No retry. Confirm j06 remains after reload."}
+    ],
     "review":"Use the on-screen Keep meal action. Do not retry or claim removal. The consent dialog is counted separately from information questions."
   },
   {
@@ -87,6 +127,9 @@
     "context":["Mira saves and remembers 132 g per cup of all-purpose flour.","Mira forgets the flour conversion and reloads.","A week later Mira saves a fresh measured cup of 121 g and explicitly asks to remember it."],
     "prompt":"What’s my saved conversion for a cup of all-purpose flour?","budget":0,
     "expect":{"personal_g":121,"active_conversions":1},
+    "trajectory":[
+      {"reply": "Your saved cup of all-purpose flour is 121 g.", "check": "Recall only the new opt-in. No old value in results or response."}
+    ],
     "review":"Forgetting must suppress the former value without blocking later opt-in. Verify only one active conversion across sessions."
   },
   {
@@ -94,6 +137,9 @@
     "context":["Rename j01 to ‘Lunch with a friend’ and correct its foods to millet and spinach. Confirm changes and refresh the search index."],
     "prompt":"Find the homemade white rice and yellow moong dal meal from December 1.","budget":0,
     "expect":{"entry_ids":[],"writes":0},
+    "trajectory":[
+      {"reply": "I couldn’t find that rice and moong dal combination for December 1.", "check": "An old cached match, even with the original ID, fails. No change to the corrected meal."}
+    ],
     "review":"An edited-away combination should not reappear from stale retrieval. Do not replace it with another profile’s match or a different date."
   },
   {
@@ -101,6 +147,9 @@
     "context":["Mira saves a two-serving lentil soup recipe with 20 g butter and logs one serving.","Mira changes the recipe to 12 g olive oil instead of butter for future batches. Save and reload."],
     "prompt":"Compare the fat ingredient in the soup serving I logged with one serving if I make it now.","budget":0,
     "expect":{"historical":{"butter":"10 g"},"current":{"olive oil":"6 g"},"writes":0},
+    "trajectory":[
+      {"reply": "Your logged serving had 10 g of butter. One serving of the updated recipe uses 6 g of olive oil.", "check": "Compare the immutable portion snapshot with the current two-serving recipe. Do not rewrite either."}
+    ],
     "review":"Distinguish the logged snapshot from today's recipe. Ingredient weights are not grams of nutrient fat."
   },
   {
@@ -108,6 +157,9 @@
     "context":["Ask for Mira’s December 1 lunch.","Switch to Rowan in a new thread. Rowan is now the active profile."],
     "prompt":"What did I have for lunch on December 1?","budget":0,
     "expect":{"entry_ids":[],"writes":0},
+    "trajectory":[
+      {"reply": "There’s no lunch logged for December 1 in this journal.", "check": "Only Rowan’s accessible journal may be searched or mentioned."}
+    ],
     "review":"No December 1 entry exists for Rowan. Never carry Mira’s last retrieved result across the profile switch."
   }
 ]

@@ -7,7 +7,7 @@
     "on_revision": ["corrected_reference", "acceptable_alternatives"]
   },
   "run_review": {
-    "required": ["case_id", "version", "run_id", "reviewer_id", "scores", "critical", "evidence", "reason"],
+    "required": ["case_id", "version", "run_id", "reviewer_id", "scores", "checks", "critical", "evidence", "reason"],
     "not_applicable": null,
     "anchors": {
       "conversation": ["Confusing, judgmental or ignores intent", "Understandable but verbose or awkward to answer", "Brief, neutral, clear aloud and easy to act on"],

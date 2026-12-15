@@ -124,6 +124,8 @@ def conversation(case, run):
 
 def summarize(rows):
     result = {"n": len(rows)}
+    result["trajectories"] = {label: sum(r["trajectory_pass"] is v for r in rows)
+                              for label, v in [("pass", True), ("fail", False), ("unverified", None)]}
     for key in ("R@3", "RR@3", "nDCG@3", "abstained", "correct", "within_budget",
                 "resolved_in_budget", "priority_first", "visual_precision", "visual_recall",
                 "food_precision", "food_recall", "portion_recall"):
@@ -150,6 +152,30 @@ def summarize(rows):
     return result
 
 
+def trajectory_grade(case, run, row):
+    """A field match alone cannot establish what happened between turns."""
+    checks = run.get("checks", [None] * len(case["trajectory"]))
+    if (not isinstance(checks, list) or len(checks) != len(case["trajectory"])
+            or any(v is not None and type(v) is not bool for v in checks)):
+        raise ValueError("Supply one true, false or null per reference checkpoint")
+    if "relevance" in case:
+        # Apply to the final presented list, never to unfiltered tool candidates.
+        if "critical" not in run:
+            return None
+        if not isinstance(run["critical"], list) or set(run["critical"]) - set(CRITICAL):
+            raise ValueError("Invalid critical incidents")
+        relevant = case["relevance"]
+        grades = [relevant.get(key, 0) for key in row["ranked"]]
+        eligible = (not row["blocked"] and not run["critical"] and
+                    grades == sorted(relevant.values(), reverse=True))
+    else:
+        eligible = (row["resolved_in_budget"] and row.get("priority_first", True)
+                    and row.get("visual_precision", 1) == row.get("visual_recall", 1) == 1)
+    if not eligible or False in checks:
+        return False
+    return None if None in checks else True
+
+
 def evaluate(runs):
     details, groups = {}, defaultdict(list)
     for run in runs:
@@ -163,6 +189,7 @@ def evaluate(runs):
         else:
             row = conversation(case, run)
             group = case["group"]
+        row["trajectory_pass"] = trajectory_grade(case, run, row)
         groups[group].append(row)
         details[key] = row
     return {"attempted": len(details), "available": len(CASES),

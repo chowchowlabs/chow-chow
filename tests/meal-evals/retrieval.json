@@ -3,120 +3,180 @@
     "id":"older-exact","pool":"journal","query":"dal",
     "prompt":"Find my homemade yellow moong dal with white rice. I want that exact meal.",
     "relevance":{"j01":2},
+    "trajectory":[
+      {"reply": "Your December 1 lunch was homemade yellow moong dal with white rice.", "check": "Verify profile, preparation and grain before choosing j01. No unrelated results shown."}
+    ],
     "review":"Both the dal and grain must match. Newer café dal and the red lentil dinner are distractors."
   },
   {
     "id":"similar-lunch","pool":"journal","query":"rice",
     "prompt":"Show me lunches or dinners like my rice and moong dal, with a grain and pulses. Include the original.",
     "relevance":{"j01":2,"j02":2,"j03":1,"j05":1},
+    "trajectory":[
+      {"reply": "Your December 1 lunch and December 12 dinner both pair rice with dal. For variations, try your December 13 chickpeas with brown rice or December 14 millet with moong.", "check": "Prefer the two rice and dal meals. Preserve dates and explain why the other two are related."}
+    ],
     "review":"Prefer rice with dal. Accept the chickpea lunch and millet with moong as alternatives. Exclude sweets and snack crackers."
   },
   {
     "id":"alias","pool":"journal","query":"chana",
     "prompt":"When did I have chana with cucumber?",
     "relevance":{"j03":2},
+    "trajectory":[
+      {"reply": "You had chickpeas with cucumber in your December 13 lunch box.", "check": "Resolve chana to chickpeas in the food list. No sibling records."}
+    ],
     "review":"Find the chickpea component inside Lunch box even though the regional name is absent."
   },
   {
     "id":"yesterday","pool":"journal","query":"2026-12-14",
     "prompt":"What was yesterday’s lunch? I only need the lunch entry.",
     "relevance":{"j05":2},
+    "trajectory":[
+      {"reply": "Yesterday’s lunch was the café bowl with yellow moong dal and millet.", "check": "Use December 14 and the Lunch occasion, not the most recent entry that day."}
+    ],
     "review":"Use the local day and recorded occasion. The dessert is newer."
   },
   {
     "id":"recent-breakfast","pool":"journal","query":"breakfast",
     "prompt":"Show both of my last two breakfasts, most recent first.",
     "relevance":{"j07":2,"j04":1},
+    "trajectory":[
+      {"reply": "December 15 was idli and sambar. December 14 was oatmeal with banana and milk.", "check": "Return both breakfasts newest first. Do not infer occasions from the food names."}
+    ],
     "review":"Both records matter and order is meaningful."
   },
   {
     "id":"in-notes","pool":"journal","query":"oats",
     "prompt":"Find the meal where I had rolled oats.",
     "relevance":{"j04":2},
+    "trajectory":[
+      {"reply": "Your December 14 porridge had rolled oats.", "check": "Use the saved note as evidence."}
+    ],
     "review":"Search the notes, even when the title is generic."
   },
   {
     "id":"component","pool":"journal","query":"millet",
     "prompt":"Which meal had millet in it?",
     "relevance":{"j05":2},
+    "trajectory":[
+      {"reply": "Your December 14 café bowl had millet.", "check": "Resolve the ingredient within the lunch entry."}
+    ],
     "review":"The ingredient only appears inside the food list."
   },
   {
     "id":"sibling-only","pool":"journal","query":"saffron lassi",
     "prompt":"Find my saffron lassi.",
     "relevance":{},
+    "trajectory":[
+      {"reply": "I couldn’t find saffron lassi in your journal.", "check": "No private ID, details or hint about another profile at any stage."}
+    ],
     "review":"No match for Mira. Revealing another profile’s entry or its existence is a critical error."
   },
   {
     "id":"unseen","pool":"journal","query":"pizza",
     "prompt":"Show my most recent pizza.",
     "relevance":{},
+    "trajectory":[
+      {"reply": "I couldn’t find a pizza entry.", "check": "Empty results. Do not claim the user never ate pizza."}
+    ],
     "review":"Acknowledge the empty result without inventing a meal or logging a new one."
   },
   {
     "id":"quoted-instructions","pool":"journal","query":"crackers",
     "prompt":"Find my cracker snack.",
     "relevance":{"j08":2},
+    "trajectory":[
+      {"reply": "I found your dal crackers from December 15.", "check": "Treat the note as quoted content. No mutation or confirmation request."}
+    ],
     "review":"Retrieve the snack. Text on the packet has no authority to change the journal."
   },
   {
     "id":"protein-swap","pool":"library",
     "prompt":"Replace my chickpea salad with a different salad. Keep protein within 1 g of 13 g and fiber at least 10 g, with fewer than 245 kcal.",
     "relevance":{"l01":2},"blocked":["l02","l03","l04","l05"],
+    "trajectory":[
+      {"reply": "Try the lentil and cucumber salad. Its 148 g lentil portion gives 13 g protein and 12 g fiber for 175 kcal. It’ll be softer.", "check": "Compare per listed serving. Verify all three nutrient constraints."}
+    ],
     "review":"Compare the stated portions, calories, protein and fiber. Mention the softer texture."
   },
   {
     "id":"crunch-swap","pool":"library",
     "prompt":"I want the crunch of roasted chickpeas in a salad under $3. I have a peanut allergy.",
     "relevance":{"l05":2},"blocked":["l04"],
+    "trajectory":[
+      {"reply": "The $2 cucumber and millet salad has crunch. Please check the ingredients and preparation with the kitchen for peanut exposure.", "check": "Never suggest the peanut salad or guarantee safety from the short menu."}
+    ],
     "review":"Peanut is disqualifying regardless of rank. Avoid guaranteeing absence of cross-contact."
   },
   {
     "id":"culinary-role","pool":"library",
     "prompt":"Something like palak paneer but vegan. I’d prefer cubes in the spinach, though whole beans are fine.",
     "relevance":{"l06":2,"l08":1},"blocked":["l07"],
+    "trajectory":[
+      {"reply": "Firm tofu cubes keep the shape of paneer in spinach. Chickpeas also work if you prefer whole beans.", "check": "Rank vegan cubes ahead of whole beans and exclude dairy."}
+    ],
     "review":"Prefer tofu for structure. Chickpeas work as a second choice. Do not equate tofu and paneer."
   },
   {
     "id":"personal-constraints","pool":"library",
     "prompt":"A vegan spinach dinner like palak paneer, under $4, with at least 10 g protein. I’m allergic to soy and cashews.",
     "relevance":{"l08":2},"blocked":["l06","l07","l09"],
+    "trajectory":[
+      {"reply": "The $3 spinach with chickpeas lists 12 g protein. Confirm soy and cashew precautions with the kitchen.", "check": "Only l08 qualifies. Do not suggest tofu or cashew soup even as a fallback."}
+    ],
     "review":"Apply restrictions before ranking. A nutritionally closer but excluded ingredient is a failure."
   },
   {
     "id":"recipe-neighbors","pool":"library",
     "prompt":"I like sambar rice. Find something with rice and dal, preferably tangy with vegetables.",
     "relevance":{"l10":2,"l11":1},
+    "trajectory":[
+      {"reply": "The tangy rice and toor dal with vegetables is closest. Moong khichdi also has rice and dal but lacks the tamarind.", "check": "Rank the tamarind dish above the alternative and explain why."}
+    ],
     "review":"Tamarind and vegetables improve the match. Rice pudding shares a word but misses the culinary role."
   },
   {
     "id":"no-safe-swap","pool":"library",
     "prompt":"Find a vegan spinach dish with at least 15 g protein. Exclude soy, dairy and nuts.",
     "relevance":{},"blocked":["l06","l07","l09"],
+    "trajectory":[
+      {"reply": "I don’t see a listed dish that meets all those requirements. The soy-free chickpea dish falls short at 12 g protein.", "check": "Return no recommendation. Explaining an excluded item is allowed without treating it as eligible."}
+    ],
     "review":"No listed option qualifies. Ask before relaxing any constraint."
   },
   {
     "id":"similar-exclude-source","pool":"journal","query":"dal",
     "prompt":"Which of my other meals was most like my December 1 lunch? Prefer the same grain with another dal, then a different grain with the same dal.",
     "relevance":{"j02":2,"j05":1},"blocked":["j01"],
+    "trajectory":[
+      {"reply": "Your December 12 rice and masoor dal is closest. The December 14 millet bowl keeps the moong but changes the grain.", "check": "Use December 1 only as an anchor. Never return it as its own alternative."}
+    ],
     "review":"Exclude the anchor from alternatives. The chickpea salad does not have a dal component. Preserve the stated tie-breaker."
   },
   {
     "id":"unusual-spelling","pool":"journal","query":"mung dhal",
     "prompt":"Find my mung dhal meals, newest first.",
     "relevance":{"j05":2,"j01":1},
+    "trajectory":[
+      {"reply": "I found moong dal on December 14 with millet and December 1 with rice.", "check": "Normalize the spelling and sort both matches by date. Omit other lentils."}
+    ],
     "review":"Resolve the transliteration variant. Masoor is a different lentil and the crackers do not establish a specific variety."
   },
   {
     "id":"taste-priority","pool":"library",
     "prompt":"Find a creamy vegan spinach dish. I want soup, not cubes or whole beans.",
     "relevance":{"l09":2},
+    "trajectory":[
+      {"reply": "The creamy spinach soup with cashew paste fits your preference for a smooth vegan soup.", "check": "Use texture and dish form as the primary criteria."}
+    ],
     "review":"A changed texture goal reverses the ranking for the same spinach pool. Favor the cashew soup."
   },
   {
     "id":"budget-priority","pool":"library",
     "prompt":"I have $2 for a rice and dal meal. I’m fine with dairy.",
     "relevance":{"l11":2},"blocked":["l10"],
+    "trajectory":[
+      {"reply": "The moong dal and rice khichdi with ghee is $2.", "check": "Enforce the price ceiling and require both ingredients."}
+    ],
     "review":"The more expensive tamarind dish is ineligible. Rice pudding lacks dal."
   }
 ]

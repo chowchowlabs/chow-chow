@@ -20,7 +20,7 @@ def archived():
             continue
         case = inputs[row["id"]]
         users = [case["start"], *case["turns"]]
-        turns = [{"user": user, "assistant": reply, "asked": TOPICS[reply], "draft": draft, "facts": {}}
+        turns = [{"user": user, "assistant": reply, "asked": TOPICS[reply].copy(), "draft": draft, "facts": {}}
                  for user, reply, draft in zip(users, row["replies"], row["drafts"], strict=True)]
         turns[0]["visible"] = ["clear drink" if "Clear" in turns[0]["draft"] else "orange drink"]
         saved = row["saved"]

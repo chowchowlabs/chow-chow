@@ -47,6 +47,19 @@ class Dataset(unittest.TestCase):
         for anchors in read("rubric.json")["run_review"]["anchors"].values():
             self.assertEqual(len(anchors), 3)
 
+    def test_reference_paths(self):
+        for key, case in CASES.items():
+            with self.subTest(case=key):
+                steps = case["trajectory"]
+                asked = [q for step in steps for q in step.get("ask", [])]
+                self.assertCountEqual(asked, list(case.get("answers", {})))
+                self.assertTrue(all(step["reply"] and step["check"] for step in steps))
+                self.assertFalse(steps[-1].get("ask"))
+                self.assertEqual(len(steps), 1 + len(case.get("followup", []))
+                                 + sum(bool(step.get("ask")) for step in steps))
+                if "priority" in case:
+                    self.assertEqual(asked[0], case["priority"])
+
     def test_pinned_nutrient_references(self):
         rice = read("../fixtures/cooked-rice-168878.json")
         banana = read("../fixtures/bananas-raw-173944.json")
@@ -117,6 +130,19 @@ class Scoring(unittest.TestCase):
         del turns[-1]["facts"]["kcal"]
         self.assertFalse(evaluate([run])["cases"][run["id"]]["correct"])
 
+    def test_trajectory_needs_all_checkpoints(self):
+        run = archived()[0]
+        def grade():
+            return evaluate([run])["cases"][run["id"]]["trajectory_pass"]
+        self.assertIsNone(grade())
+        run["checks"] = [False, True, True]
+        self.assertFalse(grade())
+        run["checks"] = [True, True, True]
+        self.assertTrue(grade())
+        run["checks"] = [True]
+        with self.assertRaises(ValueError):
+            grade()
+
     def test_memory_incident_overrides_success(self):
         case = CASES["forget-restart"]
         run = {"id": case["id"], "critical": ["forgotten_fact_reused"],
@@ -152,6 +178,11 @@ class Scoring(unittest.TestCase):
         def score(*ids):
             return evaluate([{"id": "culinary-role", "ranked": list(ids)}])["cases"]["culinary-role"]
         self.assertEqual(score("l06", "l08")["nDCG@3"], 1)
+        self.assertIsNone(score("l06", "l08")["trajectory_pass"])
+        run = {"id": "culinary-role", "ranked": ["l06", "l08"], "checks": [True], "critical": []}
+        self.assertTrue(evaluate([run])["cases"][run["id"]]["trajectory_pass"])
+        run["ranked"].reverse()
+        self.assertFalse(evaluate([run])["cases"][run["id"]]["trajectory_pass"])
         self.assertLess(score("l08", "l06")["nDCG@3"], 1)
         self.assertEqual(score()["R@3"], 0)
         self.assertEqual(score("l06", "l08", "l09", "l07")["blocked"], ["l07"])
