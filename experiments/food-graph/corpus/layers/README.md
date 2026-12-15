@@ -1,5 +1,7 @@
 # Food evidence lab
 
+The [L5 test-user journal](meal.md) uses this read-only graph in a separate local process. It can ask for missing ingredients, estimate weights and recall confirmed portions.
+
 [Ask the local graph](http://127.0.0.1:18796/) or [open the haldi neighborhood](http://127.0.0.1:18797/?layer=4&food=101879700&mode=both). These links require the two local viewers below. The older archive and ten-recipe lab can stay open. Everything here is experimental. No production connection, journal, patient data or external inference service is needed.
 
 ## What “on top” means
