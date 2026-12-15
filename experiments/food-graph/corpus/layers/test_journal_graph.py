@@ -86,3 +86,105 @@ class GraphTests(unittest.TestCase):
             memory={},
         )
         self.assertEqual(q["questions"][0]["kind"], "label")
+
+    def test_one_question_changes_after_reply_and_skips_declined_details(self):
+        self.g.source.find.return_value = [{"id": 400000001, "name": "Rye"}]
+        rows = [
+            {
+                "food": "healthy",
+                "candidate": "haldi (ground turmeric)",
+                "quantity": 1,
+                "unit": "tsp",
+            },
+            {"food": "rye", "identified": True, "quantity": 300, "unit": "g"},
+        ]
+        plan = self.g.clarify(rows, memory={})
+        self.g.source.find.assert_called_once_with("rye")
+        self.assertEqual(plan["questions"][0]["kind"], "share")
+        self.assertIn("1 of 2", plan["questions"][0]["reason"])
+        self.assertAlmostEqual(plan["questions"][0]["priority"], 70875)
+        known = self.g.clarify(rows, share=0.25, memory={})
+        self.assertIn("haldi", known["next_question"])
+        self.assertIsNone(known["questions"][0]["priority"])
+        rows[0]["deferred"] = True
+        stop = self.g.clarify(rows, share=0.25, memory={}, allow_estimates=True)
+        self.assertIsNone(stop["next_question"])
+        self.assertEqual(stop["deferred"], [0])
+        self.assertFalse(stop["estimates"])
+        self.assertIsNone(
+            self.g.clarify(rows, share_deferred=True, memory={})["next_question"]
+        )
+
+    def test_do_not_require_customer_to_fix_missing_profiles(self):
+        self.g.source.find.return_value = []
+        clear = {
+            "food": "boiled lentils no salt",
+            "quantity": 300,
+            "unit": "g",
+            "identified": True,
+        }
+        unclear = {"food": "uncertain", "candidate": "alternative"}
+        plan = self.g.clarify([clear, unclear], memory={})
+        self.assertEqual(plan["unavailable"], [0])
+        self.assertEqual(plan["questions"][0]["kind"], "share")
+        self.assertIsNone(plan["questions"][0]["priority"])
+        self.assertIsNone(self.g.clarify([clear], share=1, memory={})["next_question"])
+        self.g.source.find.return_value = [{"id": 400000002}]
+        result = self.g.clarify([clear], goal="protein", share=1, memory={})
+        self.assertEqual(result["unavailable"], [0])
+
+    def test_no_partial_signed_score_and_label_still_first(self):
+        self.g.source.wang_matches.return_value = [{"id": 400000001}]
+        self.g.source.nutrients.side_effect = lambda key: {"fii": -2}
+        items = [
+            {"food": "rye", "food_id": 400000001, "quantity": 100, "unit": "g"},
+            {"food": "unclear", "candidate": "something"},
+        ]
+        plan = self.g.clarify(items, goal="fii", memory={})
+        self.assertTrue(all(q["priority"] is None for q in plan["questions"]))
+        self.g.source.find.side_effect = lambda t: [
+            {"id": 400000001, "alert": t == "label"}
+        ]
+        self.g.source.nutrients.side_effect = lambda key: {"kcal": 300}
+        plan = self.g.clarify(items + [{"food": "label"}], memory={})
+        self.assertEqual(plan["questions"][0]["kind"], "label")
+
+    def test_combined_estimate_budget_and_personal_confirmation(self):
+        self.g.source.find.return_value = [{"id": 400000001}]
+        self.g.source.portions.return_value = []
+        item = {"food": "rye", "quantity": 0.2, "unit": "cup", "identified": True}
+
+        def ask(items, memory=None, allow=True):
+            return self.g.clarify(
+                items, share=1, memory=memory or {}, allow_estimates=allow
+            )
+
+        self.assertIsNotNone(ask([item], allow=False)["next_question"])
+        plan = ask([item])
+        self.assertIsNone(plan["next_question"])
+        self.assertEqual(
+            plan["estimates"][0]["batch_grams"], {"low": 24, "median": 25, "high": 28}
+        )
+        self.assertIsNotNone(ask([item, item])["next_question"])
+        self.assertIn("26 g", ask([item], {("rye", "cup"): 130})["next_question"])
+        self.assertFalse(
+            ask([item, {"food": "noise", "candidate": "rye", "deferred": True}])[
+                "estimates"
+            ]
+        )
+        self.g.source.measure.return_value = None
+        self.g.source.portions.return_value = [("1.0  cup", 120)]
+        self.assertIsNone(ask([item])["next_question"])
+        self.g.source.portions.return_value.append(("1 cup", 155))
+        self.assertIsNotNone(ask([item])["next_question"])
+
+    def test_no_contradictory_or_implicit_permissions(self):
+        for args in [
+            {"share": 1, "share_deferred": True},
+            {"allow_estimates": "false"},
+            {"items": [{"food": "unknown", "candidate": "rye", "food_id": 400000001}]},
+            {"items": [{"food": "unknown", "candidate": "rye", "identified": True}]},
+            {"items": [{"food": "rye", "deferred": "no"}]},
+        ]:
+            with self.assertRaises(ValueError):
+                self.g.run("rank_clarifications", {"items": [{"food": "rye"}], **args})

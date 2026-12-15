@@ -5,13 +5,43 @@ only the current owner's relevant measurements, on each call, outside shared cac
 """
 
 import math
+import re
 import threading
 
 from meal_sources import Sources, norm
-from priority import GOALS, rank
+from priority import GOALS, rank, within_budget
 from retrieval import Graph
 
 UNITS = ("cup", "tbsp", "tsp")
+
+
+PORTIONS = {
+    "cup": "cups?",
+    "tsp": r"tsp[s.]?|teaspoons?",
+    "tbsp": r"tbsp[s.]?|tablespoons?",
+}
+
+
+def prompt(q, rows):
+    if q["kind"] == "share":
+        return "About how much of the whole batch did you eat, for example a quarter, half, or all of it?"
+    row = rows[q["pos"]]
+    food = row["term"]
+    if q["kind"] == "label":
+        return f"What serving size does the package for {food} list?"
+    if "candidate" in row:
+        return f"Did you mean {row['candidate']} when you said “{food}”?"
+    if q["kind"] in ("identity", "clarify"):
+        return f"What kind of {food} was it?"
+    if "personal" in row:
+        grams = row["qty"] * row["personal"]["grams"]
+        return f"Was this your usual amount of {food}, about {grams:g} g for {row['qty']:g} {row['unit']}?"
+    if len(q["choices"]) > 1:
+        grams = row["qty"] * row["evidence"]["median"]
+        return f"Did you weigh the {food}, or should I estimate about {grams:g} g for {row['qty']:g} {row['unit']}?"
+    if row["unit"]:
+        return f"Do you know the weight of the {row['qty']:g} {row['unit']} of {food}?"
+    return f"About how much {food} was there?"
 
 
 def positive(x, limit=100000):
@@ -219,25 +249,42 @@ class JournalGraph:
             "basis": "Reference estimates only. Energy in kcal, sodium in mg, other nutrients in g. FII is a weight-scaled raw Wang research value, not an individual prediction. No journal write.",
         }
 
-    def clarify(self, items, goal="kcal", share=None, *, memory):
+    def clarify(
+        self,
+        items,
+        goal="kcal",
+        share=None,
+        *,
+        memory,
+        share_deferred=False,
+        allow_estimates=False,
+    ):
         if (
             not isinstance(items, list)
             or not 1 <= len(items) <= 12
             or goal not in GOALS
         ):
             raise ValueError("Supply one to twelve foods and a supported nutrient.")
+        if type(share_deferred) is not bool or type(allow_estimates) is not bool:
+            raise ValueError("Use boolean planning options.")
         if share is not None:
             positive(share, 1)
+            if share_deferred:
+                raise ValueError("A known fraction cannot also be deferred.")
         rows = []
         questions = []
+        deferred = []
         for i, item in enumerate(items):
             if not isinstance(item, dict) or not item.keys() <= {
                 "food",
                 "food_id",
                 "unit",
                 "quantity",
+                "candidate",
+                "deferred",
+                "identified",
             }:
-                raise ValueError("Use food, optional food_id, unit and quantity.")
+                raise ValueError("Check the food and planning fields.")
             food = term(item.get("food"))
             qty = item.get("quantity")
             unit = item.get("unit")
@@ -245,53 +292,130 @@ class JournalGraph:
                 raise ValueError("Provide both quantity and unit or omit both.")
             if qty is not None:
                 positive(qty)
+            if any(
+                type(item.get(k, False)) is not bool for k in ("deferred", "identified")
+            ):
+                raise ValueError("Use boolean item flags.")
             row = {"term": food, "unit": unit, "qty": qty, "basis": "unknown"}
             rows.append(row)
             choices = ["Leave unknown"]
-            candidates = (
-                self.source.wang_matches(food)
-                if goal == "fii"
-                else self.source.find(food)
-            )
-            if "food_id" not in item:
-                row["matches"] = candidates
-                kind = "identity" if row["matches"] else "clarify"
-            else:
-                key = identifier(item["food_id"])
-                if key < 100000000 or key not in [m["id"] for m in candidates]:
+            # A possible transcription is a question only. Neither the noisy
+            # words nor their proposed correction supply a nutritional profile.
+            if "candidate" in item:
+                if "food_id" in item or item.get("identified"):
                     raise ValueError(
-                        "Select a matching food reference from this name's search results."
+                        "Keep an unconfirmed interpretation separate from a selected food."
                     )
-                row.update(self.reference(key))
-                if any(m.get("alert") for m in candidates if m["id"] == key):
-                    questions.append(
-                        {"kind": "label", "pos": i, "choices": ["Check serving basis"]}
-                    )
-                    continue
-                if unit == "g":
-                    row.update(grams=qty, basis="reported mass")
-                    continue
-                if unit in UNITS:
-                    estimate = self.measure(food, unit, qty, memory=memory)
-                    row["evidence"] = estimate.get("evidence")
-                    if estimate.get("personal_grams_per_unit"):
-                        row["personal"] = {"grams": estimate["personal_grams_per_unit"]}
-                    if "graph_grams" in estimate or "personal" in row:
-                        choices.insert(0, "Confirm estimate")
-                kind = "amount"
-            questions.append({"kind": kind, "pos": i, "choices": choices})
-        if share is None:
+                row.update(candidate=term(item["candidate"]), basis="unresolved")
+                kind = "clarify"
+            else:
+                kind = self._item_question(item, row, goal, memory, choices)
+            if kind is None:
+                continue
+            if item.get("deferred"):
+                deferred.append(i)
+            else:
+                questions.append({"kind": kind, "pos": i, "choices": choices})
+        if share is None and not share_deferred:
             questions.append(
                 {"kind": "share", "pos": None, "choices": ["All", "Half", "Quarter"]}
             )
+        estimates = []
+        if share_deferred:
+            questions = []  # No serving total can be established on this turn.
+        elif (
+            allow_estimates
+            and not deferred
+            and within_budget(questions, rows, self.source, goal, share)
+        ):
+            for q in questions:
+                i = q["pos"]
+                row = rows[i]
+                estimates.append(
+                    {
+                        "index": i,
+                        "food_id": row["id"],
+                        "sites": row["evidence"]["sites"],
+                        "batch_grams": {
+                            k: row["qty"] * row["evidence"][k]
+                            for k in ("low", "median", "high")
+                        },
+                    }
+                )
+            questions = []
         ordered = rank(questions, rows, self.source, goal, share)
+        result = [{"kind": q["kind"], "index": q["pos"], **why} for q, why in ordered]
         return {
             "goal": goal,
-            "questions": [
-                {"kind": q["kind"], "index": q["pos"], **why} for q, why in ordered
-            ],
-            "basis": "Ask the first relevant question. Indices start at zero. Scores are planning heuristics, not confidence or intake.",
+            "next_question": prompt(ordered[0][0], rows) if ordered else None,
+            "questions": result,
+            "unavailable": [i for i, row in enumerate(rows) if row.get("coverage_gap")],
+            "deferred": deferred,
+            "share_deferred": share_deferred,
+            "estimates": estimates,
+            "basis": "Ask only the next question. Replan after an answer. Null means stop. Zero-based indices. Scores compare scenarios only. Deferred details remain unknown. Unavailable means missing reference evidence for this goal. Estimate ranges are for review only.",
         }
+
+    def _item_question(self, item, row, goal, memory, choices):
+        food, unit, qty = row["term"], row["unit"], row["qty"]
+        candidates = (
+            self.source.wang_matches(food) if goal == "fii" else self.source.find(food)
+        )
+        if item.get("identified") and "food_id" not in item and not candidates:
+            # Missing coverage is not a request to identify the same food again.
+            row.update(basis="unresolved", coverage_gap=True)
+            return "amount" if qty is None else None
+        if any(m.get("alert") for m in candidates) and "food_id" not in item:
+            row["basis"] = "unresolved"
+            return "label"
+        if "food_id" in item:
+            key = identifier(item["food_id"])
+            if key < 100000000 or key not in [m["id"] for m in candidates]:
+                raise ValueError(
+                    "Select a matching food reference from this name's search results."
+                )
+        elif (
+            item.get("identified")
+            and len(candidates) == 1
+            and candidates[0]["id"] >= 100000000
+        ):
+            # A single planning profile for an already identified food. Never
+            # choose a profile for ambiguous text or resolve a journal entry.
+            key = candidates[0]["id"]
+        else:
+            row["matches"] = candidates
+            return "identity" if candidates else "clarify"
+        row.update(self.reference(key))
+        if any(m.get("alert") for m in candidates if m["id"] == key):
+            row["basis"] = "unresolved"
+            return "label"
+        if goal not in self.source.nutrients(key):
+            row.update(basis="unresolved", coverage_gap=True)
+            return "amount" if qty is None else None
+        if unit == "g":
+            row.update(grams=qty, low=qty, high=qty, basis="reported mass")
+            return None
+        if unit in UNITS:
+            estimate = self.measure(food, unit, qty, memory=memory)
+            row["evidence"] = estimate.get("evidence")
+            if estimate.get("personal_grams_per_unit"):
+                row["personal"] = {"grams": estimate["personal_grams_per_unit"]}
+            if "graph_grams" in estimate or "personal" in row:
+                choices.insert(0, "Confirm estimate")
+            # Only an unambiguous, exact one-unit reference is comparable.
+            weights = {
+                g
+                for label, g in self.source.portions(key)
+                if re.fullmatch(
+                    rf"1(?:\.0+)?\s+(?:{PORTIONS[unit]})", label.strip(), re.IGNORECASE
+                )
+            }
+            if len(weights) == 1:
+                row["standard"] = weights.pop()
+                if not row["evidence"] and "personal" not in row:
+                    row.update(grams=qty * row["standard"], basis="reference estimate")
+                    return None
+        return "amount"
 
     def run(self, name, args, memory=None):
         operations = {

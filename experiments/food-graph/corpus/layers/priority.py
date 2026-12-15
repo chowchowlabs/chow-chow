@@ -73,16 +73,23 @@ def rank(questions, rows, sources, goal, share):
         return []
     inputs = [scenarios(row, sources, goal) for row in rows]
     mean_share = share if share is not None else fmean(SHARES)
+    # The share affects every food together. Use the supported subtotal as a
+    # lower bound on the share effect for nonnegative nutrients only. A signed
+    # missing contribution could cancel the entire subtotal.
+    supported = [x for x in inputs if x]
+    partial = len(supported) != len(inputs)
+    batch = sum(fmean(x) for x in supported)
+    portions = (
+        [s * batch for s in SHARES]
+        if supported and (not partial or goal != "fii")
+        else []
+    )
     ranked = []
     for q in questions:
         kind, pos = q["kind"], q["pos"]
         row = rows[pos] if pos is not None else {}
         label = "Batch fraction" if pos is None else row["term"] + " · " + kind
-        values = (
-            ([s * sum(fmean(x) for x in inputs) for s in SHARES] if all(inputs) else [])
-            if pos is None
-            else [x * mean_share for x in inputs[pos]]
-        )
+        values = portions if pos is None else [x * mean_share for x in inputs[pos]]
         chance, effort = COST.get(kind, (None, None))
         if kind == "amount" and len(q["choices"]) > 1:
             chance, effort = 0.85, 1
@@ -103,16 +110,34 @@ def rank(questions, rows, sources, goal, share):
             variance = pvariance(values)
             priority = variance * chance / effort
             reason = f"Possible contribution {min(values):.3g} to {max(values):.3g} {GOALS[goal][0]} across {len(values)} scenarios."
-        # Safety and identity prerequisites first. Unknown is never treated as zero.
-        tier = (
-            3
-            if kind == "label"
-            else 2
-            if kind in ("type", "clarify")
-            else 1
-            if priority is None and kind != "share"
-            else 0
-        )
+        if kind == "share" and partial and values:
+            reason = (
+                f"Portion scales the entire batch. Only {len(supported)} of "
+                f"{len(inputs)} foods support this comparison. " + reason
+            )
+        # Keep label conflicts first. Even with missing profiles a meaningful
+        # share can unlock more than resolving an individual ingredient.
+        if kind == "label":
+            tier = 4
+        elif (
+            kind == "share"
+            and partial
+            and (
+                (values and max(values) - min(values) > GOALS[goal][1])
+                or any(r.get("coverage_gap") for r in rows)
+            )
+        ):
+            # A catalog gap has no numeric upper bound. The portion is still
+            # required for intake, even when the subtotal cannot be scored.
+            tier = 3
+            if any(r.get("coverage_gap") for r in rows):
+                reason = "The fraction eaten is needed for intake. Missing reference data limits the comparison."
+        elif kind in ("type", "clarify"):
+            tier = 2
+        elif priority is None and kind != "share":
+            tier = 1
+        else:
+            tier = 0
         ranked.append(
             (
                 tier,
