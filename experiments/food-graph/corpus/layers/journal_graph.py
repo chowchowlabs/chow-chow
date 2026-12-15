@@ -28,6 +28,17 @@ def identifier(key):
     return key
 
 
+def sourcing(row):
+    # Only the FDC and branded partitions encode a FoodData Central identifier.
+    # Survey codes, aliases, published scores and recipe IDs are separate namespaces.
+    key = row["id"]
+    if row["kind"] == "fdc" and 400000000 < key < 500000000:
+        return {**row, "source_fdc_id": key - 400000000}
+    if row["kind"] == "branded" and 800000000 < key < 900000000:
+        return {**row, "source_fdc_id": key - 800000000}
+    return row
+
+
 def term(text):
     if not isinstance(text, str) or not 1 <= len(text.strip()) <= 120 or not norm(text):
         raise ValueError("Use a short food name or barcode.")
@@ -50,7 +61,7 @@ class JournalGraph:
         if not hit:
             raise ValueError("Unknown graph ID. Search again.")
         name, kind = hit[0]
-        return {"id": key, "name": name[:180], "kind": kind}
+        return sourcing({"id": key, "name": name[:180], "kind": kind})
 
     def search(self, query, scope="food"):
         text = term(query)
@@ -71,7 +82,7 @@ class JournalGraph:
         else:
             raise ValueError("Unsupported graph search scope.")
         return {
-            "matches": [{**r, "name": r["name"][:180]} for r in hits[:8]],
+            "matches": [sourcing({**r, "name": r["name"][:180]}) for r in hits[:8]],
             "basis": "Candidate graph IDs only. Verify identity, preparation and serving basis. Graph IDs are not journal FDC IDs.",
         }
 

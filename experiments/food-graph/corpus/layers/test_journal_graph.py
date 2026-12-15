@@ -52,6 +52,16 @@ class GraphTests(unittest.TestCase):
             self.g.calculate([{"food_id": 22, "servings": 2}])["totals"]["kcal"], 400
         )
 
+    def test_survey_codes_are_not_fdc_ids(self):
+        self.g.source.find.return_value = [
+            {"id": 263107010, "kind": "survey", "name": "Banana, raw"},
+            {"id": 400173944, "kind": "fdc", "name": "Bananas, raw"},
+        ]
+        survey, fdc = self.g.search("raw banana")["matches"]
+        self.assertNotIn("source_fdc_id", survey)
+        self.assertEqual(fdc["source_fdc_id"], 173944)
+        self.assertEqual(self.g.reference(400173944)["source_fdc_id"], 173944)
+
     def test_bounds_and_cycles(self):
         self.g.graph.paths.return_value = [[200000001, "Self", 100]]
         self.assertEqual(len(self.g.expand(200000001, 3)["edges"]), 1)
