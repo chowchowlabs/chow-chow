@@ -67,7 +67,7 @@ def scenarios(row, sources, goal):
     return [v * m / 100 for m in masses]
 
 
-def rank(questions, rows, sources, goal, share):
+def rank(questions, rows, sources, goal, share, *, answers=None):
     """Score by Var(E[total | answer]) under independent, equiprobable scenarios."""
     if not questions:
         return []
@@ -99,6 +99,12 @@ def rank(questions, rows, sources, goal, share):
             and q["choices"][0].startswith("Your saved")
         ):
             chance, effort = 0.95, 1
+        # Three prior observations keep one response from dominating a decision.
+        # The caller supplies only recent, classified replies to delivered questions.
+        history = (answers or {}).get((row.get("term", ""), q.get("form", kind)))
+        if history and chance is not None:
+            success, attempts = history
+            chance = (3 * chance + success) / (3 + attempts)
         priority = None
         if kind == "label":
             reason = "Check a possible serving mismatch before estimating."
@@ -138,12 +144,19 @@ def rank(questions, rows, sources, goal, share):
             tier = 1
         else:
             tier = 0
+        learned = {}
+        if history and chance is not None:
+            learned["replies"] = {"answered": success, "observed": attempts}
+            reason += (
+                f" Answered {success} of {attempts} recent questions of this kind."
+            )
         ranked.append(
             (
                 tier,
                 priority if priority is not None else -1,
                 q,
                 {
+                    **learned,
                     "label": label,
                     "reason": reason,
                     "priority": priority,

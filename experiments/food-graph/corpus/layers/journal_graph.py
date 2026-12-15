@@ -22,6 +22,18 @@ PORTIONS = {
 }
 
 
+def estimate_text(grams):
+    return str(round(grams)) if grams >= 10 else f"{grams:.2g}"
+
+
+def portion_text(qty, unit):
+    # Keep common household measures readable in short spoken questions.
+    whole = int(qty)
+    fraction = {0.25: "¼", 0.5: "½", 0.75: "¾"}.get(qty - whole)
+    amount = (str(whole) if whole else "") + fraction if fraction else f"{qty:g}"
+    return f"{amount} {unit}"
+
+
 def prompt(q, rows):
     if q["kind"] == "share":
         return "About how much of the whole batch did you eat, for example a quarter, half, or all of it?"
@@ -33,14 +45,25 @@ def prompt(q, rows):
         return f"What ingredient did you mean by “{food}”?"
     if q["kind"] in ("identity", "clarify"):
         return f"What kind of {food} was it?"
+    if q.get("form") == "usual":
+        habit = row["usual"]
+        portion = portion_text(habit["quantity"], habit["unit"])
+        if "with_food" in habit:
+            return f"Was it {portion} of {food} with {habit['with_food']} again, or was today different?"
+        return f"Was it {portion} of {food} like the last three times, or a different amount?"
+    if q.get("form") == "estimate":
+        grams = row["qty"] * row["evidence"]["median"]
+        return f"Should I estimate about {estimate_text(grams)} g for the {food}, or leave the weight open?"
     if "personal" in row:
         grams = row["qty"] * row["personal"]["grams"]
-        return f"Was this your usual amount of {food}, about {grams:g} g for {row['qty']:g} {row['unit']}?"
+        return f"Was this your usual amount of {food}, about {grams:g} g for {portion_text(row['qty'], row['unit'])}?"
     if len(q["choices"]) > 1:
         grams = row["qty"] * row["evidence"]["median"]
-        return f"Did you weigh the {food}, or should I estimate about {grams:g} g for {row['qty']:g} {row['unit']}?"
+        return f"Did you weigh the {food}, or should I estimate about {estimate_text(grams)} g for {portion_text(row['qty'], row['unit'])}?"
     if row["unit"]:
-        return f"Do you know the weight of the {row['qty']:g} {row['unit']} of {food}?"
+        return f"Do you know the weight of the {portion_text(row['qty'], row['unit'])} of {food}?"
+    if q.get("direct"):
+        return f"What portion of {food} did you have?"
     return f"About how much {food} was there?"
 
 
@@ -256,6 +279,8 @@ class JournalGraph:
         share=None,
         *,
         memory,
+        profile=None,
+        direct=False,
         share_deferred=False,
         allow_estimates=False,
     ):
@@ -271,6 +296,10 @@ class JournalGraph:
             positive(share, 1)
             if share_deferred:
                 raise ValueError("A known fraction cannot also be deferred.")
+        if type(direct) is not bool or (direct and share != 1):
+            raise ValueError("Use direct only for a personal serving with share 1.")
+        profile = profile or {}
+        answers = profile.get("answers", {})
         rows = []
         questions = []
         deferred = []
@@ -316,7 +345,34 @@ class JournalGraph:
             if item.get("deferred"):
                 deferred.append(i)
             else:
-                questions.append({"kind": kind, "pos": i, "choices": choices})
+                form = kind
+                if kind == "amount":
+                    if "personal" in row:
+                        form = "measurement"
+                    elif unit:
+                        form = "weight"
+                    elif direct and "id" in row and not row.get("coverage_gap"):
+                        usual = profile.get("habits", {}).get(food)
+                        if usual and (
+                            usual["fdc"] is None
+                            or usual["fdc"] == row.get("source_fdc_id")
+                        ):
+                            row["usual"] = {
+                                k: usual[k] for k in ("quantity", "unit", "count")
+                            }
+                            if "with_food" in usual:
+                                row["usual"]["with_food"] = usual["with_food"]
+                            form = "usual"
+                            choices.insert(0, "Confirm previous portion")
+                questions.append(
+                    {
+                        "kind": kind,
+                        "pos": i,
+                        "choices": choices,
+                        "form": form,
+                        "direct": direct,
+                    }
+                )
         if share is None and not share_deferred:
             questions.append(
                 {"kind": "share", "pos": None, "choices": ["All", "Half", "Quarter"]}
@@ -344,8 +400,29 @@ class JournalGraph:
                     }
                 )
             questions = []
-        ordered = rank(questions, rows, self.source, goal, share)
-        result = [{"kind": q["kind"], "index": q["pos"], **why} for q, why in ordered]
+        if len(questions) == 1 and questions[0].get("form") == "weight":
+            q = questions[0]
+            row = rows[q["pos"]]
+            ok, seen = answers.get((row["term"], "weight"), (0, 0))
+            if seen >= 2 and ok * 2 < seen and len(q["choices"]) > 1:
+                q["form"] = "estimate"
+        ordered = rank(questions, rows, self.source, goal, share, answers=answers)
+        result = []
+        for q, why in ordered:
+            pos = q["pos"]
+            entry = {"kind": q["kind"], "index": pos, **why}
+            if q["kind"] == "amount":
+                entry["form"] = q["form"]
+                if q["form"] == "usual":
+                    entry["usual"] = rows[pos]["usual"]
+                    entry["reason"] = (
+                        "Confirm a recurring logged portion before using it."
+                    )
+                if q["form"] == "estimate":
+                    entry["reason"] = (
+                        "Recent weight questions often went unanswered. Offer an optional estimate."
+                    )
+            result.append(entry)
         return {
             "goal": goal,
             "next_question": prompt(ordered[0][0], rows) if ordered else None,
@@ -418,7 +495,7 @@ class JournalGraph:
                     return None
         return "amount"
 
-    def run(self, name, args, memory=None):
+    def run(self, name, args, memory=None, *, profile=None):
         operations = {
             "search_food_graph": self.search,
             "expand_food": self.expand,
@@ -427,13 +504,20 @@ class JournalGraph:
             "calculate_nutrition": self.calculate,
             "rank_clarifications": self.clarify,
         }
-        if name not in operations or not isinstance(args, dict) or "memory" in args:
+        if (
+            name not in operations
+            or not isinstance(args, dict)
+            or "memory" in args
+            or "profile" in args
+        ):
             raise ValueError("Unknown graph operation or invalid arguments.")
         scope = (
             {"memory": memory or {}}
             if name in ("estimate_quantity", "rank_clarifications")
             else {}
         )
+        if name == "rank_clarifications":
+            scope["profile"] = profile
         with self.lock:
             try:
                 return operations[name](**args, **scope)

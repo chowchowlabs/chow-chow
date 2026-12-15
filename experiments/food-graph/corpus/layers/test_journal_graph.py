@@ -188,3 +188,46 @@ class GraphTests(unittest.TestCase):
         ]:
             with self.assertRaises(ValueError):
                 self.g.run("rank_clarifications", {"items": [{"food": "rye"}], **args})
+
+    def test_history_can_change_order_but_never_supplies_intake(self):
+        self.g.source.find.return_value = [{"id": 400000001}]
+        self.g.source.portions.return_value = []
+        a = {"food": "rye", "identified": True, "unit": "cup", "quantity": 1}
+        b = {**a, "food": "wheat", "quantity": 0.9}
+        args = {"items": [a, b], "share": 1, "direct": True}
+        profile = {"answers": {("rye", "weight"): (0, 3), ("wheat", "weight"): (2, 2)}}
+        personalized = self.g.run("rank_clarifications", args, profile=profile)
+        self.assertEqual(personalized["questions"][0]["index"], 1)
+        self.assertGreater(personalized["questions"][0]["chance"], 0.85)
+        self.assertEqual(
+            self.g.run("rank_clarifications", args)["questions"][0]["index"], 0
+        )
+        with self.assertRaises(ValueError):
+            self.g.run("rank_clarifications", {**args, "profile": profile})
+        args["items"] = [a]
+        offer = self.g.run("rank_clarifications", args, profile=profile)
+        self.assertIn("leave the weight open", offer["next_question"])
+        self.assertEqual(offer["estimates"], [])
+        args["items"] = [{**a, "unit": "g", "quantity": 80}]
+        self.assertIsNone(
+            self.g.run("rank_clarifications", args, profile=profile)["next_question"]
+        )
+
+    def test_usual_is_only_for_direct_missing_compatible_portions(self):
+        self.g.source.find.return_value = [{"id": 400000001}]
+        prior = {"quantity": 0.5, "unit": "cup", "count": 3, "fdc": 1}
+        item = {"food": "rye", "identified": True}
+
+        def ask(**kwargs):
+            return self.g.clarify(
+                [item], share=1, memory={}, profile={"habits": {"rye": prior}}, **kwargs
+            )
+
+        self.assertEqual(ask()["questions"][0]["form"], "amount")
+        self.assertIn("½ cup", ask(direct=True)["next_question"])
+        prior["fdc"] = 2
+        self.assertNotIn("usual", ask(direct=True)["questions"][0])
+        with self.assertRaises(ValueError):
+            self.g.clarify([item], share=0.5, direct=True, memory={})
+        item.update(identified=False, unclear=True)
+        self.assertEqual(ask(direct=True)["questions"][0]["kind"], "clarify")
