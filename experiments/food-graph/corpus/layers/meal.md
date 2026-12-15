@@ -70,3 +70,11 @@ node corpus/layers/meal_browser.mjs
 ```
 
 The browser test requires an empty disposable profile. It exercises a measured correction, explicit recall, forgetting, meal replay, incomplete logging, dark appearance and an enlarged 320-pixel layout. CLI conversations and isolation checks use throwaway directories.
+
+## Journal MCP integration
+
+The Codex journal can import [journal_graph.py](journal_graph.py) directly from this directory. It opens the published LadybugDB and DuckDB files read-only. Only the journal API process needs this Python directory on its import path and the snapshot mount. The conversation model chooses the next operation. No Haiku, Ollama, extra HTTP server, SQL from the model or personal journal files are needed.
+
+`JournalGraph(root).run(name, args, memory)` accepts six bounded operations. Search returns candidate graph IDs. Expansion follows at most three levels and 32 links. Similarity compares measured nutrient neighbors, observed recipe variants or alias evidence. Quantity estimates use the central range of host medians. Nutrition scales a chosen source profile by grams or measured recipe servings and withholds any incomplete nutrient total. Clarification uses the same one-step planner as the meal lab. Graph IDs and journal FDC IDs have separate namespaces.
+
+The caller supplies an optional per-request map of normalized food name and household unit to personal grams per unit. No owner identifier enters the shared graph. The journal gateway owns the seventh tool for explicit measurement consent and forgetting. Neither graph search nor the research score authorizes a journal write.
