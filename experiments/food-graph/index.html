@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Food graph · Chow Chow</title>
+    <link rel="icon" href="/chow-chow-mark.svg" />
+    <link rel="stylesheet" href="/theme-tokens.css" />
+    <link rel="stylesheet" href="/components.css" />
+    <link rel="stylesheet" href="/lab.css" />
+  </head>
+  <body>
+    <main id="main">
+      <header>
+        <div class="brand">
+          <img src="/chow-chow-mark.svg" alt="" width="40" height="40" />Chow Chow <span>Food graph</span>
+        </div>
+        <div class="tools">
+          <label
+            >Local profile
+            <select id="profile">
+              <option>Demo A</option>
+              <option>Demo B</option>
+            </select></label
+          ><button id="expand" aria-controls="extension" aria-expanded="true">Graph growth</button>
+        </div>
+      </header>
+      <section id="extension" aria-live="polite"></section>
+      <section class="intro">
+        <h1>Ask about the food</h1>
+        <form id="ask">
+          <input
+            id="question"
+            required
+            maxlength="1000"
+            autocomplete="off"
+            aria-label="Describe food or ask about the graph"
+            placeholder="Describe a meal or ask what changed"
+          /><button class="solid" type="submit">Ask</button>
+        </form>
+        <div id="examples" class="pills"></div>
+        <div id="status" role="status"></div>
+      </section>
+
+      <div class="workspace">
+        <aside>
+          <div class="between">
+            <h2>Library</h2>
+            <span id="stats"></span>
+          </div>
+          <div class="view-switch" id="layer">
+            <button data-scope="both">All</button><button data-scope="reference">Archive</button
+            ><button data-scope="private">Mine</button>
+          </div>
+          <input
+            id="filter"
+            type="search"
+            placeholder="Find a recipe or ingredient"
+            aria-label="Filter library"
+          />
+          <div id="library"></div>
+        </aside>
+        <article>
+          <section id="answer" hidden></section>
+          <div id="detail"></div>
+        </article>
+      </div>
+      <footer>
+        <span id="model"></span><span>Demo profiles share this browser. Use fictional data only.</span>
+      </footer>
+    </main>
+    <script type="module" src="/app.mjs"></script>
+  </body>
+</html>

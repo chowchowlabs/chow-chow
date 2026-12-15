@@ -1,0 +1,1804 @@
+{
+  "release": "90f1e9aebb56fecb",
+  "initialCount": 10,
+  "units": {
+    "Energy": "kcal",
+    "Protein": "g",
+    "Carbohydrate": "g",
+    "Fat": "g",
+    "Fiber": "g",
+    "Sodium": "mg",
+    "Iron": "mg",
+    "Calcium": "mg",
+    "Potassium": "mg",
+    "Saturated fat": "g",
+    "Sugars": "g"
+  },
+  "foods": {
+    "avocado": {
+      "fdc": 171705,
+      "description": "Avocados, raw, all commercial varieties",
+      "aliases": [],
+      "grams": {
+        "each": 201
+      },
+      "per100g": {
+        "Energy": 160.0,
+        "Protein": 2.0,
+        "Carbohydrate": 8.53,
+        "Fat": 14.66,
+        "Fiber": 6.7,
+        "Sodium": 7.0,
+        "Iron": 0.55,
+        "Calcium": 12.0,
+        "Potassium": 485.0,
+        "Saturated fat": 2.126,
+        "Sugars": 0.66
+      }
+    },
+    "lime juice": {
+      "fdc": 168156,
+      "description": "Lime juice, raw",
+      "aliases": [
+        "lime"
+      ],
+      "grams": {
+        "cup": 242,
+        "fruit": 44
+      },
+      "per100g": {
+        "Energy": 25.0,
+        "Protein": 0.42,
+        "Carbohydrate": 8.42,
+        "Fat": 0.07,
+        "Fiber": 0.4,
+        "Sodium": 2.0,
+        "Iron": 0.09,
+        "Calcium": 14.0,
+        "Potassium": 117.0,
+        "Saturated fat": 0.008,
+        "Sugars": 1.69
+      }
+    },
+    "cumin": {
+      "fdc": 170923,
+      "description": "Spices, cumin seed",
+      "aliases": [],
+      "grams": {
+        "tsp": 2.1
+      },
+      "per100g": {
+        "Energy": 375.0,
+        "Protein": 17.81,
+        "Carbohydrate": 44.24,
+        "Fat": 22.27,
+        "Fiber": 10.5,
+        "Sodium": 168.0,
+        "Iron": 66.36,
+        "Calcium": 931.0,
+        "Potassium": 1788.0,
+        "Saturated fat": 1.535,
+        "Sugars": 2.25
+      }
+    },
+    "salt": {
+      "fdc": 173468,
+      "description": "Salt, table",
+      "aliases": [],
+      "grams": {
+        "tsp": 6
+      },
+      "per100g": {
+        "Energy": 0.0,
+        "Protein": 0.0,
+        "Carbohydrate": 0.0,
+        "Fat": 0.0,
+        "Fiber": 0.0,
+        "Sodium": 38758.0,
+        "Iron": 0.33,
+        "Calcium": 24.0,
+        "Potassium": 8.0,
+        "Saturated fat": 0.0,
+        "Sugars": 0.0
+      }
+    },
+    "cayenne pepper": {
+      "fdc": 170932,
+      "description": "Spices, pepper, red or cayenne",
+      "aliases": [],
+      "grams": {
+        "tsp": 1.8
+      },
+      "per100g": {
+        "Energy": 318.0,
+        "Protein": 12.01,
+        "Carbohydrate": 56.63,
+        "Fat": 17.27,
+        "Fiber": 27.2,
+        "Sodium": 30.0,
+        "Iron": 7.8,
+        "Calcium": 148.0,
+        "Potassium": 2014.0,
+        "Saturated fat": 3.26,
+        "Sugars": 10.34
+      }
+    },
+    "onion": {
+      "fdc": 170000,
+      "description": "Onions, raw",
+      "aliases": [
+        "red onion",
+        "white onion"
+      ],
+      "grams": {
+        "cup": 160,
+        "small": 70,
+        "each": 110
+      },
+      "per100g": {
+        "Energy": 40.0,
+        "Protein": 1.1,
+        "Carbohydrate": 9.34,
+        "Fat": 0.1,
+        "Fiber": 1.7,
+        "Sodium": 4.0,
+        "Iron": 0.21,
+        "Calcium": 23.0,
+        "Potassium": 146.0,
+        "Saturated fat": 0.042,
+        "Sugars": 4.24
+      }
+    },
+    "garlic": {
+      "fdc": 169230,
+      "description": "Garlic, raw",
+      "aliases": [],
+      "grams": {
+        "clove": 3,
+        "tsp": 2.8
+      },
+      "per100g": {
+        "Energy": 149.0,
+        "Protein": 6.36,
+        "Carbohydrate": 33.06,
+        "Fat": 0.5,
+        "Fiber": 2.1,
+        "Sodium": 17.0,
+        "Iron": 1.7,
+        "Calcium": 181.0,
+        "Potassium": 401.0,
+        "Saturated fat": 0.089,
+        "Sugars": 1.0
+      }
+    },
+    "tomato": {
+      "fdc": 170457,
+      "description": "Tomatoes, red, ripe, raw, year round average",
+      "aliases": [
+        "tomatoes"
+      ],
+      "grams": {
+        "cup": 180,
+        "each": 123
+      },
+      "per100g": {
+        "Energy": 18.0,
+        "Protein": 0.88,
+        "Carbohydrate": 3.89,
+        "Fat": 0.2,
+        "Fiber": 1.2,
+        "Sodium": 5.0,
+        "Iron": 0.27,
+        "Calcium": 10.0,
+        "Potassium": 237.0,
+        "Saturated fat": 0.028,
+        "Sugars": 2.63
+      }
+    },
+    "cilantro": {
+      "fdc": 169997,
+      "description": "Coriander (cilantro) leaves, raw",
+      "aliases": [
+        "coriander leaves"
+      ],
+      "grams": {
+        "cup": 16
+      },
+      "per100g": {
+        "Energy": 23.0,
+        "Protein": 2.13,
+        "Carbohydrate": 3.67,
+        "Fat": 0.52,
+        "Fiber": 2.8,
+        "Sodium": 46.0,
+        "Iron": 1.77,
+        "Calcium": 67.0,
+        "Potassium": 521.0,
+        "Saturated fat": 0.014,
+        "Sugars": 0.87
+      }
+    },
+    "jalapeño": {
+      "fdc": 168576,
+      "description": "Peppers, jalapeno, raw",
+      "aliases": [
+        "jalapeno"
+      ],
+      "grams": {
+        "each": 14
+      },
+      "per100g": {
+        "Energy": 29.0,
+        "Protein": 0.91,
+        "Carbohydrate": 6.5,
+        "Fat": 0.37,
+        "Fiber": 2.8,
+        "Sodium": 3.0,
+        "Iron": 0.25,
+        "Calcium": 12.0,
+        "Potassium": 248.0,
+        "Saturated fat": 0.092,
+        "Sugars": 4.12
+      }
+    },
+    "butter": {
+      "fdc": 173430,
+      "description": "Butter, without salt",
+      "aliases": [
+        "unsalted butter"
+      ],
+      "grams": {
+        "tbsp": 14.2,
+        "cup": 227
+      },
+      "per100g": {
+        "Energy": 717.0,
+        "Protein": 0.85,
+        "Carbohydrate": 0.06,
+        "Fat": 81.11,
+        "Fiber": 0.0,
+        "Sodium": 11.0,
+        "Iron": 0.02,
+        "Calcium": 24.0,
+        "Potassium": 24.0,
+        "Saturated fat": 50.489,
+        "Sugars": 0.06
+      }
+    },
+    "milk": {
+      "fdc": 171265,
+      "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+      "aliases": [
+        "whole milk"
+      ],
+      "grams": {
+        "cup": 244,
+        "tbsp": 15
+      },
+      "per100g": {
+        "Energy": 61.0,
+        "Protein": 3.15,
+        "Carbohydrate": 4.8,
+        "Fat": 3.25,
+        "Fiber": 0.0,
+        "Sodium": 43.0,
+        "Iron": 0.03,
+        "Calcium": 113.0,
+        "Potassium": 132.0,
+        "Saturated fat": 1.865,
+        "Sugars": 5.05
+      }
+    },
+    "egg": {
+      "fdc": 171287,
+      "description": "Egg, whole, raw, fresh",
+      "aliases": [
+        "eggs"
+      ],
+      "grams": {
+        "each": 50
+      },
+      "per100g": {
+        "Energy": 143.0,
+        "Protein": 12.56,
+        "Carbohydrate": 0.72,
+        "Fat": 9.51,
+        "Fiber": 0.0,
+        "Sodium": 142.0,
+        "Iron": 1.75,
+        "Calcium": 56.0,
+        "Potassium": 138.0,
+        "Saturated fat": 3.126,
+        "Sugars": 0.37
+      }
+    },
+    "sugar": {
+      "fdc": 169655,
+      "description": "Sugars, granulated",
+      "aliases": [],
+      "grams": {
+        "cup": 200,
+        "tsp": 4.2
+      },
+      "per100g": {
+        "Energy": 387.0,
+        "Protein": 0.0,
+        "Carbohydrate": 99.98,
+        "Fat": 0.0,
+        "Fiber": 0.0,
+        "Sodium": 1.0,
+        "Iron": 0.05,
+        "Calcium": 1.0,
+        "Potassium": 2.0,
+        "Saturated fat": 0.0,
+        "Sugars": 99.8
+      }
+    },
+    "banana": {
+      "fdc": 173944,
+      "description": "Bananas, raw",
+      "aliases": [],
+      "grams": {
+        "each": 118
+      },
+      "per100g": {
+        "Energy": 89.0,
+        "Protein": 1.09,
+        "Carbohydrate": 22.84,
+        "Fat": 0.33,
+        "Fiber": 2.6,
+        "Sodium": 1.0,
+        "Iron": 0.26,
+        "Calcium": 5.0,
+        "Potassium": 358.0,
+        "Saturated fat": 0.112,
+        "Sugars": 12.23
+      }
+    },
+    "cinnamon": {
+      "fdc": 171320,
+      "description": "Spices, cinnamon, ground",
+      "aliases": [],
+      "grams": {
+        "tsp": 2.6
+      },
+      "per100g": {
+        "Energy": 247.0,
+        "Protein": 3.99,
+        "Carbohydrate": 80.59,
+        "Fat": 1.24,
+        "Fiber": 53.1,
+        "Sodium": 10.0,
+        "Iron": 8.32,
+        "Calcium": 1002.0,
+        "Potassium": 431.0,
+        "Saturated fat": 0.345,
+        "Sugars": 2.17
+      }
+    },
+    "flour": {
+      "fdc": 168894,
+      "description": "Wheat flour, white, all-purpose, enriched, bleached",
+      "aliases": [
+        "plain flour",
+        "all purpose flour"
+      ],
+      "grams": {
+        "cup": 125
+      },
+      "per100g": {
+        "Energy": 364.0,
+        "Protein": 10.33,
+        "Carbohydrate": 76.31,
+        "Fat": 0.98,
+        "Fiber": 2.7,
+        "Sodium": 2.0,
+        "Iron": 4.64,
+        "Calcium": 15.0,
+        "Potassium": 107.0,
+        "Saturated fat": 0.155,
+        "Sugars": 0.27
+      }
+    },
+    "baking powder": {
+      "fdc": 172803,
+      "description": "Leavening agents, baking powder, double-acting, sodium aluminum sulfate",
+      "aliases": [],
+      "grams": {
+        "tsp": 4.6
+      },
+      "per100g": {
+        "Energy": 53.0,
+        "Protein": 0.0,
+        "Carbohydrate": 27.7,
+        "Fat": 0.0,
+        "Fiber": 0.2,
+        "Sodium": 10600.0,
+        "Iron": 11.02,
+        "Calcium": 5876.0,
+        "Potassium": 20.0,
+        "Saturated fat": 0.0,
+        "Sugars": 0.0
+      }
+    },
+    "tahini": {
+      "fdc": 170189,
+      "description": "Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)",
+      "aliases": [
+        "sesame paste"
+      ],
+      "grams": {
+        "tbsp": 15
+      },
+      "per100g": {
+        "Energy": 595.0,
+        "Protein": 17.0,
+        "Carbohydrate": 21.19,
+        "Fat": 53.76,
+        "Fiber": 9.3,
+        "Sodium": 115.0,
+        "Iron": 8.95,
+        "Calcium": 426.0,
+        "Potassium": 414.0,
+        "Saturated fat": 7.529,
+        "Sugars": 0.49
+      }
+    },
+    "lemon juice": {
+      "fdc": 167747,
+      "description": "Lemon juice, raw",
+      "aliases": [
+        "lemon"
+      ],
+      "grams": {
+        "cup": 244,
+        "fruit": 48
+      },
+      "per100g": {
+        "Energy": 22.0,
+        "Protein": 0.35,
+        "Carbohydrate": 6.9,
+        "Fat": 0.24,
+        "Fiber": 0.3,
+        "Sodium": 1.0,
+        "Iron": 0.08,
+        "Calcium": 6.0,
+        "Potassium": 103.0,
+        "Saturated fat": 0.04,
+        "Sugars": 2.52
+      }
+    },
+    "chickpeas": {
+      "fdc": 173757,
+      "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "aliases": [
+        "chickpea",
+        "garbanzo beans"
+      ],
+      "grams": {
+        "cup": 164
+      },
+      "per100g": {
+        "Energy": 164.0,
+        "Protein": 8.86,
+        "Carbohydrate": 27.42,
+        "Fat": 2.59,
+        "Fiber": 7.6,
+        "Sodium": 7.0,
+        "Iron": 2.89,
+        "Calcium": 49.0,
+        "Potassium": 291.0,
+        "Saturated fat": 0.269,
+        "Sugars": 4.8
+      }
+    },
+    "olive oil": {
+      "fdc": 171413,
+      "description": "Oil, olive, salad or cooking",
+      "aliases": [
+        "extra virgin olive oil"
+      ],
+      "grams": {
+        "tbsp": 13.5,
+        "tsp": 4.5
+      },
+      "per100g": {
+        "Energy": 884.0,
+        "Protein": 0.0,
+        "Carbohydrate": 0.0,
+        "Fat": 100.0,
+        "Fiber": 0.0,
+        "Sodium": 2.0,
+        "Iron": 0.56,
+        "Calcium": 1.0,
+        "Potassium": 1.0,
+        "Saturated fat": 13.808,
+        "Sugars": 0.0
+      }
+    },
+    "red bell pepper": {
+      "fdc": 170108,
+      "description": "Peppers, sweet, red, raw",
+      "aliases": [],
+      "grams": {
+        "each": 119
+      },
+      "per100g": {
+        "Energy": 26.0,
+        "Protein": 0.99,
+        "Carbohydrate": 6.03,
+        "Fat": 0.3,
+        "Fiber": 2.1,
+        "Sodium": 4.0,
+        "Iron": 0.43,
+        "Calcium": 7.0,
+        "Potassium": 211.0,
+        "Saturated fat": 0.059,
+        "Sugars": 4.2
+      }
+    },
+    "paprika": {
+      "fdc": 171329,
+      "description": "Spices, paprika",
+      "aliases": [],
+      "grams": {
+        "tsp": 2.3
+      },
+      "per100g": {
+        "Energy": 282.0,
+        "Protein": 14.14,
+        "Carbohydrate": 53.99,
+        "Fat": 12.89,
+        "Fiber": 34.9,
+        "Sodium": 68.0,
+        "Iron": 21.14,
+        "Calcium": 229.0,
+        "Potassium": 2280.0,
+        "Saturated fat": 2.14,
+        "Sugars": 10.34
+      }
+    },
+    "black pepper": {
+      "fdc": 170931,
+      "description": "Spices, pepper, black",
+      "aliases": [],
+      "grams": {
+        "tsp": 2.3
+      },
+      "per100g": {
+        "Energy": 251.0,
+        "Protein": 10.39,
+        "Carbohydrate": 63.95,
+        "Fat": 3.26,
+        "Fiber": 25.3,
+        "Sodium": 20.0,
+        "Iron": 9.71,
+        "Calcium": 443.0,
+        "Potassium": 1329.0,
+        "Saturated fat": 1.392,
+        "Sugars": 0.64
+      }
+    },
+    "oats": {
+      "fdc": 173904,
+      "description": "Cereals, oats, regular and quick, not fortified, dry",
+      "aliases": [
+        "rolled oats",
+        "quick oats"
+      ],
+      "grams": {
+        "cup": 81
+      },
+      "per100g": {
+        "Energy": 379.0,
+        "Protein": 13.15,
+        "Carbohydrate": 67.7,
+        "Fat": 6.52,
+        "Fiber": 10.1,
+        "Sodium": 6.0,
+        "Iron": 4.25,
+        "Calcium": 52.0,
+        "Potassium": 362.0,
+        "Saturated fat": 1.11,
+        "Sugars": 0.99
+      }
+    },
+    "Greek yogurt": {
+      "fdc": 171304,
+      "description": "Yogurt, Greek, plain, whole milk",
+      "aliases": [
+        "Greek yoghurt"
+      ],
+      "grams": {
+        "cup": 245
+      },
+      "per100g": {
+        "Energy": 97.0,
+        "Protein": 9.0,
+        "Carbohydrate": 3.98,
+        "Fat": 5.0,
+        "Fiber": 0.0,
+        "Sodium": 35.0,
+        "Iron": 0.0,
+        "Calcium": 100.0,
+        "Potassium": 141.0,
+        "Saturated fat": 2.395,
+        "Sugars": 4.0
+      }
+    },
+    "peanut butter": {
+      "fdc": 172470,
+      "description": "Peanut butter, smooth style, without salt",
+      "aliases": [],
+      "grams": {
+        "tbsp": 16
+      },
+      "per100g": {
+        "Energy": 598.0,
+        "Protein": 22.21,
+        "Carbohydrate": 22.31,
+        "Fat": 51.36,
+        "Fiber": 5.0,
+        "Sodium": 17.0,
+        "Iron": 1.74,
+        "Calcium": 49.0,
+        "Potassium": 558.0,
+        "Saturated fat": 10.325,
+        "Sugars": 10.49
+      }
+    },
+    "baking soda": {
+      "fdc": 175040,
+      "description": "Leavening agents, baking soda",
+      "aliases": [],
+      "grams": {
+        "tsp": 4.6
+      },
+      "per100g": {
+        "Energy": 0.0,
+        "Protein": 0.0,
+        "Carbohydrate": 0.0,
+        "Fat": 0.0,
+        "Fiber": 0.0,
+        "Sodium": 27360.0,
+        "Iron": 0.0,
+        "Calcium": 0.0,
+        "Potassium": 0.0,
+        "Saturated fat": 0.0,
+        "Sugars": 0.0
+      }
+    },
+    "vanilla extract": {
+      "fdc": 173471,
+      "description": "Vanilla extract",
+      "aliases": [
+        "vanilla"
+      ],
+      "grams": {
+        "tsp": 4.2,
+        "tbsp": 13
+      },
+      "per100g": {
+        "Energy": 288.0,
+        "Protein": 0.06,
+        "Carbohydrate": 12.65,
+        "Fat": 0.06,
+        "Fiber": 0.0,
+        "Sodium": 9.0,
+        "Iron": 0.12,
+        "Calcium": 11.0,
+        "Potassium": 148.0,
+        "Saturated fat": 0.01,
+        "Sugars": 12.65
+      }
+    },
+    "bread": {
+      "fdc": 174924,
+      "description": "Bread, white, commercially prepared (includes soft bread crumbs)",
+      "aliases": [],
+      "grams": {
+        "slice": 29
+      },
+      "per100g": {
+        "Energy": 266.0,
+        "Protein": 8.85,
+        "Carbohydrate": 49.42,
+        "Fat": 3.33,
+        "Fiber": 2.7,
+        "Sodium": 490.0,
+        "Iron": 3.61,
+        "Calcium": 144.0,
+        "Potassium": 126.0,
+        "Saturated fat": 0.698,
+        "Sugars": 5.67
+      }
+    },
+    "brown sugar": {
+      "fdc": 168833,
+      "description": "Sugars, brown",
+      "aliases": [],
+      "grams": {
+        "cup": 220
+      },
+      "per100g": {
+        "Energy": 380.0,
+        "Protein": 0.12,
+        "Carbohydrate": 98.09,
+        "Fat": 0.0,
+        "Fiber": 0.0,
+        "Sodium": 28.0,
+        "Iron": 0.71,
+        "Calcium": 83.0,
+        "Potassium": 133.0,
+        "Saturated fat": 0.0,
+        "Sugars": 97.02
+      }
+    },
+    "whole wheat flour": {
+      "fdc": 168893,
+      "description": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)",
+      "aliases": [],
+      "grams": {
+        "cup": 120
+      },
+      "per100g": {
+        "Energy": 340.0,
+        "Protein": 13.21,
+        "Carbohydrate": 71.97,
+        "Fat": 2.5,
+        "Fiber": 10.7,
+        "Sodium": 2.0,
+        "Iron": 3.6,
+        "Calcium": 34.0,
+        "Potassium": 363.0,
+        "Saturated fat": 0.43,
+        "Sugars": 0.41
+      }
+    },
+    "water": {
+      "fdc": 173647,
+      "description": "Beverages, water, tap, drinking",
+      "aliases": [],
+      "grams": {
+        "cup": 236.6
+      },
+      "per100g": {
+        "Energy": 0.0,
+        "Protein": 0.0,
+        "Carbohydrate": 0.0,
+        "Fat": 0.0,
+        "Fiber": 0.0,
+        "Sodium": 4.0,
+        "Iron": 0.0,
+        "Calcium": 3.0,
+        "Potassium": 0.0,
+        "Saturated fat": 0.0,
+        "Sugars": 0.0
+      }
+    },
+    "red chili": {
+      "fdc": 170106,
+      "description": "Peppers, hot chili, red, raw",
+      "aliases": [],
+      "grams": {
+        "each": 45
+      },
+      "per100g": {
+        "Energy": 40.0,
+        "Protein": 1.87,
+        "Carbohydrate": 8.81,
+        "Fat": 0.44,
+        "Fiber": 1.5,
+        "Sodium": 9.0,
+        "Iron": 1.03,
+        "Calcium": 14.0,
+        "Potassium": 322.0,
+        "Saturated fat": 0.042,
+        "Sugars": 5.3
+      }
+    },
+    "canned tomatoes": {
+      "groups": ["tomato"],
+      "fdc": 170051,
+      "description": "Tomatoes, red, ripe, canned, packed in tomato juice",
+      "aliases": [],
+      "grams": {},
+      "per100g": {
+        "Energy": 16.0,
+        "Protein": 0.79,
+        "Carbohydrate": 3.47,
+        "Fat": 0.25,
+        "Fiber": 1.9,
+        "Sodium": 115.0,
+        "Iron": 0.57,
+        "Calcium": 33.0,
+        "Potassium": 191.0,
+        "Saturated fat": 0.034,
+        "Sugars": 2.55
+      }
+    },
+    "apple": {
+      "fdc": 171689,
+      "description": "Apples, raw, without skin",
+      "aliases": [],
+      "grams": {},
+      "per100g": {
+        "Energy": 48.0,
+        "Protein": 0.27,
+        "Carbohydrate": 12.76,
+        "Fat": 0.13,
+        "Fiber": 1.3,
+        "Sodium": 0.0,
+        "Iron": 0.07,
+        "Calcium": 5.0,
+        "Potassium": 90.0,
+        "Saturated fat": 0.021,
+        "Sugars": 10.1
+      }
+    },
+    "dark chocolate": {
+      "fdc": 170272,
+      "description": "Chocolate, dark, 60-69% cacao solids",
+      "aliases": [],
+      "grams": {},
+      "per100g": {
+        "Energy": 579.0,
+        "Protein": 6.12,
+        "Carbohydrate": 52.42,
+        "Fat": 38.31,
+        "Fiber": 8.0,
+        "Sodium": 10.0,
+        "Iron": 6.32,
+        "Calcium": 62.0,
+        "Potassium": 567.0,
+        "Saturated fat": 22.031,
+        "Sugars": 36.71
+      }
+    },
+    "cocoa powder": {
+      "fdc": 169593,
+      "description": "Cocoa, dry powder, unsweetened",
+      "aliases": [],
+      "grams": {},
+      "per100g": {
+        "Energy": 228.0,
+        "Protein": 19.6,
+        "Carbohydrate": 57.9,
+        "Fat": 13.7,
+        "Fiber": 37.0,
+        "Sodium": 21.0,
+        "Iron": 13.86,
+        "Calcium": 128.0,
+        "Potassium": 1524.0,
+        "Saturated fat": 8.07,
+        "Sugars": 1.75
+      }
+    },
+    "margarine": {
+      "fdc": 172346,
+      "description": "Margarine, regular, 80% fat, composite, stick, with salt",
+      "aliases": [],
+      "grams": {
+        "tbsp": 14
+      },
+      "per100g": {
+        "Energy": 717.0,
+        "Protein": 0.16,
+        "Carbohydrate": 0.7,
+        "Fat": 80.71,
+        "Fiber": 0.0,
+        "Sodium": 751.0,
+        "Iron": 0.06,
+        "Calcium": 3.0,
+        "Potassium": 18.0,
+        "Saturated fat": 15.189,
+        "Sugars": 0.0
+      }
+    },
+    "chocolate chips": {
+      "fdc": 167976,
+      "description": "Candies, semisweet chocolate",
+      "aliases": [
+        "semisweet chocolate"
+      ],
+      "grams": {},
+      "per100g": {
+        "Energy": 480.0,
+        "Protein": 4.2,
+        "Carbohydrate": 63.9,
+        "Fat": 30.0,
+        "Fiber": 5.9,
+        "Sodium": 11.0,
+        "Iron": 3.13,
+        "Calcium": 32.0,
+        "Potassium": 365.0,
+        "Saturated fat": 17.75,
+        "Sugars": 54.5
+      }
+    },
+    "honey": {
+      "fdc": 169640,
+      "description": "Honey",
+      "aliases": [],
+      "grams": {
+        "tbsp": 21
+      },
+      "per100g": {
+        "Energy": 304.0,
+        "Protein": 0.3,
+        "Carbohydrate": 82.4,
+        "Fat": 0.0,
+        "Fiber": 0.2,
+        "Sodium": 4.0,
+        "Iron": 0.42,
+        "Calcium": 6.0,
+        "Potassium": 52.0,
+        "Saturated fat": 0.0,
+        "Sugars": 82.12
+      }
+    },
+    "maple syrup": {
+      "fdc": 169661,
+      "description": "Syrups, maple",
+      "aliases": [],
+      "grams": {
+        "tbsp": 20
+      },
+      "per100g": {
+        "Energy": 260.0,
+        "Protein": 0.04,
+        "Carbohydrate": 67.04,
+        "Fat": 0.06,
+        "Fiber": 0.0,
+        "Sodium": 12.0,
+        "Iron": 0.11,
+        "Calcium": 102.0,
+        "Potassium": 212.0,
+        "Saturated fat": 0.007,
+        "Sugars": 60.46
+      }
+    },
+    "blueberries": {
+      "fdc": 171711,
+      "description": "Blueberries, raw",
+      "aliases": [],
+      "grams": {
+        "cup": 148
+      },
+      "per100g": {
+        "Energy": 57.0,
+        "Protein": 0.74,
+        "Carbohydrate": 14.49,
+        "Fat": 0.33,
+        "Fiber": 2.4,
+        "Sodium": 1.0,
+        "Iron": 0.28,
+        "Calcium": 6.0,
+        "Potassium": 77.0,
+        "Saturated fat": 0.028,
+        "Sugars": 9.96
+      }
+    },
+    "strawberries": {
+      "fdc": 167762,
+      "description": "Strawberries, raw",
+      "aliases": [],
+      "grams": {
+        "cup": 166
+      },
+      "per100g": {
+        "Energy": 32.0,
+        "Protein": 0.67,
+        "Carbohydrate": 7.68,
+        "Fat": 0.3,
+        "Fiber": 2.0,
+        "Sodium": 1.0,
+        "Iron": 0.41,
+        "Calcium": 16.0,
+        "Potassium": 153.0,
+        "Saturated fat": 0.015,
+        "Sugars": 4.89
+      }
+    },
+    "almond milk": {
+      "fdc": 174832,
+      "description": "Beverages, almond milk, unsweetened, shelf stable",
+      "aliases": [],
+      "grams": {
+        "cup": 262
+      },
+      "per100g": {
+        "Energy": 15.0,
+        "Protein": 0.4,
+        "Carbohydrate": 1.31,
+        "Fat": 0.96,
+        "Fiber": 0.2,
+        "Sodium": 72.0,
+        "Iron": 0.28,
+        "Calcium": 184.0,
+        "Potassium": 67.0,
+        "Saturated fat": 0.08,
+        "Sugars": 0.81
+      }
+    },
+    "cooked lentils": {
+      "fdc": 172421,
+      "description": "Lentils, mature seeds, cooked, boiled, without salt",
+      "aliases": [
+        "lentils"
+      ],
+      "grams": {
+        "cup": 198
+      },
+      "per100g": {
+        "Energy": 116.0,
+        "Protein": 9.02,
+        "Carbohydrate": 20.13,
+        "Fat": 0.38,
+        "Fiber": 7.9,
+        "Sodium": 2.0,
+        "Iron": 3.33,
+        "Calcium": 19.0,
+        "Potassium": 369.0,
+        "Saturated fat": 0.053,
+        "Sugars": 1.8
+      }
+    },
+    "cooked rice": {
+      "fdc": 168878,
+      "description": "Rice, white, long-grain, regular, enriched, cooked",
+      "aliases": [
+        "rice"
+      ],
+      "grams": {
+        "cup": 158
+      },
+      "per100g": {
+        "Energy": 130.0,
+        "Protein": 2.69,
+        "Carbohydrate": 28.17,
+        "Fat": 0.28,
+        "Fiber": 0.4,
+        "Sodium": 1.0,
+        "Iron": 1.2,
+        "Calcium": 10.0,
+        "Potassium": 35.0,
+        "Saturated fat": 0.077,
+        "Sugars": 0.05
+      }
+    },
+    "coconut oil": {
+      "fdc": 171412,
+      "description": "Oil, coconut",
+      "aliases": [],
+      "grams": {
+        "tbsp": 13.6
+      },
+      "per100g": {
+        "Energy": 892.0,
+        "Protein": 0.0,
+        "Carbohydrate": 0.0,
+        "Fat": 99.06,
+        "Fiber": 0.0,
+        "Sodium": 0.0,
+        "Iron": 0.05,
+        "Calcium": 1.0,
+        "Potassium": 0.0,
+        "Saturated fat": 82.475,
+        "Sugars": 0.0
+      }
+    },
+    "ghee": {
+      "fdc": 173412,
+      "description": "Butter oil, anhydrous",
+      "aliases": [],
+      "grams": {
+        "tbsp": 12.8
+      },
+      "per100g": {
+        "Energy": 876.0,
+        "Protein": 0.28,
+        "Carbohydrate": 0.0,
+        "Fat": 99.48,
+        "Fiber": 0.0,
+        "Sodium": 2.0,
+        "Iron": 0.0,
+        "Calcium": 4.0,
+        "Potassium": 5.0,
+        "Saturated fat": 61.924,
+        "Sugars": 0.0
+      }
+    },
+    "spinach": {
+      "fdc": 168462,
+      "description": "Spinach, raw",
+      "aliases": [],
+      "grams": {},
+      "per100g": {
+        "Energy": 23.0,
+        "Protein": 2.86,
+        "Carbohydrate": 3.63,
+        "Fat": 0.39,
+        "Fiber": 2.2,
+        "Sodium": 79.0,
+        "Iron": 2.71,
+        "Calcium": 99.0,
+        "Potassium": 558.0,
+        "Saturated fat": 0.063,
+        "Sugars": 0.42
+      }
+    },
+    "feta": {
+      "fdc": 173420,
+      "description": "Cheese, feta",
+      "aliases": [],
+      "grams": {},
+      "per100g": {
+        "Energy": 265.0,
+        "Protein": 14.21,
+        "Carbohydrate": 3.88,
+        "Fat": 21.49,
+        "Fiber": 0.0,
+        "Sodium": 1139.0,
+        "Iron": 0.65,
+        "Calcium": 493.0,
+        "Potassium": 62.0,
+        "Saturated fat": 13.3,
+        "Sugars": 0.0
+      }
+    },
+    "yogurt": {
+      "fdc": 171284,
+      "description": "Yogurt, plain, whole milk",
+      "aliases": [],
+      "grams": {
+        "cup": 245
+      },
+      "per100g": {
+        "Energy": 61.0,
+        "Protein": 3.47,
+        "Carbohydrate": 4.66,
+        "Fat": 3.25,
+        "Fiber": 0.0,
+        "Sodium": 46.0,
+        "Iron": 0.05,
+        "Calcium": 121.0,
+        "Potassium": 155.0,
+        "Saturated fat": 2.096,
+        "Sugars": 4.66
+      }
+    }
+  },
+  "recipes": [
+    {
+      "id": "web-4-59971",
+      "title": "Hummus",
+      "url": "https://yellowchilis.com/homemade-hummus-recipe/",
+      "hosts": 179,
+      "servings": 10,
+      "note": "Cooked chickpeas, plain water and cilantro branch. Garnishes and salt have no amounts. Extra finishing oil excluded.",
+      "inputs": [
+        [
+          "chickpeas",
+          3.0,
+          "cup"
+        ],
+        [
+          "garlic",
+          3.0,
+          "clove"
+        ],
+        [
+          "cumin",
+          0.5,
+          "tsp"
+        ],
+        [
+          "cayenne pepper",
+          0.25,
+          "tsp"
+        ],
+        [
+          "salt",
+          null,
+          "unspecified"
+        ],
+        [
+          "lemon juice",
+          2.0,
+          "tbsp"
+        ],
+        [
+          "olive oil",
+          2.0,
+          "tbsp"
+        ],
+        [
+          "tahini",
+          0.25,
+          "cup"
+        ],
+        [
+          "water",
+          0.25,
+          "cup"
+        ],
+        [
+          "paprika",
+          null,
+          "unspecified"
+        ],
+        [
+          "cilantro",
+          null,
+          "unspecified"
+        ]
+      ]
+    },
+    {
+      "id": "web-14-102198",
+      "title": "Banana bread",
+      "url": "https://www.foodbydrygast.com/en/recipe/banana_bread",
+      "hosts": 212,
+      "servings": 14,
+      "note": "",
+      "inputs": [
+        [
+          "butter",
+          75.0,
+          "g"
+        ],
+        [
+          "milk",
+          50.0,
+          "g"
+        ],
+        [
+          "egg",
+          120.0,
+          "g"
+        ],
+        [
+          "sugar",
+          180.0,
+          "g"
+        ],
+        [
+          "banana",
+          250.0,
+          "g"
+        ],
+        [
+          "cinnamon",
+          3.0,
+          "g"
+        ],
+        [
+          "flour",
+          210.0,
+          "g"
+        ],
+        [
+          "baking powder",
+          10.0,
+          "g"
+        ]
+      ]
+    },
+    {
+      "id": "web-6-75407",
+      "title": "Guacamole",
+      "url": "https://porecipes.com/guacamole/",
+      "hosts": 253,
+      "servings": 6,
+      "note": "Medium edible reference for each avocado. White onion and Roma tomatoes mapped to generic raw forms.",
+      "inputs": [
+        [
+          "avocado",
+          3.0,
+          "each"
+        ],
+        [
+          "lime juice",
+          1.0,
+          "tbsp"
+        ],
+        [
+          "cumin",
+          0.5,
+          "tsp"
+        ],
+        [
+          "salt",
+          0.5,
+          "tsp"
+        ],
+        [
+          "cayenne pepper",
+          0.25,
+          "tsp"
+        ],
+        [
+          "onion",
+          0.5,
+          "cup"
+        ],
+        [
+          "garlic",
+          1.0,
+          "clove"
+        ],
+        [
+          "tomato",
+          1.0,
+          "cup"
+        ],
+        [
+          "cilantro",
+          1.0,
+          "tbsp"
+        ],
+        [
+          "jalapeño",
+          1.0,
+          "each"
+        ]
+      ]
+    },
+    {
+      "id": "web-17-63056",
+      "title": "Overnight oats",
+      "url": "https://www.ahealthierupstate.org/ingredient/greek-yogurt/",
+      "hosts": 80,
+      "servings": 1,
+      "note": "Whole milk and whole Greek yogurt assumed. Yogurt volume uses a plain yogurt weight proxy.",
+      "inputs": [
+        [
+          "oats",
+          0.25,
+          "cup"
+        ],
+        [
+          "milk",
+          0.25,
+          "cup"
+        ],
+        [
+          "Greek yogurt",
+          0.25,
+          "cup"
+        ]
+      ]
+    },
+    {
+      "id": "web-8-115655",
+      "title": "Shakshuka",
+      "url": "https://cook.bitscry.com/shakshuka/",
+      "hosts": 153,
+      "servings": 2,
+      "note": "Small onion, medium pepper and standard large eggs assumed.",
+      "inputs": [
+        [
+          "olive oil",
+          2.0,
+          "tbsp"
+        ],
+        [
+          "onion",
+          1.0,
+          "small"
+        ],
+        [
+          "red bell pepper",
+          0.5,
+          "each"
+        ],
+        [
+          "garlic",
+          3.0,
+          "clove"
+        ],
+        [
+          "paprika",
+          1.0,
+          "tsp"
+        ],
+        [
+          "cumin",
+          0.5,
+          "tsp"
+        ],
+        [
+          "red chili",
+          1.0,
+          "each"
+        ],
+        [
+          "canned tomatoes",
+          400.0,
+          "g"
+        ],
+        [
+          "sugar",
+          1.0,
+          "tsp"
+        ],
+        [
+          "lemon juice",
+          1.0,
+          "tbsp"
+        ],
+        [
+          "egg",
+          4.0,
+          "each"
+        ]
+      ]
+    },
+    {
+      "id": "web-19-60314",
+      "title": "Pico de gallo",
+      "url": "https://www.thecheapandhealthy.com/2024/04/30/pico-de-gallo/",
+      "hosts": 122,
+      "servings": 6,
+      "note": "Red onion and Roma tomatoes mapped to generic raw forms. Lime juice listed in ml/grams.",
+      "inputs": [
+        [
+          "tomato",
+          180.0,
+          "g"
+        ],
+        [
+          "onion",
+          27.0,
+          "g"
+        ],
+        [
+          "cilantro",
+          3.0,
+          "g"
+        ],
+        [
+          "jalapeño",
+          9.0,
+          "g"
+        ],
+        [
+          "lime juice",
+          14.0,
+          "g"
+        ],
+        [
+          "garlic",
+          1.0,
+          "clove"
+        ],
+        [
+          "cumin",
+          0.5,
+          "tsp"
+        ],
+        [
+          "black pepper",
+          0.5,
+          "tsp"
+        ],
+        [
+          "salt",
+          0.25,
+          "tsp"
+        ]
+      ]
+    },
+    {
+      "id": "web-1-96100",
+      "title": "Peanut butter cookies",
+      "url": "https://en.cooking-tree.com/peanut-butter-cookies-recipe/",
+      "hosts": 79,
+      "servings": 15,
+      "note": "",
+      "inputs": [
+        [
+          "butter",
+          120.0,
+          "g"
+        ],
+        [
+          "peanut butter",
+          110.0,
+          "g"
+        ],
+        [
+          "brown sugar",
+          140.0,
+          "g"
+        ],
+        [
+          "egg",
+          1.0,
+          "each"
+        ],
+        [
+          "flour",
+          220.0,
+          "g"
+        ],
+        [
+          "baking powder",
+          4.0,
+          "g"
+        ],
+        [
+          "baking soda",
+          5.0,
+          "g"
+        ]
+      ]
+    },
+    {
+      "id": "web-6-5307",
+      "title": "French toast",
+      "url": "https://www.itsalwaysautumn.com/perfect-french-toast.html",
+      "hosts": 79,
+      "servings": 4,
+      "note": "White sandwich bread assumed. All batter counted.",
+      "inputs": [
+        [
+          "milk",
+          0.5,
+          "cup"
+        ],
+        [
+          "flour",
+          2.0,
+          "tbsp"
+        ],
+        [
+          "cinnamon",
+          1.0,
+          "tsp"
+        ],
+        [
+          "salt",
+          0.125,
+          "tsp"
+        ],
+        [
+          "egg",
+          4.0,
+          "each"
+        ],
+        [
+          "vanilla extract",
+          1.0,
+          "tsp"
+        ],
+        [
+          "bread",
+          8.0,
+          "slice"
+        ]
+      ]
+    },
+    {
+      "id": "web-9-98532",
+      "title": "Apple crumble",
+      "url": "http://titlisbusykitchen.com/recipe/apple-crumble",
+      "hosts": 115,
+      "servings": 8,
+      "note": "Peeled apples assumed.",
+      "inputs": [
+        [
+          "apple",
+          1.0,
+          "kg"
+        ],
+        [
+          "flour",
+          100.0,
+          "g"
+        ],
+        [
+          "whole wheat flour",
+          100.0,
+          "g"
+        ],
+        [
+          "brown sugar",
+          125.0,
+          "g"
+        ],
+        [
+          "cinnamon",
+          0.5,
+          "tsp"
+        ],
+        [
+          "butter",
+          125.0,
+          "g"
+        ]
+      ]
+    },
+    {
+      "id": "web-12-83889",
+      "title": "Brownies",
+      "url": "https://www.muchmunchies.com/brownies/",
+      "hosts": 95,
+      "servings": 20,
+      "note": "60–69% dark chocolate assumed.",
+      "inputs": [
+        [
+          "dark chocolate",
+          150.0,
+          "g"
+        ],
+        [
+          "butter",
+          110.0,
+          "g"
+        ],
+        [
+          "sugar",
+          180.0,
+          "g"
+        ],
+        [
+          "vanilla extract",
+          1.0,
+          "tsp"
+        ],
+        [
+          "cocoa powder",
+          20.0,
+          "g"
+        ],
+        [
+          "flour",
+          90.0,
+          "g"
+        ],
+        [
+          "egg",
+          3.0,
+          "each"
+        ]
+      ]
+    },
+    {
+      "id": "web-5-44509",
+      "title": "Pancakes",
+      "url": "https://www.africanfoodies.com/recipe/pancakes-4/",
+      "hosts": 76,
+      "servings": 2,
+      "note": "Salted stick margarine assumed.",
+      "inputs": [
+        [
+          "flour",
+          1.0,
+          "cup"
+        ],
+        [
+          "milk",
+          1.0,
+          "cup"
+        ],
+        [
+          "egg",
+          1.0,
+          "each"
+        ],
+        [
+          "margarine",
+          2.0,
+          "tbsp"
+        ],
+        [
+          "sugar",
+          2.0,
+          "tbsp"
+        ],
+        [
+          "salt",
+          1.0,
+          "tsp"
+        ],
+        [
+          "vanilla extract",
+          1.0,
+          "tsp"
+        ]
+      ]
+    },
+    {
+      "id": "web-9-47235",
+      "title": "Chocolate chip cookies",
+      "url": "https://kooben.ca/chocolate-chip-cookies/",
+      "hosts": 205,
+      "servings": 13,
+      "note": "Semisweet chocolate assumed.",
+      "inputs": [
+        [
+          "flour",
+          550.0,
+          "g"
+        ],
+        [
+          "baking soda",
+          5.0,
+          "g"
+        ],
+        [
+          "salt",
+          2.0,
+          "g"
+        ],
+        [
+          "butter",
+          250.0,
+          "g"
+        ],
+        [
+          "sugar",
+          175.0,
+          "g"
+        ],
+        [
+          "brown sugar",
+          175.0,
+          "g"
+        ],
+        [
+          "vanilla extract",
+          1.0,
+          "tbsp"
+        ],
+        [
+          "egg",
+          5.0,
+          "each"
+        ],
+        [
+          "chocolate chips",
+          400.0,
+          "g"
+        ]
+      ]
+    },
+    {
+      "id": "web-11-25224",
+      "title": "Guacamole",
+      "url": "https://www.healthylittlefoodies.com/guacamole/",
+      "hosts": 253,
+      "servings": 5,
+      "note": "Medium onion and standard clove assumed.",
+      "inputs": [
+        [
+          "onion",
+          0.25,
+          "each"
+        ],
+        [
+          "garlic",
+          1.0,
+          "clove"
+        ],
+        [
+          "cilantro",
+          2.0,
+          "tbsp"
+        ],
+        [
+          "avocado",
+          2.0,
+          "each"
+        ],
+        [
+          "lime juice",
+          0.5,
+          "fruit"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+// Run against a disposable loopback server and fresh browser storage.
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
+import { createInterface } from "node:readline";
+const requireStudio = createRequire(new URL("../../studio/patient-studio/package.json", import.meta.url));
+const { chromium } = requireStudio("playwright-core");
+const server = spawn("python3", ["server.py", "--port", "0"], {
+  cwd: new URL(".", import.meta.url),
+  stdio: ["ignore", "pipe", "inherit"],
+});
+let browser;
+try {
+  const lines = createInterface({ input: server.stdout });
+  const { value } = await lines[Symbol.asyncIterator]().next();
+  const url = value?.match(/http:\/\/127\.0\.0\.1:\d+\//)?.[0];
+  assert.ok(url, "Local server failed to start");
+  browser = await chromium.launch({ channel: "chrome", headless: true });
+  const page = await browser.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto(url);
+  await page.waitForSelector(".dish");
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, colorScheme, size] of [
+    [1250, "light", 100],
+    [365, "dark", 135],
+    [320, "light", 140],
+    [1150, "dark", 100],
+  ]) {
+    await page.setViewportSize({ width, height: 970 });
+    await page.emulateMedia({ colorScheme });
+    await page.evaluate((x) => (document.documentElement.style.fontSize = x + "%"), size);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+  }
+  async function ask(question) {
+    await page.fill("#question", question);
+    await page.click("#ask button");
+    await page.waitForSelector("#ask button:enabled", { timeout: 60000 });
+  }
+  await ask("What recipes use eggs and milk?");
+  assert.equal(await page.locator("#answer .result").count(), 2);
+  await page.click("[data-add]");
+  assert.equal(await page.locator("#answer .result").count(), 3);
+  assert.match(await page.innerText("#answer"), /Pancakes/);
+  for (let i = 0; i < 2; i++) {
+    await page.click("#next");
+    await page.click("[data-add]");
+  }
+  await page.reload();
+  await page.waitForSelector(".dish");
+  assert.match(await page.innerText("#stats"), /13 recipes/);
+  await page.click("[data-reset]");
+  await ask("My banana bread uses half the sugar");
+  await page.click("#save");
+  await page.reload();
+  await page.waitForSelector(".dish");
+  assert.match(await page.innerText(".summary"), /149.13/);
+  await page.selectOption("#profile", "Demo B");
+  assert.doesNotMatch(await page.innerText("#library"), /My version/);
+  await page.selectOption("#profile", "Demo A");
+  assert.match(await page.innerText("#library"), /My version/);
+  if (process.argv.includes("--model")) {
+    await ask(
+      "Make a new recipe named Blue bowl with 40g oats, 60g blueberries and 100g yogurt. Makes 2 servings.",
+    );
+    assert.match(await page.innerText(".dish"), /Blue bowl/i);
+    await page.click("#save");
+    await ask("Which dishes use blueberries?");
+    assert.match(await page.innerText("#answer"), /Blue bowl/i);
+    await page.selectOption("#profile", "Demo B");
+    await ask("Which dishes use blueberries?");
+    assert.doesNotMatch(await page.innerText("#answer"), /Blue bowl/i);
+  }
+  assert.deepEqual(errors, []);
+  console.log("Graph growth, persistence, profile switching and responsive layouts passed.");
+} finally {
+  server.kill();
+  await browser?.close();
+}
