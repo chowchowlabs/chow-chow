@@ -104,3 +104,13 @@ The first question concerns the portion. Once the quarter is known, check the po
 [question_holdout.py](question_holdout.py) builds synthetic two-food comparisons from different FDC proxies on each held-out website. It fits medians and ranges using only training sites. Each food uses one reported household unit. A simulated perfect answer fixes the selected weight. The remaining absolute calorie error comes from the other food's median weight versus the site's reported weight, using the same reference energy in both calculations. Each site has equal weight. A random question averages the two possible choices.
 
 On the development snapshot, the planner left 11.09 kcal of mean error versus 24.12 kcal for random selection across 1,264 pairs from 95 sites. It improved 74 site averages, tied 7 and worsened 14. These pairs share observations. This exercises the existing weight ranking, independent of the new batch and transcription rules. It cannot measure real customers' recall, response rates, ingredient recognition, or overall meal accuracy.
+
+### Private follow-up history
+
+The journal supplies optional per-request evidence to `JournalGraph.run` through its server-only `profile` argument. Tool arguments cannot set this field. The shared snapshot and its caches never store customer observations.
+
+- For a direct serving, set `direct=true` and `share=1`. A recurring portion may be offered for confirmation only for a known food with a missing amount and a compatible reference. Batch ingredients, explicit amounts, possible transcription errors and label conflicts keep their existing handling.
+- For a scored question, update the useful-answer weight to `(3 × prior + answered) / (3 + observed)`. Keep the same nutrient variance and effort calculation. The three prior observations are a prototype setting. A response weight is a planning heuristic, independent of the food's measured nutrition.
+- When only a household weight remains, two or more recent observations with fewer than half answered can replace another request for grams with a choice between a supported estimate and leaving the weight open. Neither option is selected automatically.
+
+For the same half cup of rolled oats and one and a half tablespoons of peanut butter, two explicit skips lower the oat question's weight from 0.85 to 0.51. That moves peanut butter ahead in this snapshot. A different amount or nutrient goal can change the order. The journal replay uses a fictional customer and tests fresh-owner isolation.
