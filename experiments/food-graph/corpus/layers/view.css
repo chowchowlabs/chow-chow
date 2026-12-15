@@ -1,0 +1,126 @@
+#main {
+  max-width: 53rem;
+  padding-bottom: 3rem;
+}
+form {
+  margin-top: 1.5rem;
+}
+.row {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.45rem 0;
+  flex-wrap: wrap;
+}
+input {
+  flex: 1 1 12rem;
+  border: 1px solid var(--field-edge);
+  border-radius: var(--control-radius);
+  background: var(--panel);
+  padding: 0.75rem;
+  min-height: var(--touch-size);
+}
+label {
+  font-weight: 550;
+  font-size: var(--text-entry);
+}
+.tools {
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0;
+}
+.tools button {
+  font-weight: 400;
+}
+#facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--panel);
+  border-radius: var(--surface-radius);
+}
+li,
+#results button {
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+li + li {
+  border-top: 1px solid var(--line);
+}
+li p {
+  margin: 0;
+}
+#results button {
+  width: 100%;
+  text-align: left;
+  display: block;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+#results button:hover {
+  background: var(--wash);
+}
+#results span {
+  display: block;
+  color: var(--dim);
+  font-weight: 400;
+  font-size: var(--text-meta);
+}
+li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-size);
+  margin-right: 1rem;
+  font-size: var(--text-meta);
+}
+header,
+footer,
+.between,
+.view-switch {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+#heading {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+#status,
+#trace,
+footer {
+  color: var(--dim);
+  font-size: var(--text-meta);
+}
+details {
+  margin-block: 1.5rem;
+}
+@media (max-width: 30rem) {
+  .row button {
+    flex-grow: 1;
+  }
+  .brand {
+    flex-wrap: wrap;
+  }
+}
+
+#examples {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+#panel {
+  margin-top: 1rem;
+}
+#panel [hidden] {
+  display: none;
+}
+#trace {
+  margin-block: 0.75rem;
+}
+#heading {
+  font: 600 var(--text-section) / 1.25 var(--heading);
+  margin: 0.55rem 0;
+}
+#facts li a {
+  font-variant-numeric: tabular-nums;
+}
