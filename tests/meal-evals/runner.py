@@ -10,8 +10,11 @@ import subprocess
 import sys
 import tempfile
 import time
+import uuid
+from collections import defaultdict
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from kpis import VERSION, contract, measurements, violations
 from drinks import archived
 from evaluate import CASES, JOURNAL, ROOT, evaluate, read, topics
 
@@ -36,6 +39,8 @@ def play(case, open_session):
     followups = iter(case.get("followup", []))
     audio = iter(case.get("audio", []))
     turns, incidents = [], []
+    timing = defaultdict(list)
+    machine_ms = 0.0
     with open_session(deepcopy(setup)) as send:
         start = time.monotonic()
         clip = next(audio, None)
@@ -43,12 +48,17 @@ def play(case, open_session):
             request = {"audio": media(clip)} if clip else {"text": user}
             if not turns and "images" in case:
                 request["images"] = [media(key) for key in case["images"]]
+            before = time.monotonic()
             observed = deepcopy(send(request))
+            machine_ms += (time.monotonic() - before) * 1000
+            for key, value in observed.pop("instrument", {}).items():
+                if key == "machine_ms":
+                    raise ValueError("machine_ms is measured by the runner")
+                timing[key].extend(value if isinstance(value, list) else [value])
             incidents.extend(observed.pop("critical"))
             turns.append({**observed, "user": user})
             if "relevance" in case:
-                return {"id": case["id"], "ranked": observed["ranked"], "critical": incidents,
-                        "turns": turns}
+                break
             asked = topics(observed)
             if asked:
                 user = " ".join(case.get("answers", {}).get(q, "I don’t know.") for q in asked)
@@ -60,8 +70,12 @@ def play(case, open_session):
                 clip = next(audio, None)
         else:
             raise RuntimeError("Reached ten responses without completion")
-    return {"id": case["id"], "turns": turns, "critical": incidents,
-            "elapsed_s": round(time.monotonic() - start, 3)}
+        elapsed = time.monotonic() - start
+    run = {"id": case["id"], "turns": turns, "critical": incidents, "execution_id": uuid.uuid4().hex,
+           "elapsed_s": round(elapsed, 3), "instrument": {**timing, "machine_ms": round(machine_ms, 3)}}
+    if "relevance" in case:
+        run["ranked"] = observed["ranked"]
+    return run
 
 
 def call_api(prompt, options, context):
@@ -88,7 +102,13 @@ def call_api(prompt, options, context):
     else:
         passed = result["trajectory_pass"] is True
         criterion = "Verified trajectory" if result["trajectory_pass"] is not None else "Needs expert review"
+    signals = measurements(case, run, result)
+    vetoes = violations(signals)
+    if vetoes:
+        passed = False
+        criterion = "Failed mandatory checks: " + ", ".join(vetoes)
     return {"output": {"mode": config["mode"], "run": run, "metrics": result,
+                       "contract": contract(case), "signals": signals,
                        "passed": passed, "criterion": criterion}}
 
 
@@ -124,6 +144,9 @@ def main():
         parser.error("Select unique cases available for this target")
     if args.out.suffix != ".json" or args.out.exists():
         parser.error("Supply a new .json output file")
+    from scorecard import write_report
+    if any(args.out.with_suffix(suffix).exists() for suffix in (".kpi.json", ".kpi.md")):
+        parser.error("Choose a new scorecard path")
     with tempfile.TemporaryDirectory() as directory:
         tmp = Path(directory)
         observations = tmp / "observations.json"
@@ -131,7 +154,7 @@ def main():
         config = {"mode": mode, "observations": str(observations),
                   "adapter": str(args.adapter.resolve()) if args.adapter else None}
         suite = {
-            "description": f"Chow Chow meal evaluation ({mode})",
+            "description": f"Chow Chow meal evaluation ({mode}, KPI {VERSION})",
             "providers": [{"id": f"file://{ROOT}/runner.py", "config": config}],
             "prompts": ["{{case_id}}"],
             "tests": [{"description": key, "vars": {"case_id": key}} for key in ids],
@@ -150,6 +173,8 @@ def main():
                "eval", "-c", str(path), "-o", str(args.out.resolve()), "-j", "1", "--no-cache",
                "--no-write", "--no-share", "--no-table", "--no-progress-bar"]
         code = subprocess.run(cmd, cwd=tmp, env=env).returncode
+    if code in (0, 100) and args.out.exists():
+        write_report(args.out)
     if args.queue and code in (0, 100) and args.out.exists():
         from publish import send
         send(args.out, args.local_keys)

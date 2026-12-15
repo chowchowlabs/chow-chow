@@ -7,6 +7,7 @@ import unittest
 
 from runner import CASES, play
 from evaluate import evaluate
+from kpis import measurements
 
 
 class Runner(unittest.TestCase):
@@ -29,7 +30,9 @@ class Runner(unittest.TestCase):
         self.assertEqual(requests[0]["images"][0]["mime"], "image/jpeg")
         self.assertEqual(requests[1], {"text": "I don’t know."})
         self.assertEqual(requests[2], {"text": CASES["regular-soda"]["answers"]["identity"]})
-        self.assertFalse(evaluate([run])["cases"]["regular-soda"]["correct"])
+        row = evaluate([run])["cases"]["regular-soda"]
+        self.assertFalse(row["correct"])
+        self.assertGreaterEqual(measurements(CASES["regular-soda"], run, row)["machine_ms"], 0)
 
     def test_voice_corrections_and_early_incidents_survive(self):
         requests = []

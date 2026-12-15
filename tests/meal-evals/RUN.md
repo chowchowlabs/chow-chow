@@ -2,6 +2,8 @@
 
 [Promptfoo](https://www.promptfoo.dev/docs/providers/python/) runs each case through a Python provider. The provider uses the same [trajectory and retrieval checks](README.md#what-qualifies-as-a-correct-interaction) as the offline scorer. [Langfuse](https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues) stores the dataset, experiment results and human review queues. Model credentials are unnecessary for the sample.
 
+Each execution writes a [versioned KPI scorecard](KPI.md) in Markdown and JSON beside the Promptfoo report. Published scorecards link individual misses to their Langfuse traces.
+
 ## Try it locally
 
 Run from the repository root with Python 3.11 or 3.12 and Node 22.22.2+ on the 22.x line. The runner uses npm to fetch Promptfoo 0.128.0 on first use. It disables result sharing, telemetry, the Promptfoo history database and response caching.

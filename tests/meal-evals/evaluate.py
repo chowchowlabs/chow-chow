@@ -38,7 +38,7 @@ def ranking(case, run):
         return dict(output, abstained=not ranked)
     import ir_measures as ir
     scores = {key: -i for i, key in enumerate(ranked)}
-    metrics = ir.calc_aggregate([ir.R@3, ir.RR@3, ir.nDCG@3], {"q": relevance}, {"q": scores})
+    metrics = ir.calc_aggregate([ir.R@3, ir.RR@3, ir.nDCG@3, ir.RR@5, ir.nDCG@5], {"q": relevance}, {"q": scores})
     return dict(output, **{str(k): v for k, v in metrics.items()})
 
 

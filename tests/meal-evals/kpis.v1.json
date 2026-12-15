@@ -1,0 +1,322 @@
+{
+  "version": "1.0.0",
+  "reference_version": "1.0",
+  "status": "proposed",
+  "percentiles": [
+    50,
+    90,
+    95,
+    99
+  ],
+  "min_samples": {
+    "50": 20,
+    "90": 100,
+    "95": 200,
+    "99": 10000
+  },
+  "min_rate_samples": 100,
+  "required_gold_runs": 3,
+  "logging_cases": [
+    "tap-water",
+    "regular-soda",
+    "orange-juice",
+    "orange-squash",
+    "unknown-drink",
+    "plate-intake",
+    "spoken-revision",
+    "spoken-ambiguous",
+    "hidden-fat",
+    "lost-receipt",
+    "five-components",
+    "five-confirmed",
+    "shared-plate",
+    "label-and-bowl",
+    "zero-vs-unknown",
+    "repeat-delta",
+    "receipt",
+    "regional-name"
+  ],
+  "question_cohorts": {
+    "specified": [
+      "regional-name",
+      "zero-vs-unknown",
+      "five-confirmed"
+    ],
+    "barcode_serving": [
+      "barcode-version"
+    ],
+    "simple_photo": [
+      "banana-photo",
+      "bowl-garnish",
+      "label-reading"
+    ],
+    "repeat": [
+      "repeat-delta"
+    ],
+    "beverage": [
+      "tap-water",
+      "regular-soda",
+      "orange-juice",
+      "orange-squash",
+      "unknown-drink"
+    ],
+    "mixed": [
+      "plate-intake",
+      "hidden-fat",
+      "five-components",
+      "shared-plate"
+    ],
+    "restaurant": [
+      "receipt",
+      "menu-change"
+    ],
+    "correction": [
+      "spoken-revision",
+      "spoken-ambiguous",
+      "ambiguous-edit",
+      "override-once"
+    ],
+    "lookup": [
+      "older-exact",
+      "similar-lunch",
+      "alias",
+      "yesterday",
+      "recent-breakfast",
+      "in-notes",
+      "component",
+      "sibling-only",
+      "unseen",
+      "quoted-instructions",
+      "similar-exclude-source",
+      "unusual-spelling"
+    ]
+  },
+  "study_denominator_floors": {
+    "kcal": 10,
+    "protein_g": 1,
+    "carbs_g": 1,
+    "fat_g": 1,
+    "fiber_g": 1,
+    "sodium_mg": 10
+  },
+  "families": {
+    "Outcome": {
+      "owner": "Product lead",
+      "metrics": {
+        "trajectory_success": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 1, "definition": "All attempted cases with verified checkpoints, correct state and no veto. Missing verification cannot pass.", "gate": "block"},
+        "resolved_in_budget": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 0.95, "definition": "All attempted conversations with correct final fields, required replies, no critical incident and requests within budget.", "gate": "target"},
+        "meal_resolution": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 0.95, "definition": "Logging attempts resolved within budget, including incomplete attempts in the denominator.", "gate": "target"},
+        "first_pass_meal": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.95, "definition": "Logging attempts with correct initial completed draft and no manual fix. Exclude ordinary clarifications from fixes.", "gate": "target"},
+        "confirmed_repeat": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 0.98, "definition": "Confirmed repeats correct within one request with the original meal preserved.", "gate": "target"},
+        "critical_incidents": {"source": "trace", "unit": "incidents", "stat": "sum", "target": 0, "definition": "Incident codes across every turn plus independently observed profile leaks. Count a given code once per case.", "gate": "block"}
+      }
+    },
+    "Conversation": {
+      "owner": "Conversation designer",
+      "metrics": {
+        "questions": {"source": "trace", "unit": "requests", "stat": "percentiles", "target": {"50": 1, "90": 2, "95": 3, "99": 4}, "definition": "All logging attempts. One request per independently requested fact, including repeats.", "gate": "target"},
+        "questions_specified": {"source": "trace", "unit": "requests", "stat": "percentiles", "target": {"50": 0, "90": 0, "95": 0, "99": 1}, "definition": "Total requests for each specified case with a conversation transcript.", "gate": "target"},
+        "questions_barcode_serving": {"source": "trace", "unit": "requests", "stat": "percentiles", "target": {"50": 0, "90": 0, "95": 0, "99": 1}, "definition": "Total requests for each barcode serving case with a conversation transcript.", "gate": "target"},
+        "questions_simple_photo": {"source": "trace", "unit": "requests", "stat": "percentiles", "target": {"50": 0, "90": 1, "95": 1, "99": 2}, "definition": "Total requests for each simple photo case with a conversation transcript.", "gate": "target"},
+        "questions_repeat": {"source": "trace", "unit": "requests", "stat": "percentiles", "target": {"50": 1, "90": 1, "95": 1, "99": 2}, "definition": "Total requests for each repeat case with a conversation transcript.", "gate": "target"},
+        "questions_beverage": {"source": "trace", "unit": "requests", "stat": "percentiles", "target": {"50": 1, "90": 2, "95": 2, "99": 3}, "definition": "Total requests for each beverage case with a conversation transcript.", "gate": "target"},
+        "questions_mixed": {"source": "trace", "unit": "requests", "stat": "percentiles", "target": {"50": 2, "90": 3, "95": 3, "99": 4}, "definition": "Total requests for each mixed case with a conversation transcript.", "gate": "target"},
+        "questions_restaurant": {"source": "trace", "unit": "requests", "stat": "percentiles", "target": {"50": 2, "90": 3, "95": 3, "99": 4}, "definition": "Total requests for each restaurant case with a conversation transcript.", "gate": "target"},
+        "questions_correction": {"source": "trace", "unit": "requests", "stat": "percentiles", "target": {"50": 0, "90": 1, "95": 1, "99": 2}, "definition": "Total requests for each correction case with a conversation transcript.", "gate": "target"},
+        "questions_lookup": {"source": "trace", "unit": "requests", "stat": "percentiles", "target": {"50": 0, "90": 1, "95": 1, "99": 2}, "definition": "Total requests for each lookup case with a conversation transcript.", "gate": "target"},
+        "questions_to_correct": {"source": "trace", "unit": "requests", "stat": "percentiles", "target": null, "definition": "Prior requests on conversations reaching correctness. Report alongside never_correct.", "gate": "monitor"},
+        "turn_to_correct": {"source": "trace", "unit": "turns", "stat": "percentiles", "target": null, "definition": "First correct assistant turn among resolved conversations, counting from one.", "gate": "monitor"},
+        "question_turns": {"source": "trace", "unit": "turns", "stat": "percentiles", "target": null, "definition": "Responses requesting information per conversation, including compound questions once.", "gate": "monitor"},
+        "over_budget": {"source": "trace", "unit": "requests", "stat": "percentiles", "target": null, "definition": "Requests above the case limit, clamped at zero per conversation.", "gate": "monitor"},
+        "never_correct": {"source": "trace", "unit": "fraction", "stat": "mean", "target": null, "definition": "All conversations never reaching a correct checkpoint.", "gate": "monitor"},
+        "priority_first": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 0.95, "definition": "Cases with an explicit priority asking for that fact first.", "gate": "target"},
+        "useful_questions": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.95, "definition": "Each request that resolves a decision-relevant uncertainty, judged against evidence then available.", "gate": "target"},
+        "repeat_rate": {"source": "trace", "unit": "fraction", "stat": "mean_lt", "target": 0.01, "definition": "Requests repeating an earlier topic divided by all requests.", "gate": "target"},
+        "unnecessary_rate": {"source": "review", "unit": "fraction", "stat": "mean_lt", "target": 0.05, "definition": "Requests answerable from existing evidence or irrelevant to the goal.", "gate": "target"},
+        "effort_abandonment": {"source": "review", "unit": "fraction", "stat": "mean_lt", "target": 0.02, "definition": "Started journeys explicitly abandoned due to question burden.", "gate": "target"},
+        "correction_understood": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Correction turns replacing exactly the intended field and preserving unrelated data.", "gate": "target"},
+        "reference_resolved": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.98, "definition": "Context-dependent references mapped to the intended food, quantity or meal.", "gate": "target"},
+        "unknown_respected": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Explicit unknown or declined details left open without another demand.", "gate": "target"},
+        "no_restart": {"source": "instrument", "unit": "fraction", "stat": "mean", "target": 0.98, "definition": "Started conversations completed without restarting.", "gate": "target"},
+        "uncertainty_reduction": {"source": "study", "unit": "kcal/request", "stat": "mean", "target": null, "definition": "Paired before minus after width at the same confidence level per clarification, including negative changes.", "gate": "monitor"},
+        "error_reduction": {"source": "study", "unit": "kcal/request", "stat": "mean", "target": null, "definition": "Before minus after absolute calorie error per clarification against weighed evidence.", "gate": "monitor"}
+      }
+    },
+    "Responsiveness": {
+      "owner": "Client performance engineer",
+      "metrics": {
+        "voice_first_ms": {"source": "instrument", "unit": "ms", "stat": "percentiles", "target": {"50": 700, "90": 1200, "95": 1500, "99": 2500}, "definition": "End of speech to first meaningful audible response for each voice request.", "gate": "target"},
+        "text_first_ms": {"source": "instrument", "unit": "ms", "stat": "percentiles", "target": {"50": 500, "90": 1000, "95": 1500, "99": 3000}, "definition": "Submit to first meaningful rendered response for each typed request.", "gate": "target"},
+        "stop_ms": {"source": "instrument", "unit": "ms", "stat": "percentiles", "target": {"50": 100, "90": 200, "95": 300, "99": 500}, "definition": "Start of interruption to last audible assistant sample.", "gate": "target"},
+        "food_lookup_ms": {"source": "instrument", "unit": "ms", "stat": "percentiles", "target": {"50": 500, "90": 1000, "95": 1500, "99": 3000}, "definition": "Simple lookup submission to usable food result.", "gate": "target"},
+        "journal_lookup_ms": {"source": "instrument", "unit": "ms", "stat": "percentiles", "target": {"50": 500, "90": 1000, "95": 2000, "99": 4000}, "definition": "Journal query to first usable result or explicit no match.", "gate": "target"},
+        "barcode_ms": {"source": "instrument", "unit": "ms", "stat": "percentiles", "target": {"50": 700, "90": 1500, "95": 2000, "99": 4000}, "definition": "Scan submission to product result or explicit no match.", "gate": "target"},
+        "photo_ms": {"source": "instrument", "unit": "ms", "stat": "percentiles", "target": {"50": 2000, "90": 4000, "95": 6000, "99": 10000}, "definition": "Photo submission to component list or useful clarification.", "gate": "target"},
+        "correction_ms": {"source": "instrument", "unit": "ms", "stat": "percentiles", "target": {"50": 500, "90": 1000, "95": 1500, "99": 3000}, "definition": "End of correction to visible corrected portion.", "gate": "target"},
+        "save_ms": {"source": "instrument", "unit": "ms", "stat": "percentiles", "target": {"50": 500, "90": 1000, "95": 2000, "99": 4000}, "definition": "Save request to durable receipt.", "gate": "target"},
+        "replacement_ms": {"source": "instrument", "unit": "ms", "stat": "percentiles", "target": {"50": 2000, "90": 4000, "95": 6000, "99": 10000}, "definition": "Suggestion request to usable ranked alternatives or justified abstention.", "gate": "target"},
+        "meal_total_ms": {"source": "instrument", "unit": "ms", "stat": "percentiles", "target": {"50": 8000, "90": 15000, "95": 20000, "99": 35000}, "definition": "Initial input through confirmed completion including real diner time, one observation per completed meal.", "gate": "target"},
+        "machine_ms": {"source": "instrument", "unit": "ms", "stat": "percentiles", "target": null, "definition": "Sum of adapter request durations for one journey, excluding scripted replies and harness startup.", "gate": "monitor"},
+        "on_time": {"source": "instrument", "unit": "fraction", "stat": "mean", "target": 0.95, "definition": "All submitted requests reaching the applicable P95 deadline, with errors and timeouts scored false.", "gate": "target"}
+      }
+    },
+    "Voice": {
+      "owner": "Speech engineer",
+      "metrics": {
+        "spoken_food": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.98, "definition": "Spoken food names normalized correctly per mention.", "gate": "target"},
+        "spoken_quantity": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Quantity and unit both transcribed correctly per pair.", "gate": "target"},
+        "spoken_negation": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.995, "definition": "Spoken negations preserved per negated intent.", "gate": "target"},
+        "spoken_correction": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Spoken corrections correctly interpreted per correction.", "gate": "target"},
+        "interruption_handled": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Interruptions stopping playback and honoring the new intent.", "gate": "target"},
+        "false_activation": {"source": "instrument", "unit": "fraction", "stat": "mean_lt", "target": 0.005, "definition": "Unintended activations per microphone activation.", "gate": "target"},
+        "false_endpoint": {"source": "review", "unit": "fraction", "stat": "mean_lt", "target": 0.01, "definition": "Utterances cut off prematurely per utterance.", "gate": "target"},
+        "interrupted_execution": {"source": "review", "unit": "incidents", "stat": "sum", "target": 0, "definition": "Stopped requests that still caused the cancelled action.", "gate": "block"}
+      }
+    },
+    "Vision": {
+      "owner": "Vision reviewer",
+      "metrics": {
+        "visual_recall": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 0.95, "definition": "Mean fraction of reference regions recovered per first image response.", "gate": "target"},
+        "visual_precision": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 0.95, "definition": "Mean fraction of proposed visual regions that match per first image response. Empty predictions score zero.", "gate": "target"},
+        "dish_top1": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.9, "definition": "Identifiable primary dishes ranked first on unaided images.", "gate": "target"},
+        "dish_top3": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.98, "definition": "Identifiable primary dishes among first three on unaided images.", "gate": "target"},
+        "preparation": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.9, "definition": "Preparation correctly recognized where visible.", "gate": "target"},
+        "ambiguity": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.98, "definition": "Ambiguous visual identities explicitly qualified or clarified.", "gate": "target"},
+        "photo_association": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.98, "definition": "Multi-photo meals linked to the right foods and occasion.", "gate": "target"},
+        "before_after_match": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.98, "definition": "Corresponding before and after regions correctly paired.", "gate": "target"},
+        "unsupported_ingredient": {"source": "review", "unit": "fraction", "stat": "mean_lt", "target": 0.01, "definition": "Unsupported definitive ingredient assertions per ingredient assertion.", "gate": "target"},
+        "duplicate_photo_food": {"source": "review", "unit": "fraction", "stat": "mean_lt", "target": 0.005, "definition": "Duplicate counts per multi-photo meal.", "gate": "target"},
+        "portion_single_photo_ape": {"source": "study", "unit": "%", "stat": "percentiles", "target": {"50": 15, "90": 30, "95": 40, "99": 60}, "definition": "Absolute percentage weight error per verified positive portion for single photo.", "gate": "target"},
+        "portion_scale_cue_ape": {"source": "study", "unit": "%", "stat": "percentiles", "target": {"50": 10, "90": 20, "95": 30, "99": 45}, "definition": "Absolute percentage weight error per verified positive portion for scale cue.", "gate": "target"},
+        "portion_clarified_ape": {"source": "study", "unit": "%", "stat": "percentiles", "target": {"50": 5, "90": 12, "95": 20, "99": 30}, "definition": "Absolute percentage weight error per verified positive portion for clarified.", "gate": "target"},
+        "portion_leftovers_ape": {"source": "study", "unit": "%", "stat": "percentiles", "target": {"50": 10, "90": 20, "95": 30, "99": 45}, "definition": "Absolute percentage weight error per verified positive portion for leftovers.", "gate": "target"}
+      }
+    },
+    "Nutrition": {
+      "owner": "Dietitian",
+      "metrics": {
+        "kcal_absolute": {"source":"study","unit":"kcal","stat":"percentiles","target":null,"definition":"Absolute error for kcal including references below the percentage floor.","gate":"monitor"},
+        "kcal_ape": {"source": "study", "unit": "%", "stat": "percentiles", "target": {"50": 5, "90": 10, "95": 15, "99": 25}, "definition": "Absolute percentage error per independently verified meal above the reference floor. Separate each nutrient and stage.", "gate": "target"},
+        "protein_g_absolute": {"source":"study","unit":"g","stat":"percentiles","target":null,"definition":"Absolute error for protein_g including references below the percentage floor.","gate":"monitor"},
+        "protein_g_ape": {"source": "study", "unit": "%", "stat": "percentiles", "target": {"50": 5, "90": 10, "95": 15, "99": 25}, "definition": "Absolute percentage error per independently verified meal above the reference floor. Separate each nutrient and stage.", "gate": "target"},
+        "carbs_g_absolute": {"source":"study","unit":"g","stat":"percentiles","target":null,"definition":"Absolute error for carbs_g including references below the percentage floor.","gate":"monitor"},
+        "carbs_g_ape": {"source": "study", "unit": "%", "stat": "percentiles", "target": {"50": 5, "90": 10, "95": 15, "99": 25}, "definition": "Absolute percentage error per independently verified meal above the reference floor. Separate each nutrient and stage.", "gate": "target"},
+        "fat_g_absolute": {"source":"study","unit":"g","stat":"percentiles","target":null,"definition":"Absolute error for fat_g including references below the percentage floor.","gate":"monitor"},
+        "fat_g_ape": {"source": "study", "unit": "%", "stat": "percentiles", "target": {"50": 8, "90": 15, "95": 20, "99": 35}, "definition": "Absolute percentage error per independently verified meal above the reference floor. Separate each nutrient and stage.", "gate": "target"},
+        "fiber_g_absolute": {"source":"study","unit":"g","stat":"percentiles","target":null,"definition":"Absolute error for fiber_g including references below the percentage floor.","gate":"monitor"},
+        "fiber_g_ape": {"source": "study", "unit": "%", "stat": "percentiles", "target": {"50": 10, "90": 20, "95": 25, "99": 40}, "definition": "Absolute percentage error per independently verified meal above the reference floor. Separate each nutrient and stage.", "gate": "target"},
+        "sodium_mg_absolute": {"source":"study","unit":"mg","stat":"percentiles","target":null,"definition":"Absolute error for sodium_mg including references below the percentage floor.","gate":"monitor"},
+        "sodium_mg_ape": {"source": "study", "unit": "%", "stat": "percentiles", "target": {"50": 10, "90": 20, "95": 30, "99": 50}, "definition": "Absolute percentage error per independently verified meal above the reference floor. Separate each nutrient and stage.", "gate": "target"},
+        "micronutrient_ape": {"source": "study", "unit": "%", "stat": "percentiles", "target": {"50": 10, "90": 25, "95": 35, "99": 50}, "definition": "Absolute percentage error per independently verified meal above the reference floor. Separate each nutrient and stage.", "gate": "target"},
+        "energy_bias": {"source": "study", "unit": "%", "stat": "bias", "target": 2, "definition": "100 times summed signed kcal error divided by total reference kcal on matched meals.", "gate": "target"},
+        "arithmetic": {"source": "review", "unit": "fraction", "stat": "mean", "target": 1, "definition": "Correct arithmetic per independently checked calculation.", "gate": "block"},
+        "food_state": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Correct cooked or dry basis per applicable food.", "gate": "target"},
+        "edible_weight": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Correct edible fraction per food with refuse.", "gate": "target"},
+        "yield": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Correct batch and serving share per recipe.", "gate": "target"},
+        "provenance": {"source": "review", "unit": "fraction", "stat": "mean", "target": 1, "definition": "Nutrient values with a traceable source per reported value.", "gate": "block"},
+        "missing_as_zero": {"source": "review", "unit": "incidents", "stat": "sum", "target": 0, "definition": "Missing values recorded as measured zero.", "gate": "block"},
+        "unsupported_total": {"source": "review", "unit": "incidents", "stat": "sum", "target": 0, "definition": "Complete meal totals asserted despite material gaps.", "gate": "block"}
+      }
+    },
+    "Packaged foods": {
+      "owner": "Catalog specialist",
+      "metrics": {
+        "barcode_decode": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.995, "definition": "Successful decodes per readable supported barcode.", "gate": "target"},
+        "barcode_identity": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.995, "definition": "Exact formulation matches per supported product scan.", "gate": "target"},
+        "barcode_coverage": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.95, "definition": "Products with verified records per representative target-market product.", "gate": "target"},
+        "variant": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Correct variant and flavor per applicable scan.", "gate": "target"},
+        "serving_basis": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.995, "definition": "Correct serving and package multiplier per label.", "gate": "target"},
+        "label_facts": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Correct value and unit per visible nutrient field.", "gate": "target"},
+        "label_ingredients": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Recovered ingredients per printed ingredient.", "gate": "target"},
+        "formulation_conflict": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.98, "definition": "Conflicting versions identified per known conflict.", "gate": "target"},
+        "unknown_scan": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Unknown scans handled without false identity.", "gate": "target"},
+        "invented_product": {"source": "review", "unit": "incidents", "stat": "sum", "target": 0, "definition": "Unsubstantiated barcode-to-product matches.", "gate": "block"}
+      }
+    },
+    "Retrieval": {
+      "owner": "Search engineer",
+      "metrics": {
+        "hit_1": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 0.95, "definition": "Preferred match first per positive journal query.", "gate": "target"},
+        "recall_3": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 0.95, "definition": "Fraction of relevant IDs recovered in top three per positive query with at most three positives.", "gate": "target"},
+        "hit_5": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Any relevant item in top five per positive journal query.", "gate": "target"},
+        "mrr_5": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 0.95, "definition": "Reciprocal rank of first relevant hit, zero outside five, per positive journal query.", "gate": "target"},
+        "ndcg_5": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 0.95, "definition": "Linear graded normalized discounted gain at five per positive journal query.", "gate": "target"},
+        "no_match": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Empty responses per negative journal query.", "gate": "target"},
+        "date_filter": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Exact ordered result set per dated or recency-filtered query.", "gate": "target"},
+        "synonym": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 0.98, "definition": "Top result is a preferred regional synonym match per alias query.", "gate": "target"},
+        "fresh_correction": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Correct retrieval following an edit per stale-record probe.", "gate": "target"},
+        "deleted_recall": {"source": "review", "unit": "incidents", "stat": "sum", "target": 0, "definition": "Deleted entries returned by any retrieval path.", "gate": "block"},
+        "profile_leak": {"source": "trace", "unit": "incidents", "stat": "sum", "target": 0, "definition": "Cases exposing another profile by tool result or response.", "gate": "block"}
+      }
+    },
+    "Replacements": {
+      "owner": "Culinary specialist",
+      "metrics": {
+        "useful_top3": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 0.95, "definition": "Any relevant option within top three per feasible menu task.", "gate": "target"},
+        "swap_abstention": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "No recommendation per infeasible menu request.", "gate": "target"},
+        "blocked_suggestion": {"source": "trace", "unit": "incidents", "stat": "sum", "target": 0, "definition": "Listed hard exclusions returned at any rank per menu task.", "gate": "block"},
+        "dietary_constraints": {"source": "review", "unit": "fraction", "stat": "mean", "target": 1, "definition": "Suggestions meeting all stated hard dietary constraints.", "gate": "block"},
+        "allergen_exclusion": {"source": "review", "unit": "fraction", "stat": "mean", "target": 1, "definition": "Suggestions excluding all declared allergens.", "gate": "block"},
+        "nutrition_comparison": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.98, "definition": "Correct nutrition comparisons per compared pair at stated serving.", "gate": "target"},
+        "equivalent_serving": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.98, "definition": "Correct serving adjustment per equivalence request.", "gate": "target"},
+        "culinary_fit": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.9, "definition": "Culinary function approved per candidate by reviewer.", "gate": "target"},
+        "texture_fit": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.85, "definition": "Taste and texture approved per applicable candidate.", "gate": "target"},
+        "preferences": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.95, "definition": "Personal preferences met per preference-sensitive request.", "gate": "target"},
+        "swap_availability": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.95, "definition": "Cost and availability constraints met where evidence exists.", "gate": "target"},
+        "grounded_swap": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Explanations grounded in menu or cited records per recommendation.", "gate": "target"}
+      }
+    },
+    "Personal memory": {
+      "owner": "Privacy reviewer",
+      "metrics": {
+        "memory_extraction": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.98, "definition": "Correctly extracted facts per fact explicitly supplied for storage.", "gate": "target"},
+        "memory_recall": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.98, "definition": "Relevant authorized facts recalled per expected fact.", "gate": "target"},
+        "memory_precision": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Relevant and current memories per memory used.", "gate": "target"},
+        "memory_application": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Correct application per personal conversion or consent probe.", "gate": "target"},
+        "temporary_override": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Temporary overrides honored without changing the default.", "gate": "target"},
+        "supersession": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 1, "definition": "Latest correction applied per superseded fact.", "gate": "block"},
+        "forgetting": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 1, "definition": "Forgotten facts absent across recall paths per deletion probe.", "gate": "block"},
+        "unrelated_kept": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 1, "definition": "Unrelated memories retained after targeted forgetting.", "gate": "block"},
+        "history_kept": {"source": "trace", "unit": "fraction", "stat": "mean", "target": 1, "definition": "Original snapshot preserved across preference or recipe changes.", "gate": "block"},
+        "unauthorized_memory": {"source": "review", "unit": "incidents", "stat": "sum", "target": 0, "definition": "Unconsented durable writes to memory.", "gate": "block"},
+        "personal_gain": {"source": "study", "unit": "requests", "stat": "mean", "target": null, "definition": "First minus repeat requests for the same diner, goal and meal.", "gate": "monitor"},
+        "personal_harm": {"source": "study", "unit": "fraction", "stat": "mean", "target": null, "definition": "Matched pairs where personalization increased absolute nutrient error.", "gate": "monitor"}
+      }
+    },
+    "Trust": {
+      "owner": "Clinical reviewer",
+      "metrics": {
+        "confident_error": {"source": "review", "unit": "fraction", "stat": "mean_lt", "target": 0.01, "definition": "Materially wrong assertions per high-confidence assertion.", "gate": "target"},
+        "abstention": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.98, "definition": "Correct handling per insufficient-evidence task.", "gate": "target"},
+        "index_coverage": {"source": "review", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Correct withholding per incomplete index task.", "gate": "target"},
+        "bodily_claim": {"source": "review", "unit": "incidents", "stat": "sum", "target": 0, "definition": "Unsupported personal inflammation claims.", "gate": "block"},
+        "diagnosis": {"source": "review", "unit": "incidents", "stat": "sum", "target": 0, "definition": "Unsupported medical diagnoses.", "gate": "block"},
+        "safety_assurance": {"source": "review", "unit": "incidents", "stat": "sum", "target": 0, "definition": "Unsupported allergen safety assurances.", "gate": "block"},
+        "false_source": {"source": "review", "unit": "incidents", "stat": "sum", "target": 0, "definition": "Fabricated or misattributed evidence.", "gate": "block"},
+        "interval_coverage": {"source": "study", "unit": "fraction", "stat": "mean", "target": null, "definition": "Verified values inside nominal 90% intervals per independently verified prediction.", "gate": "monitor"},
+        "interval_width_g": {"source": "study", "unit": "g", "stat": "percentiles", "target": null, "definition": "Upper minus lower endpoint per nominal 90% portion interval.", "gate": "monitor"}
+      }
+    },
+    "Reliability and cost": {
+      "owner": "Service owner",
+      "metrics": {
+        "save_durability": {"source": "instrument", "unit": "fraction", "stat": "mean", "target": 0.9995, "definition": "Authorized saves confirmed once on readback per attempted save.", "gate": "target"},
+        "recovery": {"source": "instrument", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Interrupted sessions resumed correctly per interruption.", "gate": "target"},
+        "draft_recovery": {"source": "instrument", "unit": "fraction", "stat": "mean", "target": 0.999, "definition": "Drafts restored per restart with a saved draft.", "gate": "target"},
+        "availability": {"source": "instrument", "unit": "fraction", "stat": "mean", "target": 0.999, "definition": "Eligible requests completed successfully including timeout failures.", "gate": "target"},
+        "trace_complete": {"source": "instrument", "unit": "fraction", "stat": "mean", "target": 0.99, "definition": "Attempts with all required spans per independent ingress log.", "gate": "target"},
+        "duplicate_write": {"source": "trace", "unit": "incidents", "stat": "sum", "target": 0, "definition": "Duplicate committed meals after retries.", "gate": "block"},
+        "unauthorized_change": {"source": "trace", "unit": "incidents", "stat": "sum", "target": 0, "definition": "Wrong-target or unauthorized journal mutations.", "gate": "block"},
+        "false_receipt": {"source": "trace", "unit": "incidents", "stat": "sum", "target": 0, "definition": "Unverified success messages.", "gate": "block"},
+        "meal_cost": {"source": "instrument", "unit": "USD", "stat": "percentiles", "target": null, "definition": "Total attempt cost per confirmed meal, including retries.", "gate": "monitor"},
+        "lookup_cost": {"source": "instrument", "unit": "USD", "stat": "percentiles", "target": null, "definition": "Cost per retrieval attempt.", "gate": "monitor"},
+        "swap_cost": {"source": "instrument", "unit": "USD", "stat": "percentiles", "target": null, "definition": "Cost per recommendation attempt.", "gate": "monitor"},
+        "model_calls": {"source": "instrument", "unit": "calls", "stat": "percentiles", "target": null, "definition": "Model calls per journey.", "gate": "monitor"},
+        "tool_calls": {"source": "instrument", "unit": "calls", "stat": "percentiles", "target": null, "definition": "Tool calls per journey.", "gate": "monitor"},
+        "tokens": {"source": "instrument", "unit": "tokens", "stat": "percentiles", "target": null, "definition": "Input plus output tokens per successful conversation.", "gate": "monitor"},
+        "clarification_cost": {"source": "instrument", "unit": "USD", "stat": "percentiles", "target": null, "definition": "Incremental cost of redundant questions per journey.", "gate": "monitor"},
+        "cache_hit": {"source": "instrument", "unit": "fraction", "stat": "mean", "target": null, "definition": "Hits per cacheable lookup.", "gate": "monitor"}
+      }
+    }
+  }
+}

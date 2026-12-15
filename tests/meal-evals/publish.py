@@ -11,6 +11,8 @@ from langfuse import Evaluation, Langfuse
 from langfuse.api import AnnotationQueueObjectType, ConfigCategory, ScoreConfigDataType
 
 from evaluate import CASES, JOURNAL, read
+from kpis import VERSION
+from scorecard import from_reports, load_report, save
 
 DATASET = "Chow Chow meal journeys v1"
 ASSETS = read("assets.json")
@@ -93,23 +95,6 @@ def queue(lf, mode):
     return service.create_queue(name=name, description=instruction, score_config_ids=[config.id])
 
 
-def load_report(path):
-    report = json.loads(path.read_text())
-    rows = report["results"]["results"]
-    if not rows or report["results"]["stats"]["errors"]:
-        raise ValueError("Resolve provider errors before publishing a report")
-    outputs = {}
-    for row in rows:
-        output = row["response"]["output"]
-        key = row["vars"]["case_id"]
-        if (key in outputs or key not in CASES or key != output["run"]["id"]
-                or row["success"] != output["passed"]):
-            raise ValueError(f"Inconsistent result for {key}")
-        outputs[key] = output
-    mode, = {o["mode"] for o in outputs.values()}
-    return mode, outputs, report["evalId"]
-
-
 def recorded(lf, experiment_id):
     records = {}
     cursor = None
@@ -123,14 +108,15 @@ def recorded(lf, experiment_id):
             return records
 
 
-def publish(lf, report=None):
+def publish(lf, report=None, *, enqueue=True):
     if report:
         mode, outputs, name = load_report(report)
+        card = from_reports([report])
     else:
         mode, outputs, name = "reference", dict.fromkeys(CASES), "Proposed answers v1"
     project, = lf.api.projects.get().data
     items = sync_dataset(lf)
-    review = queue(lf, mode)
+    review = queue(lf, mode) if enqueue else None
     experiment_id = hashlib.sha256(f"{project.id}:{DATASET}:{mode}:{name}".encode()).hexdigest()[:32]
     by_id = {items[key].id: key for key in outputs}
     traces = recorded(lf, experiment_id)
@@ -142,17 +128,26 @@ def publish(lf, report=None):
             return {"case": key, "source": "Proposed answer for review only", **item.expected_output}
         observation = outputs[key]
         return {"case": key, "source": mode, "observed": observation["run"],
-                "criterion": observation["criterion"], "reference": item.expected_output}
+                "criterion": observation["criterion"], "reference": item.expected_output,
+                "contract": observation["contract"], "signals": observation["signals"]}
 
     def scores(*, output, **kwargs):
         data = outputs[output["case"]]
         values = {"diagnostic_pass" if mode == "sample" else "verified_pass": data["passed"]}
         values.update({k: v for k, v in data["metrics"].items() if type(v) in (int, float, bool)})
+        values.update({"kpi." + k: v for k, v in data["signals"].items() if type(v) in (int, float, bool)})
         return [Evaluation(name=k, value=float(v)) for k, v in values.items()]
+
+    def run_scores(**kwargs):
+        return [Evaluation(name=f"{key}.p{stat}" if stat.isdigit() else f"{key}.{stat}",
+                           value=float(value), comment=f"n={metric['n']} · {metric['status'][stat]}")
+                for key, metric in card["metrics"].items()
+                for stat, value in metric["values"].items() if value is not None]
 
     if missing:
         result = lf.run_experiment(name=DATASET, run_name=f"{mode} - {name}", data=missing,
             experiment_id=experiment_id, task=task, evaluators=[] if mode == "reference" else [scores],
+            run_evaluators=[run_scores] if report else [], metadata={"kpi_version": VERSION} if report else {},
             max_concurrency=4)
         if len(result.item_results) != len(missing):
             raise RuntimeError("Incomplete Langfuse experiment. Check server and retry.")
@@ -164,20 +159,25 @@ def publish(lf, report=None):
         else:
             raise RuntimeError(f"Waiting for ingestion of {len(by_id.keys() - traces.keys())} items. Retry later.")
 
-    service = lf.api.annotation_queues
-    queued = {i.object_id for i in pages(service.list_queue_items, review.id)}
-    for item_id in by_id:
-        trace = traces[item_id]
-        if trace not in queued:
-            service.create_queue_item(review.id, object_id=trace, object_type=AnnotationQueueObjectType.TRACE)
-    after = {i.object_id for i in pages(service.list_queue_items, review.id)}
-    if not {traces[k] for k in by_id} <= after:
-        raise RuntimeError("Some traces did not reach the review queue")
+    if review:
+        service = lf.api.annotation_queues
+        queued = {i.object_id for i in pages(service.list_queue_items, review.id)}
+        for item_id in by_id:
+            trace = traces[item_id]
+            if trace not in queued:
+                service.create_queue_item(review.id, object_id=trace, object_type=AnnotationQueueObjectType.TRACE)
+        after = {i.object_id for i in pages(service.list_queue_items, review.id)}
+        if not {traces[k] for k in by_id} <= after:
+            raise RuntimeError("Some traces did not reach the review queue")
     root = os.environ["LANGFUSE_BASE_URL"].rstrip("/") + "/project/" + project.id
-    print(f"{len(by_id)} {mode} items verified in {review.name} ({len(after)} total)")
+    if report:
+        links = {key: f"{root}/traces/{traces[item_id]}" for item_id, key in by_id.items()}
+        save(card, report, links)
+    if review:
+        print(f"{len(by_id)} {mode} items verified in {review.name} ({len(after)} total)")
+        print(f"{root}/annotation-queues/{review.id}")
     print(f"{root}/datasets/{next(iter(items.values())).dataset_id}")
     print(f"{root}/experiments/results?baseline={experiment_id}")
-    print(f"{root}/annotation-queues/{review.id}")
 
 
 def configure(local_keys):
@@ -199,9 +199,9 @@ def configure(local_keys):
             raise ValueError(f"Set {key} explicitly before publishing")
 
 
-def send(report, local_keys):
+def send(report, local_keys, *, enqueue=True):
     configure(local_keys)
-    publish(Langfuse(), report)
+    publish(Langfuse(), report, enqueue=enqueue)
 
 
 if __name__ == "__main__":
@@ -210,5 +210,8 @@ if __name__ == "__main__":
     source.add_argument("--references", action="store_true")
     source.add_argument("--report", type=Path)
     parser.add_argument("--local-keys", type=Path, help="Private local meal project env file")
+    parser.add_argument("--experiment-only", action="store_true", help="Publish scores without queue items")
     args = parser.parse_args()
-    send(args.report, args.local_keys)
+    if args.references and args.experiment_only:
+        parser.error("--experiment-only needs --report")
+    send(args.report, args.local_keys, enqueue=not args.experiment_only)

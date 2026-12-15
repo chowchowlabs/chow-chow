@@ -4,7 +4,7 @@ Version 1.0 • 80 synthetic development cases • **Proposed answers, pending i
 
 A plate can be recognized correctly while the journal records the wrong meal. Evaluate what the assistant saw, what the diner reported, what it retrieved, how it handled uncertainty and what it ultimately saved. Count the information the diner had to supply along the way.
 
-**[Run with Promptfoo and review in Langfuse](RUN.md)** · [Expert calibration and independent validation](REVIEW.md)
+**[KPI definitions and release checks](KPI.md)** · **[Run with Promptfoo and review in Langfuse](RUN.md)** · [Expert calibration and independent validation](REVIEW.md)
 
 | Cases | What can go wrong |
 | --- | --- |
