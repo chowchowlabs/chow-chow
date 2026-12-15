@@ -4,12 +4,13 @@ import argparse
 import copy
 import json
 import mimetypes
+import os
 from http.server import HTTPServer
 from pathlib import Path
 from secrets import token_urlsafe
 from urllib.parse import urlsplit
 
-from meal import Meal
+from meal import DEFAULT_MODEL, MODELS, Meal, haiku, local_parser
 from meal_sources import Sources
 from personal import Journal
 from retrieval import Graph
@@ -24,7 +25,10 @@ ASSETS = {
 
 
 class Lab:
-    def __init__(self, sources, journal):
+    def __init__(self, sources, journal, model=DEFAULT_MODEL, *, enable_haiku=False):
+        self.enable_haiku = enable_haiku
+        self.model = model
+        self.parser = local_parser(model)
         self.sources = sources
         self.owner = journal
         self.drafts = {}
@@ -32,6 +36,8 @@ class Lab:
     def home(self):
         return {
             "user": self.owner.user,
+            "haiku": self.enable_haiku,
+            "model": self.model,
             "entries": self.owner.history(),
             "memories": self.owner.memories(),
         }
@@ -45,7 +51,18 @@ class Lab:
             self.owner.forget(int(body["food"]), body["term"], body["unit"])
             return self.home()
         if kind in ("start", "repeat"):
-            session = Meal(self.sources, self.owner)
+            cloud = body.get("haiku", False)
+            if type(cloud) is not bool or (
+                cloud and (not self.enable_haiku or kind != "start")
+            ):
+                raise ValueError("Haiku is unavailable for this action.")
+            session = Meal(
+                self.sources,
+                self.owner,
+                haiku if cloud else self.parser,
+                goal=body.get("goal", "kcal"),
+                quick=body.get("quick", False),
+            )
             data = (
                 session.start(text)
                 if kind == "start"
@@ -128,13 +145,30 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("private", type=Path)
     parser.add_argument("--port", default=18798, type=int)
+    parser.add_argument("--model", choices=MODELS, default=DEFAULT_MODEL)
+    parser.add_argument(
+        "--enable-haiku",
+        action="store_true",
+        help="Offer Anthropic parsing for individually opted-in synthetic meals",
+    )
     args = parser.parse_args()
+    if args.enable_haiku:
+        if not os.environ.get("ANTHROPIC_API_KEY"):
+            parser.error("Haiku requires ANTHROPIC_API_KEY in the server environment")
+        try:
+            from importlib import import_module
+
+            import_module("companion.ai")
+        except ImportError:
+            parser.error(
+                "Add the repository root to PYTHONPATH and install Companion dependencies"
+            )
     if args.private.resolve().is_relative_to(args.root.resolve()):
         parser.error("Use a separate directory for the personal journal")
     with HTTPServer(("127.0.0.1", args.port), TestUserHandler) as server:
         g = Graph(args.root)
         owner = Journal(args.private)
-        server.lab = Lab(Sources(g), owner)
+        server.lab = Lab(Sources(g), owner, args.model, enable_haiku=args.enable_haiku)
         try:
             server.serve_forever()
         finally:

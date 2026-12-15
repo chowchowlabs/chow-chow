@@ -121,10 +121,26 @@ def talk(sources, journal, text, answers, model=None):
     session = Meal(sources, journal, **({"model": model} if model else {}))
     entry = session.start(text)
     questions = []
-    for answer in answers:
+    remaining = list(answers)
+    while remaining and entry["question"]:
         q = entry["question"]
-        if not q:
-            raise ValueError(f"Did not ask before {answer}")
+
+        # Match the scripted user's reply to the question, independent of priority.
+        def fits(value, q=q):
+            if isinstance(value, int):
+                return any(c.endswith(f"#{value}") for c in q["choices"])
+            if q["kind"] == "share":
+                return value in q["choices"]
+            if q["kind"] == "memory":
+                return value in ("Remember", "Just this meal")
+            if value in ("1/4", "All", "Half", "Remember", "Just this meal"):
+                return False
+            return value in q["choices"] or q["kind"] in ("amount", "clarify")
+
+        answer = next((v for v in remaining if fits(v)), None)
+        if answer is None:
+            raise ValueError(f"No scripted answer for {q['text']}")
+        remaining.remove(answer)
         questions.append(q["kind"])
         if isinstance(answer, int):
             match = [s for s in q["choices"] if s.endswith(f"#{answer}")]
@@ -137,6 +153,8 @@ def talk(sources, journal, text, answers, model=None):
                 raise ValueError(f"Missing {answer} in {q}")
             answer = match[0]
         entry = session.answer(answer)
+    if remaining and entry["share"] is not None:
+        raise ValueError(f"Unused answers {remaining}")
     if entry["question"]:
         raise ValueError(f"Unexpected question {entry['question']}")
     return entry, questions

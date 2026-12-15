@@ -54,9 +54,9 @@ class Personal(unittest.TestCase):
 
     def test_graph_bounds(self):
         a = self.session
-        self.assertEqual(a.start("I used 2 cups rye")["question"]["kind"], "amount")
-        a.answer("Use estimate")
-        result = a.answer("2 of 8")
+        self.assertEqual(a.start("I used 2 cups rye")["question"]["kind"], "share")
+        a.answer("2 of 8")
+        result = a.answer("Use estimate")
         self.assertEqual(result["totals"]["kcal"], [187.5, 150, 210])
         self.assertEqual(result["status"], "estimated")
         self.mira.save(a.token, a.title, result)
@@ -65,9 +65,9 @@ class Personal(unittest.TestCase):
     def test_teaching(self):
         a = self.session
         a.start("I used 2 cups rye")
+        a.answer("Half")
         self.assertEqual(a.answer("I weighed 280 g")["question"]["kind"], "memory")
-        a.answer("Remember")
-        result = a.answer("Half")
+        result = a.answer("Remember")
         self.assertFalse(self.mira.memories())
         self.mira.save(a.token, a.title, result)
         self.assertEqual(self.mira.memories()[0]["grams"], 140)

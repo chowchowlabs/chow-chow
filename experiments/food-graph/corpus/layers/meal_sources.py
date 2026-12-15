@@ -112,7 +112,40 @@ class Sources:
             norm(term),
             words[-1],
         )
-        return [{"id": i, "name": n, "kind": k} for i, n, k, _ in rows]
+
+        # An exact food name outranks compounds such as honey mustard and banana peppers.
+        def tokens(name):
+            return sorted(
+                w.removesuffix("s") if len(w) > 4 else w for w in norm(name).split()
+            )
+
+        exact = [r for r in rows if tokens(r[1]) == tokens(term)]
+        return [{"id": i, "name": n, "kind": k} for i, n, k, _ in exact or rows]
+
+    def wang_matches(self, term):
+        # Include a distinct historical source. Never copy an index to a modern food.
+        words = re.findall(r"[^\W_]+", norm(term))
+        if not words or len(words) > 14 or term.isdigit():
+            return []
+        conditions = " AND ".join("regexp_matches(norm(description),?)" for _ in words)
+        rows = self.g.sql(
+            """SELECT code,description FROM wang WHERE status='reproduced'
+          AND norm(description)=norm(survey_name) AND isfinite(fii) AND """
+            + conditions
+            + """
+          ORDER BY (norm(description)=?) DESC,length(description),code LIMIT 5""",
+            *(r"\b" + re.escape(w) + r"\b" for w in words),
+            norm(term),
+        )
+        return [
+            {
+                "id": 600000000 + c,
+                "name": n,
+                "kind": "USDA 2017–18",
+                "details": "USDA 2017–18 · Wang S1",
+            }
+            for c, n in rows
+        ]
 
     def measure(self, term, unit):
         matches = self.g.sql(
@@ -170,13 +203,23 @@ class Sources:
         for nid, value in rows:
             if nid in CODES:
                 values.setdefault(CODES[nid], set()).add(value)
-        return {
+        result = {
             k: next(iter(v))
             for k, v in values.items()
             if len(v) == 1
             and None not in v
             and all(math.isfinite(x) and x >= 0 for x in v)
         }
+
+        if 600000000 <= key < 700000000:
+            scores = self.g.sql(
+                """SELECT fii FROM wang WHERE code=? AND status='reproduced'
+                AND norm(description)=norm(survey_name) AND isfinite(fii)""",
+                key - 600000000,
+            )
+            if len(scores) == 1:
+                result["fii"] = scores[0][0]
+        return result
 
     def composition(self, key):
         if key < 100000000:

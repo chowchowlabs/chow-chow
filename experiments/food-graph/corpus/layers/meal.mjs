@@ -27,6 +27,7 @@ const metrics = {
   fat: ["Fat", "g"],
   fiber: ["Fiber", "g"],
   sodium: ["Sodium", "mg"],
+  fii: ["Wang S1 contribution", "FII"],
 };
 let draft,
   working = false;
@@ -86,6 +87,23 @@ function summary(meal, editable = false) {
       grid.append(cell);
     }
     box.append(grid);
+    if (meal.items.some((r) => r.automatic))
+      box.append(
+        el(
+          "p",
+          "Quick review used recipe weights. Open each estimated food to check or change it before saving.",
+        ),
+      );
+    if (meal.goal === "fii" || meal.totals.fii)
+      box.append(
+        el(
+          "p",
+          meal.totals.fii
+            ? "Sum of raw Wang S1 values scaled by weight. This research estimate cannot predict an individual response."
+            : "Wang FII withheld. Every food needs a verified 2017–18 reference and an amount.",
+          "meta",
+        ),
+      );
     if (meal.totals.kcal?.[1] !== meal.totals.kcal?.[2])
       box.append(
         el(
@@ -105,7 +123,11 @@ function summary(meal, editable = false) {
             ? num(r.servings * meal.share) + " serving(s)"
             : r.basis),
     );
-    d.append(el("p", r.raw + " · " + r.basis));
+    d.append(
+      el("p", r.raw + " · " + r.basis + (r.automatic ? " · quick review" : "")),
+    );
+    if (r.values?.fii)
+      d.append(link(r.id - 100000000, "View published Wang S1 value ↗"));
     if (r.id) d.append(link(r.id, "View food #" + r.id + " ↗"));
     if (r.evidence) {
       const e = r.evidence;
@@ -204,6 +226,8 @@ function reset() {
   $("#status").textContent = "";
 }
 function history(data) {
+  $("#remote").hidden = !data.haiku;
+  $("#haiku").checked = false;
   const entries = $("#entries"),
     mem = $("#memories");
   entries.replaceChildren();
@@ -249,6 +273,40 @@ function present(d) {
   }
   const q = d.question;
   $("#prompt").textContent = q.text;
+  const why = $("#why");
+  why.replaceChildren();
+  if (q.ranking) {
+    const heading = metrics[d.goal][0];
+    const explanation = details("Why this question? · " + heading);
+    const list = el("ol");
+    for (const item of q.ranking) {
+      const li = el("li");
+      li.append(el("strong", item.label), el("p", item.reason));
+      if (item.priority != null)
+        li.append(
+          el(
+            "p",
+            "Priority " +
+              Number(item.priority.toPrecision(3)) +
+              " · useful reply weight " +
+              item.chance +
+              " · effort " +
+              item.effort,
+            "meta",
+          ),
+        );
+      list.append(li);
+    }
+    explanation.append(
+      list,
+      el(
+        "p",
+        "Food and safety checks come first. For comparable answers, priority is the variance they could resolve, multiplied by the useful reply weight and divided by effort. These are illustrative assumptions. Each reply changes the comparison.",
+        "meta",
+      ),
+    );
+    why.append(explanation);
+  }
   $("#clues").replaceChildren(...(q.clues || []).map((c) => el("p", c)));
   $("#choices").replaceChildren(
     ...q.choices.map((s) => button(s, () => answer(s))),
@@ -262,7 +320,7 @@ function present(d) {
       clarify: "Ingredients and amounts",
       servings: "Number of servings",
     }[q.kind] || "Your answer";
-  $("#answer").hidden = ["memory", "label"].includes(q.kind);
+  $("#answer").hidden = ["memory", "label", "split"].includes(q.kind);
   $("#prompt").focus({ preventScroll: true });
   $("#prompt").scrollIntoView({ block: "nearest" });
 }
@@ -306,9 +364,33 @@ async function send(data) {
 function answer(text) {
   return send({ action: "answer", token: draft.token, text });
 }
+function settings() {
+  const goal = $("#goal").value;
+  const limits = {
+    kcal: "20 kcal",
+    protein: "1 g of protein",
+    carbs: "2 g of carbs",
+    fat: "1 g of fat",
+    fiber: "0.5 g of fiber",
+    sodium: "50 mg of sodium",
+  };
+  $("#quick").disabled = goal === "fii";
+  $("#limits").textContent =
+    goal === "fii"
+      ? "Quick estimates are off. Only matched USDA 2017–18 foods with reproduced Wang S1 values qualify."
+      : "Skip remaining weight questions only when the combined recipe range spans at most " +
+        limits[goal] +
+        (goal === "kcal" ? "" : " and 20 kcal") +
+        ". You review before saving.";
+  return { goal, quick: $("#quick").checked && !$("#quick").disabled };
+}
+$("#goal").onchange = settings;
+settings();
 $("#entry").onsubmit = (e) => {
   e.preventDefault();
-  send({ action: "start", text: $("#meal").value });
+  const haiku = !$("#remote").hidden && $("#haiku").checked;
+  $("#haiku").checked = false;
+  send({ action: "start", text: $("#meal").value, haiku, ...settings() });
 };
 $("#answer").onsubmit = (e) => {
   e.preventDefault();
@@ -318,6 +400,7 @@ $("#save").onclick = () => send({ action: "save", token: draft.token });
 $("#restart").onclick = reset;
 for (const text of [
   "I used one cup of flour",
+  "I ate 1 cup rolled oats and 1 cup all purpose flour",
   "I used 1 cup all-purpose flour and 20 g honey and ate 2 of 8 muffins",
   "I ate 150 g of raw banana and 15 g of honey",
   "I had a bowl of brown rice",

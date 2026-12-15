@@ -23,7 +23,9 @@
         >
       </header>
       <h1>Mira’s meal journal</h1>
-      <p class="meta">Synthetic test user · Local only · Use fictional meals</p>
+      <p class="meta">
+        Synthetic test user · Local journal · Use fictional meals
+      </p>
       <div class="view-switch" role="group" aria-label="Meal lab sections">
         <button data-page="log" aria-pressed="true">Log a meal</button
         ><button data-page="journal" aria-pressed="false">Journal</button
@@ -41,6 +43,33 @@
               rows="3"
               placeholder="I used a cup of flour and 20 g honey. I ate two of eight muffins."
             ></textarea>
+            <div class="preferences">
+              <label for="goal">Prioritize questions about</label>
+              <select id="goal">
+                <option value="kcal">Energy</option>
+                <option value="protein">Protein</option>
+                <option value="carbs">Carbohydrates</option>
+                <option value="fat">Fat</option>
+                <option value="fiber">Fiber</option>
+                <option value="sodium">Sodium</option>
+                <option value="fii">Wang FII · research only</option>
+              </select>
+            </div>
+            <label class="quick"
+              ><input type="checkbox" id="quick" />Use small graph estimates for
+              review</label
+            >
+            <p id="limits" class="meta"></p>
+            <div id="remote" hidden>
+              <label class="quick"
+                ><input id="haiku" type="checkbox" autocomplete="off" />Try
+                Haiku 5.5 for this meal</label
+              >
+              <p class="meta">
+                For ambiguous wording, send this fictional description to
+                Anthropic. Saved meals and personal measurements stay here.
+              </p>
+            </div>
             <button class="solid">Review meal</button>
           </form>
           <h2>Try an example</h2>
@@ -54,6 +83,7 @@
           <p id="said"></p>
           <div id="dialog" hidden>
             <h2 id="prompt" tabindex="-1"></h2>
+            <div id="why"></div>
             <div id="clues"></div>
             <div id="choices"></div>
             <form id="answer" class="row">

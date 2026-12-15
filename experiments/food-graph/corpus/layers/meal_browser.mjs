@@ -53,14 +53,31 @@ try {
     await p.locator("#meal").evaluate((n) => n.matches(":focus-visible")),
   );
   await shot("l5-start");
+  if (process.env.TEST_HAIKU === "1") {
+    await p.locator("#haiku").check();
+    await p.locator("#meal").fill("I had toast and coffee");
+    await click("Review meal");
+    await visible("Suggested split · toast / coffee");
+    await click("Separate foods");
+    await visible("Which reference");
+    await click("Start over");
+    assert.equal(await p.locator("#haiku").isChecked(), false);
+  } else {
+    assert.equal(await p.locator("#haiku").isVisible(), false);
+  }
   await click("I used one cup of flour");
   await click("all purpose flour");
+  await visible("What fraction");
+  await p.locator("#why summary").click();
+  await visible("Batch fraction");
+  assert.equal(await p.locator("#why li").count(), 2);
+  await shot("l5-rank");
+  await click("1/4");
   await click(/#400168894/);
   await visible("529 websites");
   await shot("l5-flour");
   await reply("My scale said 132 g");
   await click("Remember");
-  await click("1/4");
   await visible("120.12 kcal");
   await click("Save meal");
   await visible("Meal saved");
@@ -105,12 +122,12 @@ try {
     await click("I used one cup of flour");
     await click("all purpose flour");
     await fits();
+    await visible("What fraction");
+    await reply("2 of 8");
     await click(/#400168894/);
     await visible("529 websites");
     await fits();
     await click(/Use estimate/);
-    await visible("What fraction");
-    await reply("2 of 8");
     await visible("113.75 kcal");
     await visible("109.2–127.4 kcal");
     await fits();
@@ -127,6 +144,36 @@ try {
     (await (await fetch(base + "history")).json()).entries.length,
     3,
   );
+  await click("Log a meal");
+  for (const [goal, expected] of [
+    ["kcal", "weigh in total"],
+    ["sodium", "Which reference"],
+  ]) {
+    await p.locator("#goal").selectOption(goal);
+    await click(/I ate 1 cup rolled oats/);
+    await click(/#402346396/);
+    await visible(expected);
+    await p.locator("#why summary").click();
+    await fits();
+    await shot("l5-compare-" + goal);
+    await click("Start over");
+  }
+  await p.locator("#goal").selectOption("kcal");
+  await p.locator("#quick").check();
+  await p.locator("#meal").fill("I had 1 tbsp all purpose flour");
+  await click("Review meal");
+  await click(/#400168894/);
+  await visible("Quick review used recipe weights");
+  await visible("29.12 kcal");
+  await click("Start over");
+  await p.locator("#goal").selectOption("fii");
+  assert.ok(await p.locator("#quick").isDisabled());
+  await p.locator("#meal").fill("I ate 25 g honey");
+  await click("Review meal");
+  await click(/#691302010/);
+  await visible("76 kcal");
+  await visible("Sum of raw Wang");
+  await fits();
   assert.deepEqual(errors, []);
   console.log(
     "Passed saved weight, repeat, forgetting, incomplete, light, dark, keyboard and enlarged narrow layout.",

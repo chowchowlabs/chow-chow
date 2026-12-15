@@ -8,11 +8,11 @@ from urllib.request import Request, urlopen
 from retrieval import TOOLS, Graph
 
 
-def choose(prompt, schema):
+def choose(prompt, schema, *, model="qwen3:4b"):
     body = {
-        "model": "qwen3:4b",
+        "model": model,
         "stream": False,
-        "think": False,
+        **({"think": False} if model.startswith("qwen") else {}),
         "options": {"temperature": 0, "num_predict": 135, "num_ctx": 4096},
         "format": {
             "type": "object",

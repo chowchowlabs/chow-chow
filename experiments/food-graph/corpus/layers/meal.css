@@ -138,3 +138,40 @@ footer {
     flex-grow: 1;
   }
 }
+.preferences,
+#main .quick {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-block: 0.8rem;
+}
+#goal {
+  background: var(--panel);
+  border: 1px solid var(--field-edge);
+  border-radius: var(--control-radius);
+  color: inherit;
+  min-height: var(--touch-size);
+  font: inherit;
+  padding: 0.45rem;
+  max-width: 100%;
+}
+#main .quick input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  min-height: 0;
+  flex: none;
+  margin: 0;
+}
+#main .quick {
+  flex-wrap: nowrap;
+}
+#why ol {
+  padding-inline-start: 1.5rem;
+}
+#why li p {
+  margin: 0.25rem 0 0.45rem;
+}
+#why li {
+  margin-block: 0.75rem;
+}
