@@ -92,7 +92,7 @@ class GraphTests(unittest.TestCase):
         rows = [
             {
                 "food": "healthy",
-                "candidate": "haldi (ground turmeric)",
+                "unclear": True,
                 "quantity": 1,
                 "unit": "tsp",
             },
@@ -104,7 +104,7 @@ class GraphTests(unittest.TestCase):
         self.assertIn("1 of 2", plan["questions"][0]["reason"])
         self.assertAlmostEqual(plan["questions"][0]["priority"], 70875)
         known = self.g.clarify(rows, share=0.25, memory={})
-        self.assertIn("haldi", known["next_question"])
+        self.assertIn("healthy", known["next_question"])
         self.assertIsNone(known["questions"][0]["priority"])
         rows[0]["deferred"] = True
         stop = self.g.clarify(rows, share=0.25, memory={}, allow_estimates=True)
@@ -123,7 +123,7 @@ class GraphTests(unittest.TestCase):
             "unit": "g",
             "identified": True,
         }
-        unclear = {"food": "uncertain", "candidate": "alternative"}
+        unclear = {"food": "uncertain", "unclear": True}
         plan = self.g.clarify([clear, unclear], memory={})
         self.assertEqual(plan["unavailable"], [0])
         self.assertEqual(plan["questions"][0]["kind"], "share")
@@ -138,7 +138,7 @@ class GraphTests(unittest.TestCase):
         self.g.source.nutrients.side_effect = lambda key: {"fii": -2}
         items = [
             {"food": "rye", "food_id": 400000001, "quantity": 100, "unit": "g"},
-            {"food": "unclear", "candidate": "something"},
+            {"food": "unclear", "unclear": True},
         ]
         plan = self.g.clarify(items, goal="fii", memory={})
         self.assertTrue(all(q["priority"] is None for q in plan["questions"]))
@@ -168,7 +168,7 @@ class GraphTests(unittest.TestCase):
         self.assertIsNotNone(ask([item, item])["next_question"])
         self.assertIn("26 g", ask([item], {("rye", "cup"): 130})["next_question"])
         self.assertFalse(
-            ask([item, {"food": "noise", "candidate": "rye", "deferred": True}])[
+            ask([item, {"food": "noise", "unclear": True, "deferred": True}])[
                 "estimates"
             ]
         )
@@ -182,8 +182,8 @@ class GraphTests(unittest.TestCase):
         for args in [
             {"share": 1, "share_deferred": True},
             {"allow_estimates": "false"},
-            {"items": [{"food": "unknown", "candidate": "rye", "food_id": 400000001}]},
-            {"items": [{"food": "unknown", "candidate": "rye", "identified": True}]},
+            {"items": [{"food": "unknown", "unclear": True, "food_id": 400000001}]},
+            {"items": [{"food": "unknown", "unclear": True, "identified": True}]},
             {"items": [{"food": "rye", "deferred": "no"}]},
         ]:
             with self.assertRaises(ValueError):

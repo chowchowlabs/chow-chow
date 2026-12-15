@@ -83,14 +83,14 @@ The caller supplies an optional per-request map of normalized food name and hous
 
 ### Choosing one follow-up
 
-Pass the full list to `rank_clarifications`. Use `share=1` for the whole recipe or a direct serving. Omit the fraction for an unknown share of a batch. Only mark clear foods as `identified`. This lets the planner use a single matching profile and exact reference portion for planning. A `candidate` is a possible interpretation of the original words that requires confirmation. It never supplies nutrients.
+Pass the full list to `rank_clarifications`. Use `share=1` for the whole recipe or a direct serving. Omit the fraction for an unknown share of a batch. Only mark clear foods as `identified`. This lets the planner use a single matching profile and exact reference portion for planning. Use `unclear=True` for uncertain speech. Ask for the original ingredient without suggesting a guess or using the noisy text for nutrition.
 
 For example, try these calls with an open JournalGraph instance named `graph`.
 
 ```python
 items = [
     dict(food="boiled lentils without salt", identified=True, quantity=300, unit="g"),
-    dict(food="healthy", candidate="haldi (ground turmeric)", quantity=1, unit="tsp"),
+    dict(food="healthy", unclear=True, quantity=1, unit="tsp"),
 ]
 for args in (dict(items=items), dict(items=items, share=0.25)):
     plan = graph.run("rank_clarifications", args)

@@ -29,8 +29,8 @@ def prompt(q, rows):
     food = row["term"]
     if q["kind"] == "label":
         return f"What serving size does the package for {food} list?"
-    if "candidate" in row:
-        return f"Did you mean {row['candidate']} when you said “{food}”?"
+    if row.get("unclear"):
+        return f"What ingredient did you mean by “{food}”?"
     if q["kind"] in ("identity", "clarify"):
         return f"What kind of {food} was it?"
     if "personal" in row:
@@ -280,7 +280,7 @@ class JournalGraph:
                 "food_id",
                 "unit",
                 "quantity",
-                "candidate",
+                "unclear",
                 "deferred",
                 "identified",
             }:
@@ -293,7 +293,8 @@ class JournalGraph:
             if qty is not None:
                 positive(qty)
             if any(
-                type(item.get(k, False)) is not bool for k in ("deferred", "identified")
+                type(item.get(k, False)) is not bool
+                for k in ("deferred", "identified", "unclear")
             ):
                 raise ValueError("Use boolean item flags.")
             row = {"term": food, "unit": unit, "qty": qty, "basis": "unknown"}
@@ -301,12 +302,12 @@ class JournalGraph:
             choices = ["Leave unknown"]
             # A possible transcription is a question only. Neither the noisy
             # words nor their proposed correction supply a nutritional profile.
-            if "candidate" in item:
+            if item.get("unclear"):
                 if "food_id" in item or item.get("identified"):
                     raise ValueError(
                         "Keep an unconfirmed interpretation separate from a selected food."
                     )
-                row.update(candidate=term(item["candidate"]), basis="unresolved")
+                row.update(unclear=True, basis="unresolved")
                 kind = "clarify"
             else:
                 kind = self._item_question(item, row, goal, memory, choices)
