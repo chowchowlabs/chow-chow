@@ -80,6 +80,7 @@ function navigate(id) {
 async function load(id) {
   const token = ++serial;
   closeSearch();
+  $("start").hidden = true;
   $("feedback").textContent = "Loading connections…";
   try {
     const data = await request("node", { id });
@@ -112,7 +113,8 @@ async function load(id) {
       "</h2><p>" +
       esc(meta(center)) +
       "</p>" +
-      (center.kind === "web" ? '<span class="meta">' + esc(center.ref) + "</span>" : "");
+      (center.kind === "web" ? '<span class="meta">' + esc(center.ref) + "</span>" : "") +
+      '<a id="open-native" target="_blank" rel="noopener noreferrer">Open in Ladybug ↗</a>';
     $("canvas").hidden = false;
     render();
   } catch (e) {
@@ -127,11 +129,12 @@ const sides = () => ({
   inferred: graph.inferred.slice(inferredPage * width, (inferredPage + 1) * width),
 });
 function render() {
+  for (const b of document.querySelectorAll("[data-mode]"))
+    b.setAttribute("aria-pressed", b.dataset.mode === mode);
   if (!graph) return;
   const visible = sides();
   $("map-area").classList.toggle("single", mode !== "both");
-  for (const b of document.querySelectorAll("[data-mode]"))
-    b.setAttribute("aria-pressed", b.dataset.mode === mode);
+  $("open-native").href = "http://127.0.0.1:18795/?" + new URLSearchParams({ food: graph.center.id, mode });
   for (const side of ["raw", "inferred"]) {
     const el = $(side),
       raw = side === "raw",
@@ -286,7 +289,7 @@ $("search").onsubmit = (e) => {
   clearTimeout(timer);
   search();
 };
-for (const text of ["catsup", "haldi", "EVOO", "scallions", "lentil curry with rice"]) {
+for (const text of ["hummus", "haldi", "lentil curry with rice", "EVOO", "scallions", "catsup"]) {
   const b = document.createElement("button");
   b.textContent = text;
   b.onclick = () => {
@@ -338,8 +341,14 @@ document.addEventListener("click", async (e) => {
 function route() {
   if (location.hash) load(location.hash.slice(1));
   else {
-    $("query").value = "catsup";
-    search(0, true);
+    ++serial;
+    graph = null;
+    closeSearch();
+    $("canvas").hidden = true;
+    $("start").hidden = false;
+    $("feedback").textContent = "";
+    $("query").value = "";
+    $("query").focus();
   }
 }
 window.addEventListener("hashchange", route);

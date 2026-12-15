@@ -62,6 +62,23 @@ h1 {
   margin-bottom: 0.7rem;
   color: var(--action);
 }
+#start {
+  padding: 1.25rem;
+  background: var(--wash);
+  border-radius: var(--surface-radius);
+}
+#start h2 {
+  font: 600 var(--text-section) / 1.25 var(--heading);
+  margin-bottom: 0.5rem;
+}
+#start a,
+#open-native {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--action);
+  font-size: var(--text-meta);
+  font-weight: 600;
+}
 #canvas {
   border: 1px solid var(--line);
   border-radius: var(--surface-radius);

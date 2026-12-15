@@ -152,12 +152,19 @@ try {
   }
   if (corpus) {
     await page.goto(url + "explore");
+    await page.waitForSelector("#start a");
+    assert.equal(await page.inputValue("#query"), "");
+    await page.getByRole("button", { name: "catsup", exact: true }).click();
     await page.waitForSelector("#evidence a");
     assert.equal(await page.innerText("#center h2"), "catsup");
     assert.match(await page.innerText("#evidence"), /ketchup.*|Ketchup/);
     assert.match(await page.innerText("#evidence"), /Cosine similarity/);
     await page.click('[data-mode="raw"]');
     assert.equal(await page.isVisible("#inferred"), false);
+    const link = new URL(await page.getAttribute("#open-native", "href"));
+    assert.equal(link.origin, "http://127.0.0.1:18795");
+    assert.equal(link.searchParams.get("mode"), "raw");
+    assert.equal(link.searchParams.get("food"), new URL(page.url()).hash.slice(1));
     assert.match(await page.innerText("#evidence"), /Line [0-9]+/);
     await page.click('[aria-label="Next raw connections"]');
     await page.waitForFunction(() => document.querySelector("#raw .branch small")?.textContent === "2");

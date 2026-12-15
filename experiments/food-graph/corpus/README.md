@@ -22,6 +22,22 @@ python server.py --port 18794 --corpus "$FOOD_GRAPH_DIR"
 
 For an existing build use the final server command. Open [the explorer](http://127.0.0.1:18794/explore). Search by name or limit the search to recipe titles, ingredient text or USDA. Click any link to inspect the source or inference. **Explore this food** moves the focus. Browser history returns to earlier nodes. In a shell with `FOOD_GRAPH_DIR` exported, run `node smoke.mjs` using the browser prerequisites in the [demo guide](../README.md).
 
+## Native graph viewer
+
+With Docker running and the same `FOOD_GRAPH_DIR` exported, start [Ladybug Explorer](https://github.com/LadybugDB/explorer) from the experiment directory in another terminal. The Docker build uses a pinned upstream image, matches its Node driver to Ladybug 0.23.1 and rebuilds the upstream UI with food names and a starter query. This is a local research tool with an editable Cypher console. Keep it on loopback and use public food data only.
+
+```sh
+corpus/native/run.sh
+# Once the server starts, verify its version, access mode and query results.
+node corpus/native/check.mjs
+```
+
+Open [the recipe network](http://127.0.0.1:18795/) to see eight archive records that use hummus. Click a dot or line for properties, double-click a dot to expand or collapse it, and zoom to read crowded labels. Edit the query and press Shift+Enter to try another name. The graph uses the same snapshot as [food search](http://127.0.0.1:18794/explore). There, choose a food, select **Raw**, **Inferred** or **Both** and choose **Open in Ladybug**.
+
+The food link carries a numeric ID and a layer selection. The resulting query returns up to 24 relationships per selected layer. This sample can differ from the ranked evidence list. Native double-click expansion follows the database relationships of any type, even if the opening query filtered them. A node with no matching links appears alone. Use the search screen for ranked explanations, original text and source links.
+
+Only the graph file is mounted, read-only. The viewer also sets read-only mode, a 500-row result cap and a 15-second query timeout. The container is disposable. Stop it with `docker stop chow-food-graph-native`. Stop both viewers before replacing a snapshot.
+
 ## What the graph means
 
 [Ladybug](https://docs.ladybugdb.com/) stores one Food node type with source-specific IDs. A node represents a source record or parsed label, not a verified unique food. IDs are local to the release. The search index uses DuckDB and the neighborhood queries use parameterized Cypher. The API exposes fixed queries only. Raw links are paged in groups of five. Inferred evidence for one node is grouped by neighbor and paged in the browser.
