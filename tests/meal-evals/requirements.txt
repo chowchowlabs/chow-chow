@@ -1,0 +1,2 @@
+# Eval-only dependency. Keep out of the Companion image.
+ir-measures==0.4.3

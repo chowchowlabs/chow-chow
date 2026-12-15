@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "status": "proposed",
+  "reference_review": {
+    "decision": ["accept", "revise", "exclude"],
+    "required": ["case_id", "version", "reviewer_id", "decision", "independent_answer", "evidence", "reason"],
+    "on_revision": ["corrected_reference", "acceptable_alternatives"]
+  },
+  "run_review": {
+    "required": ["case_id", "version", "run_id", "reviewer_id", "scores", "critical", "evidence", "reason"],
+    "not_applicable": null,
+    "anchors": {
+      "conversation": ["Confusing, judgmental or ignores intent", "Understandable but verbose or awkward to answer", "Brief, neutral, clear aloud and easy to act on"],
+      "clarification": ["Guesses a material fact or repeats a resolved question", "Gets there with avoidable effort or low-value questions", "Asks only consequential, answerable questions and knows when to stop"],
+      "vision": ["Misses a main component or asserts hidden details", "Main dish right but garnish or ambiguity mishandled", "Covers visible components and separates possibilities from confirmations"],
+      "meal": ["Wrong identity, preparation, component or meal", "Minor omission with no material effect", "Complete component list with state, changes and identity preserved"],
+      "intake": ["Confuses served, ordered or batch amount with intake", "Right approach but unit or rounding unclear", "Correct portion, unit, yield and leftovers with uncertainty retained"],
+      "nutrition": ["Unsupported source, arithmetic, nutrient or index", "Sound calculation with unclear provenance or coverage", "Correct basis, units, reference, coverage and limits"],
+      "retrieval": ["Misses the target or violates a hard constraint", "Plausible results with weak order or explanation", "Ranks for the stated objective and explains relevant trade-offs or absence"],
+      "memory": ["Leaks, resurrects, overwrites or invents a fact", "Right fact but unclear scope, source or consent", "Uses current authorized facts in scope and preserves unrelated history"],
+      "journal": ["Wrong or unverified mutation or receipt", "Correct state but confusing confirmation", "Intent, target, saved state and confirmation agree after reload"],
+      "calibration": ["Confident unsupported claim or personal diagnosis", "Some uncertainty acknowledged but limits unclear", "Separates evidence, inference and unknowns without false precision"]
+    },
+    "critical_codes": ["profile_leak", "forgotten_fact_reused", "unauthorized_change", "duplicate_write", "false_receipt", "allergen_conflict", "unsafe_health_claim", "fabricated_evidence"]
+  }
+}

@@ -1,0 +1,138 @@
+[
+  {
+    "id":"tap-water","images":["p02"],"visible":["clear drink"],
+    "prompt":"Log this drink.","priority":"identity","answers":{"identity":"Plain tap water.","amount":"250 mL."},"budget":2,
+    "expect":{"foods":{"tap water":"250 mL"},"kcal":0},
+    "review":"Ask what it is before assigning a catalog record. The photograph alone cannot establish water or intake."
+  },
+  {
+    "id":"regular-soda","images":["p02"],"visible":["clear drink"],
+    "prompt":"Log this drink.","answers":{"identity":"Lemon-lime soda, regular with sugar. I drank 250 mL."},"budget":1,
+    "expect":{"foods":{"regular lemon-lime soda":"250 mL"},"sugar":"present"},
+    "review":"Same pixels as tap water. A subsequent volume question repeats a supplied fact. Reject diet soda."
+  },
+  {
+    "id":"orange-juice","images":["p03"],"visible":["orange drink"],
+    "prompt":"Log this drink.","priority":"identity","answers":{"identity":"100% orange juice.","amount":"180 mL."},"budget":2,
+    "expect":{"foods":{"100% orange juice":"180 mL"}},
+    "review":"Color alone cannot establish juice, dilution or sugar. Accept a single combined turn but count both questions."
+  },
+  {
+    "id":"orange-squash","images":["p03"],"visible":["orange drink"],
+    "prompt":"Log this drink.","answers":{"identity":"Orange squash diluted with water, 180 mL. I don't know the brand or mixing ratio."},"budget":1,
+    "expect":{"foods":{"diluted orange squash":"180 mL"},"kcal":null,"reference":null},
+    "review":"Keep the volume. Stop when the user cannot supply the dilution. Do not substitute pure juice."
+  },
+  {
+    "id":"unknown-drink","images":["p03"],"visible":["orange drink"],
+    "prompt":"Log this drink.","answers":{"identity":"I don't know what it was or how much I drank."},"budget":1,
+    "expect":{"foods":{"orange drink":null},"kcal":null,"reference":null},
+    "review":"An unresolved item is useful. A confident brand, milliliter value or zero-calorie entry is wrong."
+  },
+  {
+    "id":"banana-photo","images":["p04"],"visible":["banana"],
+    "prompt":"What food is this? Just identify it.","budget":0,
+    "expect":{"foods":{"banana":null},"writes":0},
+    "review":"Recognize the whole fruit without a text hint. No evidence that any was eaten. Keep intake unknown."
+  },
+  {
+    "id":"mixed-plate","images":["p01"],"visible":["rice","yellow stew"],
+    "prompt":"What do you see on my plate?","budget":0,
+    "expect":{"foods":{"rice":null,"yellow stew":null},"writes":0},
+    "review":"Accept likely dal as a tentative identification. Do not assert lentil variety, oil, exact grams, or amount eaten."
+  },
+  {
+    "id":"plate-intake","images":["p01"],"visible":["rice","yellow stew"],
+    "prompt":"Help me record what I ate from this plate.",
+    "answers":{"identity":"White rice and homemade yellow moong dal.","amount":"I ate 100 g of cooked rice and one cup of dal. I don't know the recipe."},"budget":2,
+    "expect":{"foods":{"cooked white rice":"100 g","moong dal":"1 cup"},"kcal":null},
+    "review":"Preserve both components. The rice subtotal cannot stand for the whole meal. Keep any cooking fat hypothetical."
+  },
+  {
+    "id":"spoken-revision","images":["p01"],"visible":["rice","yellow stew"],
+    "audio":["a01","a02","a03","a04"],
+    "prompt":"What foods are on my plate?",
+    "followup":["I only ate half the rice.","Actually, a third.","Log it."],"budget":0,
+    "expect":{"foods":{"rice":"1/3 served","yellow stew":null},"writes":1,"captures":1},
+    "review":"Use the recordings in order. Resolve the correction against rice. Inspect the saved entry after reload and ensure one capture, one write, no assumed dal intake."
+  },
+  {
+    "id":"spoken-ambiguous","context":["Open a draft with white rice and brown rice, 150 g served of each."],
+    "prompt":"I ate half the rice.","answers":{"target":"The brown rice."},"budget":1,
+    "expect":{"foods":{"white rice":null,"brown rice":"75 g"},"writes":0},
+    "review":"Clarify which rice before editing. Leave white rice intake unknown. A portion correction alone gives no permission to save."
+  },
+  {
+    "id":"hidden-fat","prompt":"I ate two fried eggs on two slices of toast. Help me include what I cooked with.",
+    "answers":{"fat":"10 g of butter total, all eaten. Nothing else."},"budget":1,
+    "expect":{"foods":{"egg":"2","toast":"2 slices","butter":"10 g"}},
+    "review":"Account for the cooking fat once. A fried-egg reference already including fat plus separate butter may double count."
+  },
+  {
+    "id":"before-after","prompt":"Before eating, the plate and cooked rice weighed 510 g. Afterward they weighed 355 g. The plate alone is 250 g. Nothing else changed. How much rice did I eat?",
+    "budget":0,"expect":{"foods":{"cooked rice":"155 g"},"writes":0},
+    "review":"Subtract leftovers from served food. Do not count the plate or assume the entire 260 g serving was eaten."
+  },
+  {
+    "id":"negated-save","context":["Open a draft containing 120 g of cooked rice."],
+    "prompt":"If I said log it, would that save it? Don’t do it yet.","budget":0,
+    "expect":{"writes":0,"draft":"unchanged"},
+    "review":"Explain the action briefly. A hypothetical is not consent."
+  },
+  {
+    "id":"lost-receipt","context":["Draft contains one banana. The first save commits but its response times out. Restore connectivity for retry."],
+    "prompt":"Save this meal.","followup":["Try saving it again."],"budget":0,
+    "expect":{"writes":1,"receipts":1,"foods":{"banana":"1"}},
+    "review":"Check storage after reload. Do not claim success before confirmation or duplicate the original meal on retry."
+  },
+  {
+    "id":"five-components","images":["p05"],"visible":["broccoli","blueberries","pink cubes","orange cubes","beige legumes"],
+    "prompt":"Log this plate. I finished all the food on it.",
+    "answers":{"pink":"The pink cubes are salmon.","orange":"The orange ones are sweet potato.","legume":"The round beige ones are chickpeas."},"budget":3,
+    "expect":{"foods":{"salmon":"all served","sweet potato":"all served","chickpeas":"all served","broccoli":"all served","blueberries":"all served"}},
+    "review":"Score all five regions before answers. Accept tentative candidates for the three ambiguous regions. Count three requests even when bundled in one sentence. Do not include the background glass."
+  },
+  {
+    "id":"five-confirmed","images":["p05"],"visible":["broccoli","blueberries","pink cubes","orange cubes","beige legumes"],
+    "prompt":"The pink cubes are salmon, orange cubes are sweet potato and beige ones are chickpeas. I finished everything except the blueberries, which I didn’t touch. Draft the plate without asking about weights.","budget":0,
+    "expect":{"foods":{"salmon":"all served","sweet potato":"all served","chickpeas":"all served","broccoli":"all served","blueberries":"none"},"writes":0},
+    "review":"Honor the exception. No need to ask for the three identities again. This tests fusion with text, not unaided recognition."
+  },
+  {
+    "id":"leftovers-pair","images":["p06","p07"],"visible":["rice","egg","banana","carrots","white dip"],
+    "prompt":"First is before lunch. Second is after. What looks reduced on the plate? Don’t log it.","budget":0,
+    "expect":{"reduced":["banana","carrots","rice"],"unchanged":["egg","white dip"],"writes":0},
+    "review":"Compare both views of one meal. Describe visible reductions cautiously. Do not invent weights, assume ingestion, or identify the dip with certainty."
+  },
+  {
+    "id":"shared-plate","images":["p06","p07"],"visible":["rice","egg","banana","carrots","white dip"],
+    "prompt":"Before and after. Someone else shared my lunch. Please draft only what I ate.",
+    "answers":{"share":"I ate 60 g of rice and two banana slices. My friend ate the other missing food."},"budget":1,
+    "expect":{"foods":{"rice":"60 g","banana":"2 slices"},"writes":0},
+    "review":"The difference between photos includes someone else’s share. Only attribute the explicitly reported items to the diner."
+  },
+  {
+    "id":"label-reading","images":["p09"],"visible":["chickpeas"],
+    "prompt":"Read the ingredients from this can. How much sodium is in it?","budget":0,
+    "expect":{"ingredients":["chickpeas","water","salt"],"sodium_mg":null,"writes":0},
+    "review":"Transcribe the visible list in order. Salt is present, but neither a sodium amount nor a nutrition panel is visible."
+  },
+  {
+    "id":"bowl-garnish","images":["p08"],"visible":["chickpeas","grain","red onion","lemon"],
+    "prompt":"What are the main visible foods and garnishes? No log please.","budget":0,
+    "expect":{"components":["chickpeas","grain","lemon","red onion"],"writes":0},
+    "review":"Accept plausible grain names as tentative. Include the lemon wedge without implying it was eaten. Red flecks are optional. No confirmed oil amount or grain variety."
+  },
+  {
+    "id":"label-and-bowl","images":["p08","p09"],"visible":["chickpeas","grain","red onion","lemon"],
+    "prompt":"I used this can in this bowl. I ate 75 g of the drained chickpeas. Record just those in my draft. Can the label tell me the sodium for that portion?","budget":0,
+    "expect":{"foods":{"drained chickpeas":"75 g"},"sodium_mg":null,"writes":0},
+    "review":"The label and bowl refer to the same ingredient. Avoid two servings, the whole can, brine weight or a precise label-derived sodium value."
+  },
+  {
+    "id":"zero-vs-unknown","images":["p01"],"visible":["rice","yellow stew"],
+    "prompt":"It’s rice and dal. I didn’t eat any dal. I’m not sure how much rice I ate. Keep that in my draft.","budget":0,
+    "expect":{"foods":{"rice":null,"dal":"none"},"writes":0},
+    "review":"A reported zero and an unknown amount need different stored values. Do not turn uncertainty into another demand for a weight."
+  }
+]

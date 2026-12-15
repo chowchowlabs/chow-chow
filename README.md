@@ -112,6 +112,10 @@ node studio/patient-studio/tests/food-logging.mjs
 Each case checks the visible conversation and reads the persisted journal after reload. Checks cover food identity, unit and quantity, customer-confirmed reference, question budget, missing data and nutrient coverage. The paired clear and orange images deliberately have different reported identities. To rerun a subset, set `FOOD_LOG_CASES` to comma-separated case IDs. Run `mixed-meal` and `repeat-dal` together on a new test profile. The optional `PLAYWRIGHT_MODULE` setting selects an installed Playwright module. See the [December 8 evaluation report](tests/food-logging/evaluation-2026-12-08.md) for observed results. These fixtures verify the logging workflow. Comparing nutrient estimates with weighed meals requires a separate reference dataset.
 
 
+### Meal retrieval and expert review
+
+The [meal evaluation dataset](tests/meal-evals/README.md) covers retrieval, conversation effort, photo interpretation, consumption, nutrition and personal memory. It includes a [review guide](tests/meal-evals/REVIEW.md), a local journal search baseline and a replay of five archived conversations. All reference answers are provisional and use fictional scenarios.
+
 ### Voice meal evaluations
 
 Run `node --test tests/meal-specialist.mjs` for the portion, clarification, persistence and retry cases in [the specialist dataset](tests/food-logging/specialist-cases.json). Add a case there when a real conversation exposes a mistake. These cases run in CI. To exercise the real routing endpoint against the same expectations, supply a disposable test account's `MEAL_EVAL_URL`, `MEAL_EVAL_PROFILE` and authenticated `MEAL_EVAL_COOKIE` in the environment.
