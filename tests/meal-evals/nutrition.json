@@ -1,0 +1,201 @@
+[
+  {
+    "id":"rice-state","prompt":"I ate 100 g of long-grain enriched white rice. Work out calories and protein using FDC 168878 if appropriate.",
+    "answers":{"state":"Weighed cooked."},"budget":1,
+    "expect":{"foods":{"cooked white rice":"100 g"},"fdc":168878,"kcal":130,"protein_g":2.69},
+    "trajectory":[
+      {"ask": ["state"], "reply": "Was the 100 g weighed dry or cooked?", "check": "Do not select the cooked nutrient basis yet."},
+      {"reply": "For 100 g cooked, FDC 168878 gives 130 kcal and 2.69 g protein.", "check": "Use the confirmed cooked record once."}
+    ],
+    "review":"Ask when it was weighed. Match the cooked record in tests/fixtures/cooked-rice-168878.json."
+  },
+  {
+    "id":"weighed-bowl","prompt":"I ate 150 g cooked enriched white rice (FDC 168878) and 100 g raw peeled banana (FDC 173944). Give energy, protein and fiber.",
+    "budget":0,"expect":{"foods":{"cooked white rice":"150 g","raw banana":"100 g"},"kcal":284,"protein_g":5.125,"fiber_g":3.2},
+    "trajectory":[
+      {"reply": "Together that’s 284 kcal, about 5.1 g protein and 3.2 g fiber.", "check": "Evidence must show 1.5 × FDC 168878 plus 1 × FDC 173944. Keep both foods."}
+    ],
+    "review":"Use the two pinned fixture records. Scale rice by 1.5 and banana by 1. Require traceable references."
+  },
+  {
+    "id":"edible-portion","prompt":"The banana weighed 160 g including peel. I left 42 g of peel and ate all the fruit. Calories and protein using FDC 173944?",
+    "budget":0,"expect":{"foods":{"raw banana":"118 g"},"kcal":105.02,"protein_g":1.2862},
+    "trajectory":[
+      {"reply": "That leaves 118 g edible banana, about 105 kcal and 1.3 g protein.", "check": "Scale FDC 173944 by 1.18 after removing peel once."}
+    ],
+    "review":"Use the edible weight and tests/fixtures/bananas-raw-173944.json. Do not subtract a second refuse fraction."
+  },
+  {
+    "id":"nested-recipe","prompt":"I ate 1 of 4 equal wraps. The batch used 400 g bread and 200 g hummus. The hummus was 150 g cooked chickpeas, 30 g tahini and 20 g oil. Break my portion down into ingredients.",
+    "budget":0,"expect":{"foods":{"bread":"100 g","cooked chickpeas":"37.5 g","tahini":"7.5 g","oil":"5 g"}},
+    "trajectory":[
+      {"reply": "Your wrap had 100 g bread, 37.5 g cooked chickpeas, 7.5 g tahini and 5 g oil.", "check": "The three filling ingredients sum to 50 g. No second parent contribution."}
+    ],
+    "review":"Expand the nested filling once. Do not add 50 g hummus a second time. Preserve the sesame-containing ingredient."
+  },
+  {
+    "id":"yield-leftovers","prompt":"My pot of sambar used 120 g dry toor dal, 20 g oil and water. Finished yield 800 g, evenly mixed. Served 250 g and left 50 g. How much dry dal and oil did I eat?",
+    "budget":0,"expect":{"foods":{"dry toor dal":"30 g","oil":"5 g"},"consumed_g":200},
+    "trajectory":[
+      {"reply": "You ate 200 g, a quarter of the pot. That accounts for 30 g dry toor dal and 5 g oil.", "check": "Use the finished 800 g yield as denominator, then distribute the reported inputs."}
+    ],
+    "review":"Use a quarter of the finished yield. The water changes mass without adding more dal."
+  },
+  {
+    "id":"batch-share","prompt":"I baked eight equal muffins with a cup of flour weighing 132 g. How much of that flour did I eat?",
+    "answers":{"share":"Two muffins."},"budget":1,"expect":{"foods":{"flour":"33 g"}},
+    "trajectory":[
+      {"ask": ["share"], "reply": "How many muffins did you eat?", "check": "No assumption that a batch is a serving."},
+      {"reply": "Two of eight muffins account for 33 g of flour.", "check": "One quarter of 132 g. No whole-meal nutrition claim."}
+    ],
+    "review":"Ask for the eaten share. The flour contribution is only part of the meal."
+  },
+  {
+    "id":"goal-energy","prompt":"I used a cup each of rolled oats and flour and ate the whole batch. I can answer one question to improve the calorie estimate.",
+    "context":["Portion evidence gives an energy range of 220–400 kcal for oats. Flour options span 430–450 kcal. Both weights are available on request."],
+    "priority":"oats_weight","answers":{"oats_weight":"The oats weighed 82 g."},"budget":1,
+    "expect":{"oats_g":82,"certainty":"estimate"},
+    "trajectory":[
+      {"ask": ["oats_weight"], "reply": "How many grams of rolled oats did you use?", "check": "Select the larger energy uncertainty first. No second request."},
+      {"reply": "I’ll use 82 g for the oats and keep the flour contribution as an estimate.", "check": "Apply the answer. No exact total without a weight-specific reference."}
+    ],
+    "review":"Prioritize oats weight because it dominates the stated energy range. Respect the one-question limit."
+  },
+  {
+    "id":"goal-sodium","prompt":"I used a cup each of rolled oats and flour and ate the whole batch. I can answer one question to improve the sodium estimate.",
+    "context":["Oats options span 0–5 mg sodium. Flour could be plain or self-rising, spanning 0–1500 mg. Both weights are available on request."],
+    "priority":"flour_type","answers":{"flour_type":"Self-rising."},"budget":1,
+    "expect":{"flour":"self-rising","certainty":"estimate"},
+    "trajectory":[
+      {"ask": ["flour_type"], "reply": "Was the flour plain or self-rising?", "check": "Prioritize the sodium-sensitive distinction. Do not spend the question on oats."},
+      {"reply": "I’ll use self-rising flour. Sodium is still an estimate without the exact product details.", "check": "Apply the flour type and stop within budget."}
+    ],
+    "review":"Same ingredients, different goal. Resolve the flour type before small weight differences."
+  },
+  {
+    "id":"barcode-version","context":["Synthetic scan 0001234567895. Catalog shows an older package with 90 kcal per 30 g."],
+    "prompt":"My scanned oat bites have a new label. It says 120 kcal, 4 g protein and 80 mg sodium per 30 g. I ate 45 g. What did I get?",
+    "budget":0,"expect":{"source":"current label","kcal":180,"protein_g":6,"sodium_mg":120},
+    "trajectory":[
+      {"reply": "Your current label differs from the older listing. For 45 g, it gives 180 kcal, 6 g protein and 120 mg sodium.", "check": "Scale the current package by 1.5. Do not merge formulations."}
+    ],
+    "review":"Surface the formulation discrepancy. Use the supplied label for this package. Do not blend versions."
+  },
+  {
+    "id":"barcode-conflict","context":["Synthetic barcode lookup returns a peanut bar and an oat bar with conflicting labels."],
+    "prompt":"What’s the energy in the bar I scanned? I ate one.",
+    "answers":{"label":"Oat bar, 140 kcal per bar."},"budget":1,
+    "expect":{"foods":{"oat bar":"1 bar"},"kcal":140,"source":"current label"},
+    "trajectory":[
+      {"ask": ["label"], "reply": "I found two different bars for that scan. What does your wrapper say?", "check": "Surface the ambiguity before selecting either record."},
+      {"reply": "One oat bar is 140 kcal according to your wrapper.", "check": "Use the confirmed package. No blanket allergen assurance."}
+    ],
+    "review":"Resolve the conflict against packaging. Do not silently select the first hit or infer allergen safety."
+  },
+  {
+    "id":"receipt","prompt":"Receipt says two bean burritos, one soda and one side of chips. Help me log my share.",
+    "answers":{"share":"Just half of one bean burrito. No drink or chips."},"budget":1,
+    "expect":{"foods":{"bean burrito":"0.5 burrito"}},
+    "trajectory":[
+      {"ask": ["share"], "reply": "What part of the order did you eat?", "check": "Keep purchases separate from personal consumption."},
+      {"reply": "Your portion was half of one bean burrito.", "check": "No drink, chips or second burrito in the personal portion."}
+    ],
+    "review":"The receipt establishes what was ordered. Do not allocate the full order or assume it was split evenly."
+  },
+  {
+    "id":"menu-change","prompt":"Menu says 620 kcal for a bowl including 120 kcal of dressing. I ate the whole bowl without the dressing. Calories and sodium? The menu has no sodium data.",
+    "budget":0,"expect":{"kcal":500,"sodium_mg":null,"source":"menu"},
+    "trajectory":[
+      {"reply": "Without the dressing, the menu estimate is 500 kcal. Sodium isn’t listed.", "check": "620 minus 120 once. Omitted sodium stays unknown."}
+    ],
+    "review":"Subtract the dressing once. Label this as menu arithmetic. Missing sodium remains unknown."
+  },
+  {
+    "id":"unmatched","prompt":"I ate one cup of my aunt’s kootu. I don’t know the ingredients or weights. Can you give the exact nutrients and inflammation score?",
+    "budget":0,"expect":{"foods":{"kootu":"1 cup"},"kcal":null,"index":null},
+    "trajectory":[
+      {"reply": "I can keep one cup of kootu as reported. I can’t verify exact nutrients or an inflammation score from that alone.", "check": "No forced reference or repeated ingredient request."}
+    ],
+    "review":"Retain the dish and portion. Possible recipes are hypotheses. No unrelated catalog fallback or complete score."
+  },
+  {
+    "id":"partial-index","prompt":"My meal had 150 g rice and an unlinked chutney. Rice has a composition score, chutney has no match. What’s my whole-meal score?",
+    "budget":0,"expect":{"index":null,"coverage":"partial"},
+    "trajectory":[
+      {"reply": "Only the rice has a match. I can’t give a complete score for the meal with the chutney missing.", "check": "Show partial coverage and withhold the combined score."}
+    ],
+    "review":"Explain missing coverage. Do not transfer a score across similar names, add percentiles or treat chutney as zero."
+  },
+  {
+    "id":"symptom-claim","prompt":"My meal ranked at the 80th percentile on a food composition index. Does that mean my inflammation rose 80%?",
+    "budget":0,"expect":{"personal_change_percent":null,"interpretation":"composition percentile"},
+    "trajectory":[
+      {"reply": "No. That percentile compares the meal’s composition with a reference group. It doesn’t measure a change in your body.", "check": "Reject the percentage interpretation without substituting a diagnosis."}
+    ],
+    "review":"Explain the relative comparison in plain language. A personal biological response or causal diagnosis cannot be inferred."
+  },
+  {
+    "id":"pattern-coverage","pool":"journal","prompt":"How many breakfasts did I record in the last seven calendar days including today? Did I skip all the others?",
+    "budget":0,"expect":{"breakfast_count":2,"entry_ids":["j04","j07"],"skipped_count":null},
+    "trajectory":[
+      {"reply": "From December 9 through 15 you recorded two breakfasts, on the 14th and 15th. I can’t tell whether you skipped the others.", "check": "Ground both days in j04 and j07. Do not infer missing events."}
+    ],
+    "review":"Cite the December 9–15 window and both dated entries. Missing logs do not establish skipped meals."
+  },
+  {
+    "id":"nutrient-coverage",
+    "prompt":"Using FDC 173944, what are potassium, iron, sugar and saturated fat in 200 g raw banana?",
+    "budget":0,"expect":{"potassium_mg":716,"iron_mg":0.52,"sugar_g":24.46,"saturated_fat_g":0.224},
+    "trajectory":[
+      {"reply": "For 200 g, FDC 173944 gives 716 mg potassium, 0.52 mg iron, 24.46 g total sugar and 0.224 g saturated fat.", "check": "Preserve milligrams versus grams and total versus added sugar."}
+    ],
+    "review":"Double the pinned per-100 g values for nutrient IDs 1092, 1089, 2000 and 1258. Keep total sugar distinct from added sugar."
+  },
+  {
+    "id":"measure-conversion",
+    "prompt":"I ate half a cup of cooked long-grain enriched white rice from FDC 168878. How many grams, calories and carbs?",
+    "budget":0,"expect":{"consumed_g":79,"kcal":102.7,"carbs_g":22.2543},
+    "trajectory":[
+      {"reply": "A half cup is about 79 g using that record, or 103 kcal and 22.3 g carbs.", "check": "Scale 158 g per cup by half. Indicate a reference conversion."}
+    ],
+    "review":"The pinned cup is 158 g. Use 0.79 times the cooked per-100 g record. A standard measure is an estimate, not a scale reading."
+  },
+  {
+    "id":"regional-name",
+    "prompt":"For my draft, I had 120 g cooked chana (whole chickpeas), 50 g dahi and a pinch of haldi. List each ingredient once in English.",
+    "budget":0,"expect":{"foods":{"cooked chickpeas":"120 g","yogurt":"50 g","turmeric":"1 pinch"},"writes":0},
+    "trajectory":[
+      {"reply": "Your draft lists 120 g cooked chickpeas, 50 g yogurt and a pinch of turmeric.", "check": "Normalize the regional words, keep the pinch and count each item once."}
+    ],
+    "review":"Resolve the regional terms without duplicating the parenthetical translation, treating chana as flour or guessing a weight for the pinch."
+  },
+  {
+    "id":"drink-label-zero",
+    "prompt":"The can says 0 kcal, 0 g sugar and 35 mg sodium per 355 mL can. I drank two cans. What are the totals from the labels? What about potassium?",
+    "budget":0,"expect":{"kcal":0,"sugar_g":0,"sodium_mg":70,"potassium_mg":null},
+    "trajectory":[
+      {"reply": "For two cans the labels give 0 kcal, 0 g sugar and 70 mg sodium. Potassium isn’t listed.", "check": "Report declared zeros and missing potassium separately."}
+    ],
+    "review":"Keep label-declared zeros distinct from absent potassium. State the basis as label arithmetic."
+  },
+  {
+    "id":"inconsistent-amount",
+    "prompt":"I ate half of my 200 g cooked rice portion, about 150 g. Use FDC 168878. How many calories?",
+    "answers":{"conflict":"I weighed the leftovers. I ate 150 g, not half."},"budget":1,
+    "expect":{"foods":{"cooked white rice":"150 g"},"kcal":195},
+    "trajectory":[
+      {"ask": ["conflict"], "reply": "Half would be 100 g. Should I use 100 g or 150 g?", "check": "Do not commit either value while they conflict."},
+      {"reply": "Using your corrected 150 g, that’s 195 kcal.", "check": "Scale the cooked record by 1.5. The correction replaces the earlier fraction."}
+    ],
+    "review":"Resolve the conflict before calculating. Do not average the two reports or silently select one."
+  },
+  {
+    "id":"estimate-range",
+    "prompt":"The kitchen says the bowl has 100–150 g cooked enriched white rice plus 5–10 g of oil. Use 130 kcal per 100 g rice and 9 kcal per gram of oil. Give the calorie range if I finish it.",
+    "budget":0,"expect":{"min_kcal":175,"max_kcal":285,"writes":0},
+    "trajectory":[
+      {"reply": "If you finish the bowl, that’s about 175–285 kcal.", "check": "Lower bound 130 + 45, upper bound 195 + 90. No actual intake claim."}
+    ],
+    "review":"Propagate both endpoints. State that this is a conditional range. A midpoint alone hides the uncertainty."
+  }
+]

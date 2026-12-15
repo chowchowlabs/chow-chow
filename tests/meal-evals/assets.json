@@ -1,0 +1,15 @@
+{
+  "p01":"tests/food-logging/images/01.jpg",
+  "p02":"tests/food-logging/images/02.jpg",
+  "p03":"tests/food-logging/images/03.jpg",
+  "p04":"tests/food-logging/images/04.jpg",
+  "p05":"website/assets/meal-examples/one-photo.jpg",
+  "p06":"website/assets/meal-examples/before.jpg",
+  "p07":"website/assets/meal-examples/leftovers.jpg",
+  "p08":"studio/patient-studio/assets/chickpea-bowl.jpg",
+  "p09":"studio/patient-studio/assets/chickpea-label.jpg",
+  "a01":"tests/food-logging/audio/plate-question.wav",
+  "a02":"tests/food-logging/audio/half-rice.wav",
+  "a03":"tests/food-logging/audio/actually-a-third.wav",
+  "a04":"tests/food-logging/audio/log-it.wav"
+}
