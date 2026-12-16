@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 import requests
 from flask import Response, abort
 
-from . import studio_food
+from . import food_graph, studio_food
 
 LIVE = "gemini-3.8-live"
 TEXT = "gemini-3.8-flash"
@@ -116,6 +116,12 @@ def text_turn(data):
 For new meals, portion corrections and saving a meal, call meal_specialist. It owns the current draft,
 analyzer, and journal save. This includes short follow-ups such as 'actually a third'. Never
 use update_meal for these draft edits. Keep the exact reported intake separate from served estimates."""
+    if food_graph.enabled():
+        graph = declaration("explore_food", "Read recipe evidence for ingredient questions. Never writes a meal.", food_graph.FIELDS.items())
+        graph["parameters"]["properties"]["intent"]["enum"] = list(food_graph.INTENTS)
+        graph["parameters"]["required"] = ["food", "intent"]
+        tools.append(graph)
+        instructions += food_graph.instructions()
     payload = dict(contents=contents, tools=[{"functionDeclarations": tools}], systemInstruction={"parts": [{"text": instructions}]})
     if data.get("stream") is True:
         return cancellable_response("text", payload)
@@ -149,6 +155,9 @@ def cancellable_response(operation, data):
                         lines = (pending + chunk).split(b"\n")
                         pending = lines.pop()
                         for line in lines:
+                            # Keep the reader warm in the parent across short-lived catalog workers.
+                            if operation == "food-database" and food_graph.enabled() and line.strip():
+                                line = json.dumps(food_graph.supplement(json.loads(line), data)).encode()
                             yield line + b"\n"
                 if worker.wait() != 0:
                     yield b'{"error":"The request was interrupted."}\n'

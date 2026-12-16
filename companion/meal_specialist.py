@@ -6,7 +6,7 @@ import re
 
 from flask import abort
 
-from . import ai
+from . import ai, food_graph
 
 FRACTIONS = {"none": 0, "all": 1, "half": .5, "a half": .5, "a third": 1/3,
              "one third": 1/3, "a quarter": .25, "three quarters": .75, "two thirds": 2/3}
@@ -89,14 +89,32 @@ def plan(data):
                                                      "unit": "fraction", "evidence": words}]}
         if not target or len(matches) > 1:
             return {"action": "clarify", "reply": "Which food does that portion apply to?"}
-    result = ai.generate(PROMPT, json.dumps({"utterance": words, "foodNames": foods, "lastFood": last,
+    prompt, schema, actions = PROMPT, SCHEMA, ACTIONS
+    context = {}
+    if food_graph.enabled() and not extract_intake:
+        actions = [*ACTIONS, "explore_food"]
+        schema = ai.obj({**SCHEMA["properties"], "action": {"type": "string", "enum": actions},
+                         "graph": ai.obj({k: {"type": "string", "description": v}
+                                          for k, v in food_graph.FIELDS.items()})})
+        prompt += """
+For substitution, pairing, ingredient meaning and specific two-food nutrient comparisons,
+choose explore_food and fill graph. For all other actions leave the graph fields empty.
+Use recent cooking questions only to clarify references in the current question.""" + food_graph.instructions()
+        recent = data.get("recentQuestions")
+        if isinstance(recent, list):
+            context["recentQuestions"] = [q[:300] for q in recent[-2:] if isinstance(q, str)]
+    result = ai.generate(prompt, json.dumps({**context, "utterance": words, "foodNames": foods, "lastFood": last,
                          "task": "extract_intake" if extract_intake else "route",
                          "previousCaptureFailed": data.get("retry") is True, "attachedPhoto": data.get("attached") is True}),
-                         SCHEMA, model=os.getenv("MEAL_SPECIALIST_MODEL") or "claude-haiku-5-5")
-    if not isinstance(result, dict) or result.get("action") not in ACTIONS:
+                         schema, model=os.getenv("MEAL_SPECIALIST_MODEL") or "claude-haiku-5-5")
+    if not isinstance(result, dict) or result.get("action") not in actions:
         abort(422, "Please rephrase the meal request.")
     if extract_intake and result["action"] not in ("correct", "clarify"):
         return {"action": "clarify", "reply": "What amount of each food did you eat?"}
+    if result["action"] == "explore_food":
+        # A cooking question never inherits a save flag or edits from the model.
+        return {"action": "explore_food", "graph": food_graph.validate(result.get("graph"))}
+    result.pop("graph", None)
     edits = result.get("edits")
     if not isinstance(edits, list) or any(
         not isinstance(e, dict) or type(e.get("index")) is not int or not 0 <= e["index"] < len(foods)

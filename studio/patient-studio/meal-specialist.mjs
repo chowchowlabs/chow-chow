@@ -69,11 +69,18 @@ export function mealSpecialist({
         lastFood: draft?.lastFood ?? null,
         retry: !!thread.mealCaptureFailed,
         attached: !!image,
+        recentQuestions: (thread.messages || []).slice(-2).map(m => String(m.q || "").slice(0,300)),
       },
       signal,
     );
     check();
     if (["clarify", "general"].includes(plan.action)) return { text: plan.reply };
+    if (plan.action === "explore_food") {
+      progress("Checking recipe evidence…");
+      const facts = await otherTool({name:"explore_food", args:plan.graph});
+      check();
+      return {facts};
+    }
     if (plan.action === "journal_change" && manageJournal) {
       progress("Reviewing your journal request…");
       return manageJournal(words);

@@ -1,0 +1,17 @@
+# Apply alongside compose.yaml to enable the optional read-only graph.
+services:
+  web:
+    image: chow-chow-graph:${COMPANION_TAG:-local}
+    build:
+      context: .
+      args:
+        FOOD_GRAPH: "1"
+    environment:
+      CHOW_GRAPH_ROOT: /snapshot
+    volumes:
+      - type: bind
+        source: ${CHOW_GRAPH_SNAPSHOT:?Set CHOW_GRAPH_SNAPSHOT to the snapshot directory}
+        target: /snapshot
+        read_only: true
+        bind:
+          create_host_path: false

@@ -2842,3 +2842,12 @@ html:has(#journal-drawer[open]) { overflow: hidden; }
 .checkin-source .link-btn,.journal-surface .back { font:550 var(--text-control)/1.4 var(--sans); }
 .checkin-source [data-a="journal-day"] { color:var(--action); }
 .journal-day-tools #health-add { min-height:44px; border:0; border-radius:2rem; padding:.45rem .65rem; background:var(--panel); color:var(--ink); font:550 var(--text-control)/1.35 var(--sans); max-width:48%; }
+
+/* Steps from the authenticated journal gateway, preserved on replay. */
+.food-trail { margin-top:.75rem; display:grid; gap:.85rem; overflow-wrap:anywhere; }
+.food-trail > div { position:relative; display:grid; grid-template-columns:1.6rem 1fr; gap:.65rem; align-items:start; }
+.food-trail > div > span { border-radius:50%; background:var(--wash); color:var(--action); text-align:center; line-height:1.6rem; font-weight:700; font-size:var(--text-meta,.875rem); }
+.food-trail > div:not(:last-child)::after { content:""; position:absolute; top:1.6rem; bottom:-.85rem; left:.8rem; border-left:1px solid var(--line); }
+.tool-steps .food-trail strong { color:var(--ink); font-size:var(--text-control,.9375rem); }
+.tool-steps .food-trail p { color:var(--dim); font-size:var(--text-meta,.875rem); margin:.12rem 0 0; line-height:1.45; white-space:normal; }
+.tool-steps:has(.food-trail) li > div { min-width:0; }
