@@ -1,0 +1,177 @@
+[
+  {
+    "src": "branded",
+    "description": "USDA branded foods 2026-10-29",
+    "origin": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_branded_food_csv_2026-10-29.zip",
+    "sha256": "17f1e52ea91854d8c6c266487597bf1dd6ce63441bfe27c9e61f64e2768440c7",
+    "terms": "USDA manufacturer data"
+  },
+  {
+    "src": "cnf",
+    "description": "Health Canada Canadian Nutrient File 2026",
+    "origin": "https://open.canada.ca/data/en/dataset/1b6139bd-ed7e-4043-bc28-ff00e10f3109",
+    "sha256": "f5faad8977ee6bbdd9d69c8649077cacd87d8658ad200509a4047db1e29edcdd",
+    "terms": "Open Government Licence – Canada"
+  },
+  {
+    "src": "components17",
+    "description": "FNDDS Ingredients 2017–18",
+    "origin": "https://www.ars.usda.gov/nea/bhnrc/fsrg",
+    "sha256": "e1a55b8a2d431f4bb52ce6e41bb9730337fa55d0cf25773fe8a6fb35e6d2b91a",
+    "terms": "USDA"
+  },
+  {
+    "src": "demo",
+    "description": "Chow Chow demonstration food proxies",
+    "origin": "reference.json",
+    "sha256": "6399ddaced6c2c0ab62b0812101bf918ba9ba8314fd9edcf2a14c284b1a41ed5",
+    "terms": "Research proxies only"
+  },
+  {
+    "src": "flavval.sas7bdat",
+    "description": "USDA 2017–18",
+    "origin": "https://www.ars.usda.gov/ARSUserFiles/80400530/apps/Flavonoid_1718_sas.EXE",
+    "sha256": "ca3161ae524f85ae308cee3f631c774b3389dd0ba2062ffdec9ee592b3f06f9b",
+    "terms": "USDA"
+  },
+  {
+    "src": "foodon",
+    "description": "FoodOn · asserted named classes",
+    "origin": "https://github.com/FoodOntology/foodon",
+    "sha256": "1e11fc50283c6498697a7aca9606c9d914f1cda71cc5510e006d949c32df7db0",
+    "terms": "CC BY 4.0"
+  },
+  {
+    "src": "glossary",
+    "description": "Cited culinary glossary",
+    "origin": "culinary_names.py",
+    "sha256": "19d674d9d54b141865791cbf995a3b8cf0c7dad3208c4e831a1b57205a50d7f4",
+    "terms": "See individual citations"
+  },
+  {
+    "src": "israel",
+    "description": "israel-food-names.json",
+    "origin": "https://data.gov.il/api/3/action/datastore_search?resource_id=c3cb0630-0650-46c1-a068-82d575c094b2&fields=Code%2Cshmmitzrach%2Cenglish_name%2Cmakor&limit=10000&sort=Code+asc",
+    "sha256": "b0da4f892d5a8e160ebe377bb4b6004dadf03d806b3e51a161fa907748f47f42",
+    "terms": "data.gov.il terms"
+  },
+  {
+    "src": "library",
+    "description": "Local Nourish library and recipe annotations",
+    "origin": "001-library.json.gz",
+    "sha256": "a0b66a7d8b55fcd0ea221e6b2398009a1bb5ab5c124791ac443b04c86f6a15fe",
+    "terms": "Local research only"
+  },
+  {
+    "src": "mmc1.docx",
+    "description": "Wang et al. supplement",
+    "origin": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12302825/",
+    "sha256": "f652c35dd537b9fe9328a22985a514beefe532ec858f0b3f9587dc3ce06b4bf2",
+    "terms": "Publisher terms"
+  },
+  {
+    "src": "mmc2.docx",
+    "description": "Wang et al. supplement",
+    "origin": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12302825/",
+    "sha256": "2a08ac29f21c9610d28ea24a80d92600748156fc222a1c66f6c6f70c5f88fb25",
+    "terms": "Publisher terms"
+  },
+  {
+    "src": "nutrients.xlsx",
+    "description": "USDA 2017–18",
+    "origin": "https://www.ars.usda.gov/ARSUserFiles/80400530/apps/2017-2018%20FNDDS%20At%20A%20Glance%20-%20FNDDS%20Nutrient%20Values.xlsx",
+    "sha256": "6b3eb74892069d9d78b83532b407a107536d66f6da8af0867809bb4f997ff166",
+    "terms": "USDA"
+  },
+  {
+    "src": "off",
+    "description": "Open Food Facts product database · f819424",
+    "origin": "https://huggingface.co/datasets/openfoodfacts/product-database/resolve/f8194242117b5fced464112006add3e611a1cd7b/food.parquet",
+    "sha256": "adab3710159247ee62f20518d8db1e85f70803eb8cef9b603926edec78bb8fcf",
+    "terms": "Open Food Facts contributors · ODbL 1.0"
+  },
+  {
+    "src": "off_categories",
+    "description": "off-categories.txt",
+    "origin": "https://raw.githubusercontent.com/openfoodfacts/openfoodfacts-server/2a13a03f88f668d6c64ffce881fa5400f6418c14/taxonomies/food/categories.txt",
+    "sha256": "738c108c687aea89a6553c92d9c8c811a1afb530c464eff1ad3c9c513894b1f9",
+    "terms": "ODbL"
+  },
+  {
+    "src": "openfoodfacts",
+    "description": "off-ingredients.txt",
+    "origin": "https://raw.githubusercontent.com/openfoodfacts/openfoodfacts-server/2a13a03f88f668d6c64ffce881fa5400f6418c14/taxonomies/food/ingredients.txt",
+    "sha256": "da99bf3fd98b0f4ae219102259a9ce70a651c6241bfb3eeb37159e9fe3f6e86f",
+    "terms": "ODbL"
+  },
+  {
+    "src": "recipes",
+    "description": "Web Data Commons, open recipes and Food Hero",
+    "origin": "https://webdatacommons.org/structureddata/2024-12/stats/schema_org_subsets.html",
+    "sha256": "a490e4f388acffb5e251bfe7d4b2002f30448dc619e67cad6f63f217581e1fee",
+    "terms": "Original publisher terms. Local research only."
+  },
+  {
+    "src": "usda",
+    "description": "FNDDS 2021–23, SR Legacy and Foundation",
+    "origin": "https://fdc.nal.usda.gov/download-datasets/",
+    "sha256": "2497b289ada19b59a6c7f2306a1ee9d0d488aab92ea11642252099a7618e3b2c",
+    "terms": "USDA public data"
+  },
+  {
+    "src": "usda/FNDDS Ingredients.xlsx",
+    "description": "FNDDS Ingredients.xlsx",
+    "origin": "https://www.ars.usda.gov/ARSUserFiles/80400530/apps/2021-2023%20FNDDS%20At%20A%20Glance%20-%20FNDDS%20Ingredients.xlsx",
+    "sha256": "0281173c2b4ecf758994d55038d3ec66c7752bade5219e796343205408557781",
+    "terms": "USDA"
+  },
+  {
+    "src": "usda/FNDDS Nutrient Values.xlsx",
+    "description": "FNDDS Nutrient Values.xlsx",
+    "origin": "https://www.ars.usda.gov/ARSUserFiles/80400530/apps/2021-2023%20FNDDS%20At%20A%20Glance%20-%20FNDDS%20Nutrient%20Values.xlsx",
+    "sha256": "518ea282df6e9dc949cbcfff0e95d458ae479ce7b19244fd36e66457939ea77a",
+    "terms": "USDA"
+  },
+  {
+    "src": "usda/Foods and Beverages.xlsx",
+    "description": "Foods and Beverages.xlsx",
+    "origin": "https://www.ars.usda.gov/ARSUserFiles/80400530/apps/2021-2023%20FNDDS%20At%20A%20Glance%20-%20Foods%20and%20Beverages.xlsx",
+    "sha256": "ae7e41d348ff0c9d63199c12746c9dfa8ee1444ce2efb32b824ae191814d7d15",
+    "terms": "USDA"
+  },
+  {
+    "src": "usda/Ingredient Nutrient Values.xlsx",
+    "description": "Ingredient Nutrient Values.xlsx",
+    "origin": "https://www.ars.usda.gov/ARSUserFiles/80400530/apps/2021-2023%20FNDDS%20At%20A%20Glance%20-%20Ingredient%20Nutrient%20Values.xlsx",
+    "sha256": "aa923adcc585121990886dff7048bae3c50e66392f29e94ef9f588c7071b842b",
+    "terms": "USDA"
+  },
+  {
+    "src": "usda/Portions and Weights.xlsx",
+    "description": "Portions and Weights.xlsx",
+    "origin": "https://www.ars.usda.gov/ARSUserFiles/80400530/apps/2021-2023%20FNDDS%20At%20A%20Glance%20-%20Portions%20and%20Weights.xlsx",
+    "sha256": "f0f34892cf4d9f1ca997344814acd9d3dfef11ce827a46abda02f46988bcf0b7",
+    "terms": "USDA"
+  },
+  {
+    "src": "usda/foundation_food_csv_2026-10-29.zip",
+    "description": "foundation_food_csv_2026-10-29.zip",
+    "origin": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_csv_2026-10-29.zip",
+    "sha256": "c3158a5d1b758f56ef20ec76d93603d2bf872e739d51f5f3079e3ef46181351a",
+    "terms": "USDA"
+  },
+  {
+    "src": "usda/sr_legacy_food_csv_2018-04.zip",
+    "description": "sr_legacy_food_csv_2018-04.zip",
+    "origin": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+    "sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+    "terms": "USDA"
+  },
+  {
+    "src": "wikidata",
+    "description": "wikidata.json",
+    "origin": "https://query.wikidata.org/sparql?format=json&query=SELECT+%3Fitem+%3Fndb+%3Fen+WHERE+%7B+%3Fitem+wdt%3AP1978+%3Fndb+.+OPTIONAL+%7B+%3Fitem+rdfs%3Alabel+%3Fen+FILTER%28LANG%28%3Fen%29%3D%22en%22%29+%7D+%7D",
+    "sha256": "c819bcb6e7471f387f863baa979fc9068ad21db7c3c6ecd4c71424885a5e8289",
+    "terms": "CC0"
+  }
+]

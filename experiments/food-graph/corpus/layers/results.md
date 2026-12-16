@@ -1,0 +1,34 @@
+# What the food graph learned
+
+The verified graph contains 19,258,914 nodes and 126,096,392 relationships. The local run read 2,338,486 recipe records, including 2,280,092 Web Data Commons records from Common Crawl. It retained all 22,217,505 original ingredient positions. The graph holds 14,289,606 Food records. They include alternate labels and product versions, so that figure overstates the number of distinct edible foods. The graph also preserves 3,047 university-domain or Food Hero records across 17 publisher groups. A publisher count can include mirrors and duplicate recipes.
+
+## Signals that disagree
+
+* **[Haldi](http://127.0.0.1:18796/?food=101879700)** appears with turmeric powder in 821 recipes from 53 hosts. The 800/21 split across the two word orders is a useful search signal. The [original curry record](http://127.0.0.1:18796/?food=7047406) contains the paired wording on line six. Yet jeera powder has higher recipe-context similarity to haldi than turmeric powder does. Both are used with many of the same ingredients.
+* **Qualifiers can beat synonyms.** “Softened” appeared beside unsalted butter in 2,922 recipes from 927 hosts. The screening pass marked 13 qualifier pairs, two encoding problems and 103 weak pairs. Only 35 pairs met both the five-host and five-per-order thresholds without a flagged qualifier. This is a heuristic for reviewing pairs. It does not establish interchangeability.
+* **Embeddings alone can mislead.** On the local embeddinggemma probe, the cosine similarities of haldi and healthy to turmeric powder were 0.491 and 0.495 respectively. Ketchup was closer to mustard (0.740) than catsup (0.679). The probe compares 153 parenthetical pairs with 350 other context neighbors. Neither group is a gold standard. These scores never authorize a merge.
+* **[Two sugar brands](http://127.0.0.1:18796/?food=3035998)** occupied the single differing slot across 81 normalized titles with the same other ingredient labels. The [other Mexican Chocolate Cheesecake](http://127.0.0.1:18796/?food=13061487) illustrates the pattern. Both URLs even have the same trailing comment number. Duplicate distribution is a plausible explanation. Neither recipe independence nor a safe substitution follows.
+* **[Flour](http://127.0.0.1:18796/?food=100359178)** has 4,554 observations of grams per cup across 529 hosts. The median of host medians is 125 g, with a 10th–90th percentile interval of 120–140 g. The corresponding medians for almond flour, rolled oats and honey are 100, 96 and 340 g. Across 2,809 held-out food, unit and host observations, the median absolute relative error was 5.12% and 85.23% fell within 20%. This measures agreement with other websites. Kitchen weights and independent recipes would give a stronger test.
+* **[A can of tomatoes](http://127.0.0.1:18796/?food=6008088)** shows why quantities belong to a use of the food. The third line declares a 14.5 oz package, about 411.07 g. Neither the drained yield nor a particular barcode follows from the words. A different package of the same brand remains distinct.
+
+## Conflicting sources
+
+The snapshot joins 2,010,212 USDA branded versions to 4,850,148 [Open Food Facts](https://world.openfoodfacts.org/data) records using checksum-tested GTINs. 363,601 codes occur in both. The screening comparison selected the latest non-retired US records with gram-based packaging evidence and usable energy fields. Publication and edit dates have different meanings. The Open Food Facts per-100 field may refer to volume.
+
+Of 37,615 comparable pairs, 5,809 differed by over 50 kcal in the reported per-100 fields. A stricter rule found 15 cases where the package text and serving number agree and the other field is within one kcal of the USDA serving calculation. [One fruit spread](http://127.0.0.1:18796/?q=084380958748) has 235 kcal per 100 g in USDA. Its 17 g serving gives 39.95 kcal. The other field says 40. This is a review lead. The graph never silently rewrites a label.
+
+## Foods inside foods
+
+The USDA 2021–23 survey contains 5,431 formulas with ingredient lines, including 2,578 that reference another survey food. For instance, [flavored hummus](http://127.0.0.1:18796/?food=241205075) includes 96 g of commercial hummus, 3 g of red pepper and 1 g of pine nuts. The parent supplies the profile for 100 g eaten. Its ingredients explain the formula without counting the same energy twice.
+
+All 5,431 formulas had energy data for their inputs. Among 1,976 unadjusted formulas with exactly 100 g of inputs and parent energy available, the sum agreed with the parent to within 1 kcal in all 1,976. This checks arithmetic against the same source. It does not independently validate recipes or portion weights. Run `python corpus/layers/composition.py "$KNOWLEDGE"` to reproduce it.
+
+## What can be calculated
+
+The [Wang et al. study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12302825/) uses raw per-100 g values and a separately transformed scale. The lab keeps published Table S1 figures apart from sums of the 39 Table S2 terms. Each term is the amount multiplied by its weight and divided by its reference amount. Only raw values are scaled by mass. The ranking is never added or multiplied.
+
+Of 9,229 published codes, 7,054 have matching IDs in the 2017–18 USDA inputs. Exactly 3,318 values agree within 0.000001. Requiring matching normalized descriptions leaves 3,150. Of the rest, 1,096 descriptions differ, 2,808 have a different value despite matching descriptions, and 2,175 have no matching survey row. [Raw banana](http://127.0.0.1:18796/?food=563107010) reproduces. [Whole milk](http://127.0.0.1:18796/?food=511111000) gives −0.07751487 published and −0.03846224 reconstructed. This comparison cannot attribute a discrepancy to a specific cause.
+
+Of 60 ingredient lines in 13 locally annotated recipes, 55 have a source-stated food code and matching mass. Eleven recipes have complete input calculations. None reproduce the published comparison on every ingredient. A [house dressing](http://127.0.0.1:18796/?food=22000537) blocks one total. There is no adjustment for cooking loss, draining, absorption or individual response. The nested-food helper has offline cycle and measured-frontier tests. The bulk calculation only uses direct resolved profiles.
+
+A separate projection finds exploratory proxies for 1,413,913 lines in 636,556 recipes. Only 300 have a proxy on every line. Even these remain exploratory. Exact text, nearby food vectors, brand neighbors and inferred cup weights cannot certify an ingredient. For a validation study, sample recipes by cuisine, source, frequency and ambiguity, hold out publisher families and product versions, have independent reviewers resolve each occurrence, and compare weighed inputs and cooked yields against the graph. Measure false matches, abstentions, per-nutrient error and uncertainty coverage separately. No hospital validation has occurred.
