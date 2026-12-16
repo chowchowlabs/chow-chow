@@ -18,6 +18,8 @@ WORKDIR /app
 COPY --from=whisper /build/model.bin /app/studio/public/whisper/base-q5_1.bin
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt && useradd -M -u 10001 companion
+ARG FOOD_GRAPH=0
+RUN if [ "$FOOD_GRAPH" = "1" ]; then pip install --no-cache-dir ladybug==0.23.1; fi
 COPY --from=studio /usr/local/bin/node /usr/local/bin/node
 COPY --from=studio /build/studio/web/patient/studio /app/studio/public
 COPY --from=studio /build/studio/web/inflammation /app/studio/web/inflammation

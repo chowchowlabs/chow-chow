@@ -17,6 +17,7 @@ export function replyToolbar(action, reply, moreActions = "") {
 }
 
 const toolLabels = {
+  explore_food: "Following recipe connections",
   analyze_meal: "Meal analyzer",
   ask_food_database: "Food database",
   save_meal: "Save meal",
@@ -36,6 +37,13 @@ export function toolStep(call) {
 
 export function finishStep(step, result) {
   step.status = result.cancelled ? "Kept" : result.error ? "Failed" : "Done";
+  const evidence = step.tool === "explore_food" ? result : step.tool === "ask_food_database" ? result.graph_hint : null;
+  if (!result.error && Array.isArray(evidence?.trail)) {
+    step.trail = evidence.trail.slice(0,5).map(({label,detail}) => ({
+      label:String(label).slice(0,80), detail:String(detail).slice(0,210),
+    }));
+    return;
+  }
   if (result.error) step.result = result.error;
   else if (result.foods) step.result = result.foods.length
     ? result.foods.length + (result.foods.length === 1 ? " match" : " matches") + (result.foods[0].name ? " · " + result.foods[0].name : "")
@@ -53,7 +61,7 @@ export function finishStep(step, result) {
 
 const finishedLabels = {
   explore_food: "Checked food relationships",
-  search_journal: "Checked your journal", resolve_ingredients: "Searched the food database",
+  search_journal: "Checked your journal",
   search_foods: "Searched foods", search_recipes: "Searched recipes", search_web: "Searched recipe references",
   ask_food_database: "Checked the food database", search_knowledge: "Searched food references",
   identify_meal_photo: "Checked the meal photo", read_source: "Read the source",

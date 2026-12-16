@@ -20,7 +20,7 @@ from flask import (
 )
 from psycopg.types.json import Jsonb
 
-from . import ai, food, gemini, live_voice, meal_specialist, studio_food, studio_journal
+from . import ai, food, food_graph, gemini, live_voice, meal_specialist, studio_food, studio_journal
 from .db import connection
 
 bp = Blueprint("studio", __name__)
@@ -235,12 +235,14 @@ def profile_state(args, *, review=False):
     }
 
 
-@bp.post("/api/live/<any(session,analyze,'food-database',text,voice,meal):operation>")
+@bp.post("/api/live/<any(session,analyze,'food-database','food-graph',text,voice,meal):operation>")
 def live(operation):
     data = request.json
     state = profile_state(data)  # Require access to the requested journal for every voice, text and meal operation.
     if operation == "voice":
         return live_voice.session(data, state.get("threads", []))
+    if operation == "food-graph":
+        return food_graph.lookup({k: v for k, v in data.items() if k != "profile"})
     if operation == "meal":
         return meal_specialist.plan(data)
     if operation == "session":
@@ -250,7 +252,7 @@ def live(operation):
     if operation == "analyze":
         return gemini.analyze(data)
     if operation == "food-database":
-        return gemini.food_database(data)
+        return food_graph.supplement(gemini.food_database(data), data)
     return gemini.text_turn(data)
 
 

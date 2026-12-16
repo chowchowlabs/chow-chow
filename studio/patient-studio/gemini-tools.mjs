@@ -62,6 +62,11 @@ export function journalTools({db, thread, journal, writer, storage, confirmRemov
           writer();
           return {removed:true,id:entry.id,title:entry.title};
         }
+        case "explore_food": {
+          const evidence = await api("/api/live/food-graph", {...args, profile:thread.p}, callSignal);
+          assertScope();
+          return evidence;
+        }
         case "ask_food_database":
           return await api("/api/live/food-database", {profile:thread.p, food:args.food, keyword:args.keyword, amount:args.amount, stream:true},callSignal);
         case "search_foods": {

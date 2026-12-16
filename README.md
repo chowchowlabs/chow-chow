@@ -8,6 +8,8 @@ Chow Chow is an open-source food journal you can talk to. Start a meal with text
 
 The Companion source includes the Flask API, PostgreSQL migrations and review worker, the web studio, the iPhone frontend, and synthetic test fixtures.
 
+The [optional food graph](docs/food-graph.md) shows how Chow Chow found a recipe substitution, pairing or nutrient comparison. It uses a separate read-only snapshot.
+
 ## Use the journal
 
 Both frontends share the attachment menu, recording waveform, microphone preference, cancel, stop-to-edit and direct send controls. **Settings → Microphone → Automatic** uses the input selected by the system or browser. **Meta glasses** requests the glasses mic. A browser can use it when the operating system exposes it as a named audio input. The native iPhone app also supports the glasses camera through Meta’s SDK. A browser’s camera action uses its ordinary camera or file picker.

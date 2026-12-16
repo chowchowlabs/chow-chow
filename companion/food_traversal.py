@@ -31,6 +31,7 @@ class FoodTraversal:
     def __init__(self, root):
         root = Path(root)
         meta = json.loads((root / "manifest.json").read_text())
+        catalog = meta["catalog"]
         self.db = ladybug.Database(
             root / "food.lbug",
             read_only=True,
@@ -40,7 +41,8 @@ class FoodTraversal:
         self.c = ladybug.Connection(self.db)
         self.c.set_query_timeout(1500)
         self.lock = threading.Lock()
-        if self.query("MATCH (g:Catalog) RETURN g.id") != [[meta["catalog"]]]:
+        if self.query("MATCH (g:Catalog) RETURN g.id") != [[catalog]]:
+            self.close()
             raise ValueError("Food snapshot mismatch")
 
     def query(self, query, **args):
