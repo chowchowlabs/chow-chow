@@ -52,6 +52,7 @@ export function finishStep(step, result) {
 }
 
 const finishedLabels = {
+  explore_food: "Checked food relationships",
   search_journal: "Checked your journal", resolve_ingredients: "Searched the food database",
   search_foods: "Searched foods", search_recipes: "Searched recipes", search_web: "Searched recipe references",
   ask_food_database: "Checked the food database", search_knowledge: "Searched food references",
@@ -65,9 +66,18 @@ export function stepsMarkup(steps, esc, active = false, saved = false) {
   if (!steps?.length) return "";
   const running = steps.filter(s => s.status === "Running").at(-1);
   const incomplete = steps.some(s => ["Failed","Interrupted","Running"].includes(s.status));
+  const hasTrail = steps.some(s => s.status === "Done" && s.trail?.length);
   const summary = active ? running?.label || "Preparing your reply"
-    : incomplete ? "Activity details" : saved ? "Meal updated" : "Activity";
-  const count = steps.length + (steps.length === 1 ? " step" : " steps");
+    : incomplete ? "Activity details" : saved ? "Meal updated" : hasTrail ? "How I checked the food" : "Activity";
+  const trailMarkup = s => {
+    if (s.status !== "Done" || !Array.isArray(s.trail) || !s.trail.length) return "";
+    return '<div class="food-trail" role="list" aria-label="Food evidence">' +
+      s.trail.slice(0,5).map((node,i) => '<div role="listitem"><span aria-hidden="true">' + (i+1) +
+        '</span><div><strong>' + esc(node.label) + '</strong><p>' + esc(node.detail) +
+        '</p></div></div>').join("") + '</div>';
+  };
+  const count = hasTrail ? steps.length + (steps.length === 1 ? " lookup" : " lookups")
+    : steps.length + (steps.length === 1 ? " step" : " steps");
   const marker = status => {
     const glyph = {Done:"✓", Running:"", Failed:"!", Interrupted:"–", Kept:"–"}[status] ?? "·";
     return '<span aria-hidden="true" class="step-marker' + (status === "Running" ? " running" : "") + '">' + glyph + '</span>';
@@ -77,6 +87,6 @@ export function stepsMarkup(steps, esc, active = false, saved = false) {
     ' <small>· ' + count + '</small></span></summary><ol>' + steps.map(s => {
       const label = s.status === "Done" ? finishedLabels[s.tool] || s.label : s.label;
       return '<li>' + marker(s.status) + '<div><strong>' + esc(label) + '</strong> <small>' +
-        esc(s.status) + '</small>' + (s.result ? '<p>' + esc(s.result) + '</p>' : '') + '</div></li>';
+        esc(s.status) + '</small>' + (s.result ? '<p>' + esc(s.result) + '</p>' : '') + trailMarkup(s) + '</div></li>';
     }).join("") + '</ol></details>';
 }
