@@ -1,8 +1,0 @@
-#include "ChowChow.xcconfig"
-
-CODE_SIGN_ENTITLEMENTS = ChowChowGlasses/GlassesCheck.entitlements
-CURRENT_PROJECT_VERSION = 1
-INFOPLIST_FILE = ChowChowGlasses/GlassesInfo.plist
-INFOPLIST_KEY_CFBundleDisplayName = Glasses Check
-PRODUCT_BUNDLE_IDENTIFIER = com.avocadoglasses.raybancheck
-SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) GLASSES_CHECK
